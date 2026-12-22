@@ -611,10 +611,14 @@ export async function getRepresentatives(): Promise<Representative[]> {
     representatives.push({ id: "approved-troy-met", name: "Troy-Met", slug: "troy-met", logo: "/representatives/troy-met.png", shortDescription: "Endüstriyel kalite kontrol ve test sistemleri", websiteUrl: "https://www.troy-met.com/", sortOrder: 999, groupSlug: null, relationship: "partner" });
   }
   const isLeeb = (item: Representative) => item.slug.toLowerCase().includes("leeb") || item.name.toLowerCase().includes("leeb") || item.websiteUrl.includes("leebtest.com");
-  if (!representatives.some(isLeeb)) {
-    representatives.push({ id: "approved-leeb", name: "LEEB Instrument", slug: "leeb-instrument", logo: "/representatives/leeb.png", shortDescription: "Metalurjik mikroskoplar ve malzeme ölçüm cihazları", websiteUrl: "https://leebtest.com/", sortOrder: 1000, groupSlug: null, relationship: "partner" });
+  const isTems = (item: Representative) => item.slug.toLowerCase().startsWith("tems") || item.name.toLowerCase().startsWith("tems") || item.websiteUrl.includes("temsmuhendislik.com");
+  // KesioLabs works through TEMS rather than listing LEEB as a direct partner.
+  // Catalogue manufacturers are independent of this display.
+  const partners = representatives.filter(item => !isLeeb(item));
+  if (!partners.some(isTems)) {
+    partners.push({ id: "approved-tems", name: "TEMS Mühendislik", slug: "tems-muhendislik", logo: "/representatives/tems.png", shortDescription: "Tahribatsız muayene ve malzeme analiz ekipmanları", websiteUrl: "https://temsmuhendislik.com/", sortOrder: 1000, groupSlug: null, relationship: "partner" });
   }
-  return representatives.map(item => isLeeb(item) ? {...item, relationship:"partner", logo:"/representatives/leeb.png", shortDescription:"Metalurjik mikroskoplar ve malzeme ölçüm cihazları"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("vnici") || item.logo === "/representatives/vnici-transparent.png" ? {...item,shortDescription:"Endüstriyel 3D baskı ve eklemeli imalat sistemleri"} : isTroy(item) ? {...item,relationship:"partner",shortDescription:"Endüstriyel kalite kontrol ve test sistemleri"} : item);
+  return partners.map(item => isTems(item) ? {...item, name:"TEMS Mühendislik", relationship:"partner", logo:"/representatives/tems.png", shortDescription:"Tahribatsız muayene ve malzeme analiz ekipmanları", websiteUrl:"https://temsmuhendislik.com/"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("vnici") || item.logo === "/representatives/vnici-transparent.png" ? {...item,shortDescription:"Endüstriyel 3D baskı ve eklemeli imalat sistemleri"} : isTroy(item) ? {...item,relationship:"partner",shortDescription:"Endüstriyel kalite kontrol ve test sistemleri"} : item);
 }
 
 /* ---------------------------------------
