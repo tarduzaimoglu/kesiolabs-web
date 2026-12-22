@@ -5,6 +5,8 @@ import "./globals.css";
 import { CartProvider } from "@/components/cart/CartContext";
 
 // ✅ Senin header/footer dosyaların nerede ise burayı ona göre ayarla:
+import SupportWidget from "@/components/support/SupportWidget";
+import { productionSupportEnabled } from "@/lib/support/provider";
 import Header from "@/components/Header";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { getLocale } from "@/lib/i18n/server";
@@ -42,6 +44,7 @@ export default async function RootLayout({
           <Header categories={categories} />
           <div id="main-content" tabIndex={-1} className="main-content-target">{children}</div>
           <Footer />
+          {preview ? <SupportWidget mode="demo"/> : productionSupportEnabled() ? <SupportWidget mode="ai"/> : null}
         </CartProvider></LocaleProvider>
         {!preview && <Analytics />}
       </body>

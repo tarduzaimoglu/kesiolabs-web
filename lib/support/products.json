@@ -1,0 +1,362 @@
+[
+  {
+    "id": "lm2000-s-apo",
+    "route": "/products/lm2000-s-apo",
+    "keys": {
+      "tr": [
+        "LM2000",
+        "LM2000 (S-APO)"
+      ],
+      "en": [
+        "LM2000",
+        "LM2000 (S-APO)"
+      ],
+      "de": [
+        "LM2000",
+        "LM2000 (S-APO)"
+      ]
+    },
+    "answers": {
+      "tr": "LM2000 (S-APO) — Sonsuz düzeltmeli S-APO objektifleri ve polarizasyon desteğiyle yüksek çözünürlüklü ters metalurjik mikroskop.\nOptik sistem: LIOS, sonsuz düzeltmeli; Büyütme aralığı: 50× – 1000×; Oküler: WF10× / 22 mm; opsiyonel 23 mm veya 24 mm; Objektifler: Sonsuz plan yarı apokromatik 5× / 10× / 20× / 50× / 100× (kuru). Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "LM2000 (S-APO) — High-resolution inverted metallurgical microscope with infinity-corrected S-APO objectives and polarisation support.\nOptical system: LIOS, infinity-corrected; Magnification range: 50× – 1000×; Eyepiece: WF10× / 22 mm; optional 23 mm or 24 mm; Objectives: Infinity-corrected plan semi-apochromatic 5× / 10× / 20× / 50× / 100× (dry). Contact our team for current pricing and availability.",
+      "de": "LM2000 (S-APO) — Hochauflösendes inverses Metallurgiemikroskop mit unendlich korrigierten S-APO-Objektiven und Polarisationsunterstützung.\nOptiksystem: LIOS, unendlich korrigiert; Vergrößerungsbereich: 50× – 1000×; Okular: WF10× / 22 mm; optional 23 mm oder 24 mm; Objektive: Unendlich korrigierte semiapochromatische Planobjektive 5× / 10× / 20× / 50× / 100× (trocken). Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "lm2000d-s-apo",
+    "route": "/products/lm2000d-s-apo",
+    "keys": {
+      "tr": [
+        "LM2000D",
+        "LM2000D (S-APO)"
+      ],
+      "en": [
+        "LM2000D",
+        "LM2000D (S-APO)"
+      ],
+      "de": [
+        "LM2000D",
+        "LM2000D (S-APO)"
+      ]
+    },
+    "answers": {
+      "tr": "LM2000D (S-APO) — Aydınlık alan, karanlık alan ve basit polarizasyon gözlemleri için yarı apokromatik objektifli ters metalurjik mikroskop.\nOptik sistem: LIOS, sonsuz düzeltmeli; Büyütme aralığı: 50× – 1000×; Oküler: WF10× / 24 mm; Objektifler: Sonsuz plan yarı apokromatik 5× / 10× / 20× / 50× / 100× (kuru). Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "LM2000D (S-APO) — Inverted metallurgical microscope with semi-apochromatic objectives for bright-field, dark-field and simple polarisation observations.\nOptical system: LIOS, infinity-corrected; Magnification range: 50× – 1000×; Eyepiece: WF10× / 24 mm; Objectives: Infinity-corrected plan semi-apochromatic 5× / 10× / 20× / 50× / 100× (dry). Contact our team for current pricing and availability.",
+      "de": "LM2000D (S-APO) — Inverses Metallurgiemikroskop mit semiapochromatischen Objektiven für Hellfeld-, Dunkelfeld- und einfache Polarisationsbeobachtungen.\nOptiksystem: LIOS, unendlich korrigiert; Vergrößerungsbereich: 50× – 1000×; Okular: WF10× / 24 mm; Objektive: Unendlich korrigierte semiapochromatische Planobjektive 5× / 10× / 20× / 50× / 100× (trocken). Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "lm2000c",
+    "route": "/products/lm2000c",
+    "keys": {
+      "tr": [
+        "LM2000C"
+      ],
+      "en": [
+        "LM2000C"
+      ],
+      "de": [
+        "LM2000C"
+      ]
+    },
+    "answers": {
+      "tr": "LM2000C — 40×–1000× büyütme aralığına ve sonsuz plan objektiflere sahip ters metalurjik mikroskop.\nOptik sistem: LIOS, sonsuz düzeltmeli; Büyütme aralığı: 40× – 1000×; Oküler: WF10× / 20 mm; Objektifler: Sonsuz plan 4× / 10× / 20× / 40× / 100×. Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "LM2000C — Inverted metallurgical microscope with 40×–1000× magnification and infinity-corrected plan objectives.\nOptical system: LIOS, infinity-corrected; Magnification range: 40× – 1000×; Eyepiece: WF10× / 20 mm; Objectives: Infinity-corrected plan 4× / 10× / 20× / 40× / 100×. Contact our team for current pricing and availability.",
+      "de": "LM2000C — Inverses Metallurgiemikroskop mit 40×–1000× Vergrößerung und unendlich korrigierten Planobjektiven.\nOptiksystem: LIOS, unendlich korrigiert; Vergrößerungsbereich: 40× – 1000×; Okular: WF10× / 20 mm; Objektive: Unendlich korrigierte Planobjektive 4× / 10× / 20× / 40× / 100×. Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "lm2000a",
+    "route": "/products/lm2000a",
+    "keys": {
+      "tr": [
+        "LM2000A"
+      ],
+      "en": [
+        "LM2000A"
+      ],
+      "de": [
+        "LM2000A"
+      ]
+    },
+    "answers": {
+      "tr": "LM2000A — Uzun çalışma mesafeli plan objektifleri ve aydınlık alan gözlemi için yapılandırılmış ters metalurjik mikroskop.\nBüyütme aralığı: 50× – 1000×; Oküler: WF10× / 20 mm; opsiyonel 22 mm; Objektifler: Sonsuz plan 5× / 10× / 20× / 50× / 100×; Tüp: 45° eğimli trinoküler; 48–75 mm. Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "LM2000A — Inverted metallurgical microscope with long-working-distance plan objectives, configured for bright-field observation.\nMagnification range: 50× – 1000×; Eyepiece: WF10× / 20 mm; optional 22 mm; Objectives: Infinity-corrected plan 5× / 10× / 20× / 50× / 100×; Tube: 45° inclined trinocular; 48–75 mm. Contact our team for current pricing and availability.",
+      "de": "LM2000A — Inverses Metallurgiemikroskop mit Planobjektiven mit großem Arbeitsabstand, ausgelegt für Hellfeldbeobachtung.\nVergrößerungsbereich: 50× – 1000×; Okular: WF10× / 20 mm; optional 22 mm; Objektive: Unendlich korrigierte Planobjektive 5× / 10× / 20× / 50× / 100×; Tubus: 45° geneigter Trinokular; 48–75 mm. Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "lm1000",
+    "route": "/products/lm1000",
+    "keys": {
+      "tr": [
+        "LM1000"
+      ],
+      "en": [
+        "LM1000"
+      ],
+      "de": [
+        "LM1000"
+      ]
+    },
+    "answers": {
+      "tr": "LM1000 — Aydınlık alan, polarize ışık ve epi-aydınlatma gözlem modlarını destekleyen dik tip metalurjik mikroskop.\nOküler: WF10× / 20 mm, yüksek göz noktalı geniş alan; Tüp: 30° eğimli, 360° dönebilen trinoküler; 48–75 mm (20 mm görüş alanı); Objektif revolveri: Dörtlü; opsiyonel beşli; Standart objektifler: 5× NA 0,12 W.D. 21,5 mm; 10× NA 0,25 W.D. 16 mm; 20× NA 0,40 W.D. 9,3 mm; 50× NA 0,55 W.D. 6,3 mm. Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "LM1000 — Upright metallurgical microscope supporting bright-field, polarised light and epi-illumination observation modes.\nEyepiece: WF10× / 20 mm, wide field high eye point; Tube: 30° inclined, 360° rotatable trinocular; 48–75 mm (20 mm field of view); Objective nosepiece: Quadruple; optional quintuple; Standard objectives: 5× NA 0,12 W.D. 21,5 mm; 10× NA 0,25 W.D. 16 mm; 20× NA 0,40 W.D. 9,3 mm; 50× NA 0,55 W.D. 6,3 mm. Contact our team for current pricing and availability.",
+      "de": "LM1000 — Aufrechtes Metallurgiemikroskop mit Hellfeld-, Polarisations- und Auflichtbeobachtung.\nOkular: WF10× / 20 mm, Weitfeld mit hohem Augenpunkt; Tubus: 30° geneigter, 360° drehbarer Trinokular; 48–75 mm (20 mm Sehfeld); Objektivrevolver: Vierfach; optional fünffach; Standardobjektive: 5× NA 0,12 W.D. 21,5 mm; 10× NA 0,25 W.D. 16 mm; 20× NA 0,40 W.D. 9,3 mm; 50× NA 0,55 W.D. 6,3 mm. Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "vnici-355nm-dokulebilir-sla-recinesi",
+    "route": "/products/vnici-355nm-dokulebilir-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Dökülebilir SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Dökülebilir SLA Reçinesi",
+        "Vnici 355 nm Castable SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Dökülebilir SLA Reçinesi",
+        "Vnici 355 nm Ausbrennbares SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Dökülebilir SLA Reçinesi — Hassas döküm odaklı model ve iş akışları için boyutsal kararlılık hedeflenen 355 nm SLA fotopolimer reçineleri.\nIşık kaynağı: 355 nm UV lazer; Modeller: F-T84 / F-T86; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm Castable SLA Resin — 355 nm SLA photopolymer resins designed for dimensional stability in precision casting models and workflows.\nLight source: 355 nm UV laser; Models: F-T84 / F-T86; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Ausbrennbares SLA-Harz — 355-nm-SLA-Photopolymerharze für maßstabile Modelle und Prozesse im Präzisionsguss.\nLichtquelle: 355-nm-UV-Laser; Modelle: F-T84 / F-T86; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-dental-sla-recinesi",
+    "route": "/products/vnici-355nm-dental-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Dental SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Dental SLA Reçinesi",
+        "Vnici 355 nm Dental SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Dental SLA Reçinesi",
+        "Vnici 355 nm Dental-SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Dental SLA Reçinesi — Üreticinin dental ve ortodontik eğitim modelleri için listelediği, ayrıntılı model üretimine yönelik 355 nm SLA reçinesi.\nIşık kaynağı: 355 nm UV lazer; Modeller: D-W84; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm Dental SLA Resin — 355 nm SLA resin for detailed models, listed by the manufacturer for dental and orthodontic training models.\nLight source: 355 nm UV laser; Models: D-W84; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Dental-SLA-Harz — 355-nm-SLA-Harz für Detailmodelle, vom Hersteller für dentale und kieferorthopädische Ausbildungsmodelle gelistet.\nLichtquelle: 355-nm-UV-Laser; Modelle: D-W84; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-yuksek-hassasiyetli-kalip-recinesi",
+    "route": "/products/vnici-355nm-yuksek-hassasiyetli-kalip-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Yüksek Hassasiyetli Ayakkabı Kalıbı Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Yüksek Hassasiyetli Ayakkabı Kalıbı Reçinesi",
+        "Vnici 355 nm High-Precision Shoe Mould SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Yüksek Hassasiyetli Ayakkabı Kalıbı Reçinesi",
+        "Vnici 355 nm Hochpräzisions-SLA-Harz für Schuhformen"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Yüksek Hassasiyetli Ayakkabı Kalıbı Reçinesi — Tasarım doğrulama, ayakkabı kalıpları, heykel baş modelleri ve ayrıntılı modeller için yüksek hassasiyetli 355 nm SLA reçineleri.\nIşık kaynağı: 355 nm UV lazer; Modeller: G-K87 / G-KK87; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm High-Precision Shoe Mould SLA Resin — High-precision 355 nm SLA resins for design validation, shoe moulds, sculpture head models and detailed models.\nLight source: 355 nm UV laser; Models: G-K87 / G-KK87; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Hochpräzisions-SLA-Harz für Schuhformen — Hochpräzise 355-nm-SLA-Harze für Designvalidierung, Schuhformen, skulpturale Kopfmodelle und Detailmodelle.\nLichtquelle: 355-nm-UV-Laser; Modelle: G-K87 / G-KK87; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-genel-amacli-sla-recinesi",
+    "route": "/products/vnici-355nm-genel-amacli-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Genel Amaçlı SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Genel Amaçlı SLA Reçinesi",
+        "Vnici 355 nm General-Purpose SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Genel Amaçlı SLA Reçinesi",
+        "Vnici 355 nm Universal-SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Genel Amaçlı SLA Reçinesi — Yüksek çözünürlüklü modeller, hızlı prototipleme, geçmeli parçalar ve küçük seri üretim için 355 nm SLA fotopolimer reçine ailesi.\nIşık kaynağı: 355 nm UV lazer; Modeller: C-W81 / C-W85; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm General-Purpose SLA Resin — 355 nm SLA photopolymer resin family for high-resolution models, rapid prototyping, snap-fit parts and small-batch production.\nLight source: 355 nm UV laser; Models: C-W81 / C-W85; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Universal-SLA-Harz — 355-nm-SLA-Photopolymerharzfamilie für hochauflösende Modelle, Rapid Prototyping, Schnappverbindungen und Kleinserien.\nLichtquelle: 355-nm-UV-Laser; Modelle: C-W81 / C-W85; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-seffaf-sla-recinesi",
+    "route": "/products/vnici-355nm-seffaf-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Şeffaf SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Şeffaf SLA Reçinesi",
+        "Vnici 355 nm Clear SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Şeffaf SLA Reçinesi",
+        "Vnici 355 nm Transparentes SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Şeffaf SLA Reçinesi — Şeffaf görünüm prototipleri, görselleştirme modelleri, aydınlatma bileşenleri ve sergi modelleri için 355 nm SLA reçinesi.\nIşık kaynağı: 355 nm UV lazer; Modeller: T-T86; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm Clear SLA Resin — 355 nm SLA resin for transparent-looking prototypes, visualisation models, lighting components and exhibition models.\nLight source: 355 nm UV laser; Models: T-T86; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Transparentes SLA-Harz — 355-nm-SLA-Harz für transparent erscheinende Prototypen, Visualisierungsmodelle, Beleuchtungskomponenten und Ausstellungsmodelle.\nLichtquelle: 355-nm-UV-Laser; Modelle: T-T86; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-muhendislik-sla-recinesi",
+    "route": "/products/vnici-355nm-muhendislik-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Mühendislik SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Mühendislik SLA Reçinesi",
+        "Vnici 355 nm Engineering SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Mühendislik SLA Reçinesi",
+        "Vnici 355 nm Technisches SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Mühendislik SLA Reçinesi — Fonksiyonel test, hızlı prototipleme, montaj parçaları ve küçük seri üretim için ABS benzeri mekanik davranış hedefli 355 nm SLA reçineleri.\nIşık kaynağı: 355 nm UV lazer; Modeller: E-G83 / E-B84 / E-YW83 / E-BB86; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm Engineering SLA Resin — 355 nm SLA resins targeting ABS-like mechanical behaviour for functional testing, rapid prototyping, assembly parts and small-batch production.\nLight source: 355 nm UV laser; Models: E-G83 / E-B84 / E-YW83 / E-BB86; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Technisches SLA-Harz — 355-nm-SLA-Harze mit angestrebtem ABS-ähnlichem mechanischem Verhalten für Funktionstests, Rapid Prototyping, Montageteile und Kleinserien.\nLichtquelle: 355-nm-UV-Laser; Modelle: E-G83 / E-B84 / E-YW83 / E-BB86; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-yuksek-sicaklik-sla-recinesi",
+    "route": "/products/vnici-355nm-yuksek-sicaklik-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Yüksek Sıcaklık SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Yüksek Sıcaklık SLA Reçinesi",
+        "Vnici 355 nm High-Temperature SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Yüksek Sıcaklık SLA Reçinesi",
+        "Vnici 355 nm Hochtemperatur-SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Yüksek Sıcaklık SLA Reçinesi — Termal fonksiyon testleri, ısıya dayanıklı fikstürler, kelepçeler ve hızlı prototipler için 355 nm SLA fotopolimer reçine.\nIşık kaynağı: 355 nm UV lazer; Modeller: H-W70; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm High-Temperature SLA Resin — 355 nm SLA photopolymer resin for thermal function tests, heat-resistant fixtures, clamps and rapid prototypes.\nLight source: 355 nm UV laser; Models: H-W70; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Hochtemperatur-SLA-Harz — 355-nm-SLA-Photopolymerharz für thermische Funktionstests, hitzebeständige Vorrichtungen, Klemmen und schnelle Prototypen.\nLichtquelle: 355-nm-UV-Laser; Modelle: H-W70; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-355nm-esnek-sla-recinesi",
+    "route": "/products/vnici-355nm-esnek-sla-recinesi",
+    "keys": {
+      "tr": [
+        "Vnici 355 nm Esnek SLA Reçinesi"
+      ],
+      "en": [
+        "Vnici 355 nm Esnek SLA Reçinesi",
+        "Vnici 355 nm Flexible SLA Resin"
+      ],
+      "de": [
+        "Vnici 355 nm Esnek SLA Reçinesi",
+        "Vnici 355 nm Flexibles SLA-Harz"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici 355 nm Esnek SLA Reçinesi — Koruyucu parçalar, esnek bağlantılar, hızlı prototipler ve küçük seri üretim için TPU benzeri özelliklere yönelik 355 nm SLA reçinesi.\nIşık kaynağı: 355 nm UV lazer; Modeller: S-W90A; Ambalaj ağırlığı: 10 kg/varil. Katalogda yakında olarak listeleniyor; kesin stok veya tarih bilgisi yok.",
+      "en": "Vnici 355 nm Flexible SLA Resin — 355 nm SLA resin targeting TPU-like properties for protective parts, flexible connections, rapid prototypes and small production runs.\nLight source: 355 nm UV laser; Models: S-W90A; Package weight: 10 kg/varil. Listed as coming soon; stock and arrival date are unconfirmed.",
+      "de": "Vnici 355 nm Flexibles SLA-Harz — 355-nm-SLA-Harz mit angestrebten TPU-ähnlichen Eigenschaften für Schutzteile, flexible Verbindungen, schnelle Prototypen und Kleinserien.\nLichtquelle: 355-nm-UV-Laser; Modelle: S-W90A; Verpackungsgewicht: 10 kg/varil. Im Katalog als demnächst verfügbar aufgeführt; Bestand und Termin sind nicht bestätigt."
+    }
+  },
+  {
+    "id": "vnici-sla-360",
+    "route": "/products/vnici-sla-360",
+    "keys": {
+      "tr": [
+        "Vnici SLA-360",
+        "SLA-360",
+        "SLA 360"
+      ],
+      "en": [
+        "Vnici SLA-360",
+        "SLA-360",
+        "SLA 360"
+      ],
+      "de": [
+        "Vnici SLA-360",
+        "SLA-360",
+        "SLA 360"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici SLA-360 — Ar-Ge, hızlı prototipleme ve kompakt kurulum gerektiren uygulamalar için 360 × 360 × 300 mm baskı hacmine sahip endüstriyel SLA sistemi.\nBaskı teknolojisi: SLA (stereolitografi); Baskı hacmi: 360 × 360 × 300 mm; Lazer tipi: Diyot pompalı katı hal Nd:YVO₄ lazer; Lazer dalga boyu: 355 nm. Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "Vnici SLA-360 — Industrial SLA system with a 360 × 360 × 300 mm build volume for R&D, rapid prototyping and applications requiring a compact installation.\nPrinting technology: SLA (stereolithography); Build volume: 360 × 360 × 300 mm; Laser type: Diode-pumped solid-state Nd:YVO₄ laser; Laser wavelength: 355 nm. Contact our team for current pricing and availability.",
+      "de": "Vnici SLA-360 — Industrielles SLA-System mit 360 × 360 × 300 mm Bauraum für F&E, Rapid Prototyping und Anwendungen mit kompaktem Aufstellbedarf.\nDrucktechnologie: SLA (Stereolithografie); Bauraum: 360 × 360 × 300 mm; Lasertyp: Diodengepumpter Nd:YVO₄-Festkörperlaser; Laserwellenlänge: 355 nm. Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "vnici-sla-600",
+    "route": "/products/vnici-sla-600",
+    "keys": {
+      "tr": [
+        "Vnici SLA-600",
+        "SLA-600",
+        "SLA 600"
+      ],
+      "en": [
+        "Vnici SLA-600",
+        "SLA-600",
+        "SLA 600"
+      ],
+      "de": [
+        "Vnici SLA-600",
+        "SLA-600",
+        "SLA 600"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici SLA-600 — 600 × 600 × 400 mm baskı hacmi, 355 nm lazer sistemi ve değişken nokta teknolojisiyle endüstriyel prototiplemeye yönelik SLA 3D yazıcı.\nBaskı teknolojisi: SLA (stereolitografi); Baskı hacmi: 600 × 600 × 400 mm; Lazer tipi: Diyot pompalı katı hal Nd:YVO₄ lazer; Lazer dalga boyu: 355 nm. Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "Vnici SLA-600 — SLA 3D printer for industrial prototyping with a 600 × 600 × 400 mm build volume, 355 nm laser system and variable spot technology.\nPrinting technology: SLA (stereolithography); Build volume: 600 × 600 × 400 mm; Laser type: Diode-pumped solid-state Nd:YVO₄ laser; Laser wavelength: 355 nm. Contact our team for current pricing and availability.",
+      "de": "Vnici SLA-600 — SLA-3D-Drucker für industrielles Prototyping mit 600 × 600 × 400 mm Bauraum, 355-nm-Lasersystem und variabler Spot-Technologie.\nDrucktechnologie: SLA (Stereolithografie); Bauraum: 600 × 600 × 400 mm; Lasertyp: Diodengepumpter Nd:YVO₄-Festkörperlaser; Laserwellenlänge: 355 nm. Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  },
+  {
+    "id": "vnici-sla-800",
+    "route": "/products/vnici-sla-800",
+    "keys": {
+      "tr": [
+        "Vnici SLA-800",
+        "SLA-800",
+        "SLA 800"
+      ],
+      "en": [
+        "Vnici SLA-800",
+        "SLA-800",
+        "SLA 800"
+      ],
+      "de": [
+        "Vnici SLA-800",
+        "SLA-800",
+        "SLA 800"
+      ]
+    },
+    "answers": {
+      "tr": "Vnici SLA-800 — 800 × 800 × 500 mm baskı hacmiyle büyük parçalar ve esnek küçük seri üretim iş akışlarına yönelik endüstriyel SLA sistemi.\nBaskı teknolojisi: SLA (stereolitografi); Baskı hacmi: 800 × 800 × 500 mm; Lazer tipi: Diyot pompalı katı hal Nd:YVO₄ lazer; Lazer dalga boyu: 355 nm. Güncel fiyat ve stok bilgisi için ekibimize ulaşın.",
+      "en": "Vnici SLA-800 — Industrial SLA system with an 800 × 800 × 500 mm build volume for large parts and flexible small-batch workflows.\nPrinting technology: SLA (stereolithography); Build volume: 800 × 800 × 500 mm; Laser type: Diode-pumped solid-state Nd:YVO₄ laser; Laser wavelength: 355 nm. Contact our team for current pricing and availability.",
+      "de": "Vnici SLA-800 — Industrielles SLA-System mit 800 × 800 × 500 mm Bauraum für große Teile und flexible Kleinserienprozesse.\nDrucktechnologie: SLA (Stereolithografie); Bauraum: 800 × 800 × 500 mm; Lasertyp: Diodengepumpter Nd:YVO₄-Festkörperlaser; Laserwellenlänge: 355 nm. Bitte kontaktieren Sie unser Team für aktuelle Preise und Verfügbarkeit."
+    }
+  }
+]
