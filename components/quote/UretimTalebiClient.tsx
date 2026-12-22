@@ -77,6 +77,7 @@ export default function UretimTalebiClient({ initialMode = "model", preview = fa
     return [
       "Kesiolabs 3D üretim talebi",
       `Dosya: ${fileName || "Henüz seçilmedi"}`,
+      fileName ? "STL dosyası bu formla gönderilmez; dosyayı ayrıca iletmek gerekir." : "STL dosyası seçilmedi; dosya eki yok.",
       `Model ölçüleri: ${dimensions || "Analiz bekleniyor"}`,
       `Yaklaşık katı model ağırlığı: ${solidWeight ? `${solidWeight.toFixed(1)} g` : "Analiz bekleniyor"}`,
       `Malzeme: ${material}`,
