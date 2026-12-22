@@ -28,7 +28,7 @@ export default function Footer() {
         <div>
           <h2 className="text-xs font-bold uppercase tracking-[0.2em]">Kurumsal</h2>
           <div className="mt-5 grid gap-3 text-sm text-[#B7B7B7]">
-            <Link href="/about" className="hover:text-white">Hakkımızda</Link><Link href="/temsilcilikler" className="hover:text-white">Temsilcilikler</Link><Link href="/makaleler" className="hover:text-white">Bilgi merkezi</Link><Link href="/privacy-policy" className="hover:text-white">Gizlilik Politikası</Link><Link href="/delivery-returns" className="hover:text-white">Teslimat ve İade</Link><Link href="/faq" className="hover:text-white">Sık Sorulan Sorular</Link>
+            <Link href="/about" className="hover:text-white">Hakkımızda</Link><Link href="/temsilcilikler" className="hover:text-white">İş Ortaklarımız</Link><Link href="/makaleler" className="hover:text-white">Bilgi merkezi</Link><Link href="/privacy-policy" className="hover:text-white">Gizlilik Politikası</Link><Link href="/delivery-returns" className="hover:text-white">Teslimat ve İade</Link><Link href="/faq" className="hover:text-white">Sık Sorulan Sorular</Link>
           </div>
         </div>
       </div>

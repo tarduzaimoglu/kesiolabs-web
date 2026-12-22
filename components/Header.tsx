@@ -69,7 +69,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
             {desktopMenu === "solutions" && <div id="solutions-menu" className="absolute left-0 top-full mt-2 w-72 border border-[#E1E4E7] bg-white p-2 shadow-xl">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="flex items-center justify-between border-b border-[#E1E4E7] px-4 py-3 text-sm font-semibold last:border-b-0 hover:bg-[#F3F4F5] hover:text-[#DA291C]">{item.label}<ArrowUpRight className="h-4 w-4 text-[#DA291C]" /></Link>)}</div>}
           </div>
           <Link className={linkClass("/#uygulamalar")} href="/#uygulamalar">Uygulamalar</Link>
-          <Link className={linkClass("/temsilcilikler")} href="/temsilcilikler">Temsilcilikler</Link>
+          <Link className={linkClass("/temsilcilikler")} href="/temsilcilikler">İş Ortaklarımız</Link>
           <div className="relative">
             <button type="button" className={`${linkClass("/makaleler")} inline-flex items-center gap-1.5`} aria-expanded={desktopMenu === "articles"} aria-controls="articles-menu" onClick={() => setDesktopMenu(desktopMenu === "articles" ? null : "articles")}>Bilgi Merkezi <ChevronDown className={`h-4 w-4 transition-transform ${desktopMenu === "articles" ? "rotate-180" : ""}`} /></button>
             {desktopMenu === "articles" && <div id="articles-menu" className="absolute right-0 top-full mt-3 w-64 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_70px_rgba(0,0,0,0.16)]">{articleLinks.map((item) => <Link key={item.href} href={item.href} className="block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-black/[0.04] hover:text-[#DA291C]">{item.label}</Link>)}</div>}
@@ -87,7 +87,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
             <button type="button" onClick={() => setMobileSection(mobileSection === "solutions" ? null : "solutions")} className="flex items-center justify-between border-b border-black/10 py-4 text-left font-semibold" aria-expanded={mobileSection === "solutions"}>Çözümler <ChevronDown className="h-4 w-4" /></button>
             {mobileSection === "solutions" && <div className="border-b border-black/10 bg-[#F3F4F5] px-4 py-2">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="block py-3 text-sm font-semibold">{item.label}</Link>)}</div>}
             <Link href="/#uygulamalar" className="border-b border-black/10 py-4 font-semibold">Uygulamalar</Link>
-            <Link href="/temsilcilikler" className="border-b border-black/10 py-4 font-semibold">Temsilcilikler</Link>
+            <Link href="/temsilcilikler" className="border-b border-black/10 py-4 font-semibold">İş Ortaklarımız</Link>
             <button type="button" onClick={() => setMobileSection(mobileSection === "articles" ? null : "articles")} className="flex items-center justify-between border-b border-black/10 py-4 text-left font-semibold" aria-expanded={mobileSection === "articles"}>Bilgi Merkezi <ChevronDown className={`h-4 w-4 ${mobileSection === "articles" ? "rotate-180" : ""}`} /></button>
             {mobileSection === "articles" && <div className="border-b border-black/10 bg-black/[0.025] px-4 py-2">{articleLinks.map((item) => <Link key={item.href} href={item.href} className="block py-3 text-sm font-medium">{item.label}</Link>)}</div>}
             <Link href="/contact" className="mt-4 inline-flex items-center justify-between bg-[#DA291C] px-4 py-4 font-semibold text-white">İletişim / Teklif iste <ArrowUpRight className="h-4 w-4" /></Link>

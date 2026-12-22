@@ -479,7 +479,7 @@ return items
     key: normalizeMicroscopeCategorySlug(String(x?.slug ?? x?.id ?? "")),
     label: normalizeMicroscopeCategoryTitle(String(x?.title ?? x?.slug ?? "Kategori")),
     description: normalizeMicroscopeCategoryDescription(String(x?.description ?? "")),
-    image: getMediaUrl(x?.image),
+    image: getMediaUrl(x?.image)?.split("?")[0].endsWith("/4242_2d2253152c.jpeg") ? "/categories/vnici-sla-360-white.png" : getMediaUrl(x?.image),
   }))
   .filter((x: CatalogCategory) => Boolean(x.key && x.label));
 }
@@ -581,7 +581,7 @@ export async function getRepresentatives(): Promise<Representative[]> {
       id: String(x?.id ?? x?.documentId ?? ""),
       name: String(x?.name ?? ""),
       slug: String(x?.slug ?? ""),
-      logo: getMediaUrl(x?.logo),
+      logo: getMediaUrl(x?.logo)?.split("?")[0].endsWith("/vnici_kesiolabs_temsilcilikler_1280x600_89ca38efd5.png") ? "/representatives/vnici-transparent.png" : getMediaUrl(x?.logo),
       shortDescription: String(x?.shortDescription ?? ""),
       websiteUrl: String(x?.websiteUrl ?? x?.website ?? ""),
       sortOrder: Number(x?.sortOrder ?? 0),
