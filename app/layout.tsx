@@ -18,9 +18,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const preview = process.env.VERCEL_ENV === "preview" || process.env.KESIO_PREVIEW === "1";
   const categories = await getCatalogCategories().catch(() => []);
   return (
-    <html lang="tr">
+    <html lang="tr" data-preview={preview ? "true" : undefined}>
       <head>
         <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#ffffff" />
@@ -28,11 +29,12 @@ export default async function RootLayout({
 
       <body>
         <CartProvider>
+          {preview && <p role="status" className="bg-[#B91C1C] px-4 py-2 text-center text-xs font-semibold leading-5 text-white">ÖNİZLEME · Değişiklikler canlıda değildir. Formlar ve üretim/sepet WhatsApp işlemleri kapalıdır. Diğer iletişim bağlantıları gerçek adreslere gider.</p>}
           <Header categories={categories} />
           {children}
           <Footer />
         </CartProvider>
-        <Analytics />
+        {!preview && <Analytics />}
       </body>
     </html>
   );

@@ -24,6 +24,9 @@ export async function POST(req: Request) {
       );
     }
 
+    if (logoFile && typeof logoFile.arrayBuffer === "function" && !["image/png", "image/jpeg", "application/pdf"].includes(logoFile.type)) {
+      return Response.json({ ok: false, message: "Lütfen PNG, JPG veya PDF yükleyin." }, { status: 415 });
+    }
     if (logoFile && typeof logoFile.arrayBuffer === "function" && logoFile.size > 4 * 1024 * 1024) {
       return Response.json({ ok: false, message: "Logo dosyası 4 MB sınırını aşıyor." }, { status: 413 });
     }

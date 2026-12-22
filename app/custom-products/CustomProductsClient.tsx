@@ -67,7 +67,7 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
           Firmanıza Özel <span className="text-indigo-400">Ürünler</span> Tasarlayın
         </h1>
         <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
-          Logonuzu yükleyin, üretim seçeneklerini belirleyin ve markanıza özel profesyonel teklifinizi anında alın.
+          Logonuzu yükleyin, üretim seçeneklerini belirleyin ve markanıza özel teklif talebinizi gönderin.
         </p>
       </div>
 
@@ -108,7 +108,7 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
             
             <div className="text-base font-medium text-slate-200">Dosyayı buraya sürükleyip bırakın</div>
             <div className="mt-2 text-[13px] text-slate-500 max-w-xs">
-              Şeffaf arka planlı <strong className="text-slate-400">PNG</strong> tavsiye edilir. (Max 4MB)
+              Şeffaf arka planlı <strong className="text-slate-400">PNG</strong> tavsiye edilir. (En fazla 4 MB; form gönderim sınırı nedeniyle.)
             </div>
 
             <label className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-medium text-white hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-500/25 cursor-pointer hover:-translate-y-0.5">

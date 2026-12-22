@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const capabilities = [
-  { icon: DraftingCompass, title: "Endüstriyel Tasarım ve Ürün Geliştirme", description: "Fikirden 3D model ve üretilebilir ürün tasarımına.", href: "/3d-uretim", image: "/blog/covers/tasarim-1.jpg" },
+  { icon: DraftingCompass, title: "Endüstriyel Tasarım ve Ürün Geliştirme", description: "Fikirden 3D model ve üretilebilir ürün tasarımına.", href: "/3d-uretim?mode=design", image: "/blog/covers/tasarim-1.jpg" },
   { icon: Layers3, title: "3D Baskı ve Prototipleme", description: "Modelinizi uygun malzeme ve üretim yöntemiyle hayata geçirin.", href: "/3d-uretim", image: "/blog/covers/uretim-1.jpg" },
   { icon: Factory, title: "Endüstriyel Ekipman ve Sistemler", description: "Uygulamanıza uygun teknik ürün ve ekipmanları keşfedin.", href: "/products", image: "" },
   { icon: Box, title: "Projeye Özel Üretim", description: "İhtiyacınıza özel ürün ve parça üretimi için bize ulaşın.", href: "/custom-products", image: "/custom-products/anahtarlik.png" },

@@ -196,6 +196,7 @@ export default function CartPage() {
   const freeShipProgress = Math.min(1, subtotal / FREE_SHIPPING_THRESHOLD);
 
   const handleContinue = () => {
+    if (document.documentElement.dataset.preview === "true") { alert("Önizleme modunda WhatsApp talebi gönderilmez."); return; }
     if (items.length === 0) return;
 
     const html = buildPrintableHtml({

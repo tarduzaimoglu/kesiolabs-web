@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   openGraph: { title: "KesioLabs | 3D Üretim", description: "3D baskı, prototipleme, tasarım ve proje özelinde üretim talepleri.", url: "/3d-uretim", type: "website" },
 };
 
-export default function UretimPage() {
-  return <UretimTalebiClient />;
+export default async function UretimPage({ searchParams }: { searchParams: Promise<{ mode?: string | string[] }> }) {
+  const { mode } = await searchParams;
+  const preview = process.env.VERCEL_ENV === "preview" || process.env.KESIO_PREVIEW === "1";
+  return <UretimTalebiClient key={mode === "design" ? "design" : "model"} initialMode={mode === "design" ? "design" : "model"} preview={preview} />;
 }

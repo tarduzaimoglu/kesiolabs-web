@@ -25,8 +25,8 @@ function colorName(value: string) {
   return value.toUpperCase();
 }
 
-export default function UretimTalebiClient() {
-  const [mode, setMode] = useState<Mode>("model");
+export default function UretimTalebiClient({ initialMode = "model", preview = false }: { initialMode?: Mode; preview?: boolean }) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
@@ -164,8 +164,9 @@ export default function UretimTalebiClient() {
                   {fileUrl ? <StlScene fileUrl={fileUrl} colorHex={colorHex} onAnalysis={handleAnalysis} onError={setErrorCode} /> : <div className="flex h-full flex-col items-center justify-center gap-4 text-center text-black/40"><Package className="h-12 w-12 stroke-1" /><span className="text-sm font-semibold">Önizleme için bir STL dosyası seçin.</span></div>}
                 </div>
               </section>
+              <p className="border border-white/15 p-4 text-sm leading-6 text-white/75">STL dosyası tarayıcınızda kalır; talep formu ve WhatsApp mesajı yalnızca dosya adını ve teknik özeti paylaşır. STL dosyasını WhatsApp mesajınıza ayrıca eklemeniz gerekir.</p>
               <TechnicalSummary fileName={fileName} dimensions={dimensions} solidWeight={solidWeight} material={material} color={colorName(colorHex)} infill={infillPct} quantity={qty} />
-              <ContactActions whatsappUrl={whatsappUrl} />
+              <ContactActions whatsappUrl={whatsappUrl} preview={preview} />
             </div>
           </div>
         ) : (
@@ -177,7 +178,7 @@ export default function UretimTalebiClient() {
               <label className="text-sm font-semibold text-white">Yaklaşık Ölçüler<input value={approximateDimensions} onChange={(event) => setApproximateDimensions(event.target.value)} className={`${inputClass} mt-2`} placeholder="Örn. 120 × 80 × 30 mm" /></label>
               <label className="text-sm font-semibold text-white">Malzeme Beklentisi<input value={materialExpectation} onChange={(event) => setMaterialExpectation(event.target.value)} className={`${inputClass} mt-2`} placeholder="Bilmiyorsanız boş bırakabilirsiniz" /></label>
               <label className="text-sm font-semibold text-white sm:col-span-2">Proje Açıklaması<textarea required value={projectDescription} onChange={(event) => setProjectDescription(event.target.value)} className={`${inputClass} mt-2 min-h-40 resize-y`} placeholder="Parçanın kullanım amacı, çalışma koşulları ve beklentileriniz" /></label>
-              <div className="sm:col-span-2"><ContactActions whatsappUrl={whatsappUrl} /></div>
+              <div className="sm:col-span-2"><ContactActions whatsappUrl={whatsappUrl} preview={preview} /></div>
             </div>
           </section>
         )}
@@ -209,6 +210,6 @@ function TechnicalSummary({ fileName, dimensions, solidWeight, material, color, 
   return <section className="border border-white/10 bg-white/[0.025] p-6 md:p-8"><h2 className="text-xl font-bold text-white">Teknik Özet</h2><dl className="mt-6 grid gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2">{items.map(([label, value]) => <div key={label} className="bg-[#0A0A0A] p-4"><dt className="text-xs font-bold uppercase tracking-wider text-white/40">{label}</dt><dd className="mt-2 text-sm font-semibold text-white">{value}</dd></div>)}</dl><p className="mt-5 text-sm">Üretim süresi teknik inceleme sonrasında paylaşılır.</p></section>;
 }
 
-function ContactActions({ whatsappUrl }: { whatsappUrl: string }) {
-  return <div className="flex flex-col gap-3 sm:flex-row"><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#25D366] px-6 py-4 text-sm font-bold text-white hover:bg-[#20b958]"><MessageCircle className="h-5 w-5" />WhatsApp ile İlet</a><a href="#talep-formu" className="inline-flex items-center justify-center gap-2 border border-white/20 px-6 py-4 text-sm font-bold text-white hover:border-white"><span>Talep Formu ile İlet</span><ArrowRight className="h-4 w-4" /></a></div>;
+function ContactActions({ whatsappUrl, preview }: { whatsappUrl: string; preview: boolean }) {
+  return <div className="flex flex-col gap-3 sm:flex-row">{preview ? <span aria-disabled="true" className="inline-flex items-center justify-center gap-2 border border-white/20 px-6 py-4 text-sm font-bold text-white/60"><MessageCircle className="h-5 w-5" />WhatsApp (önizlemede kapalı)</span> : <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#25D366] px-6 py-4 text-sm font-bold text-white hover:bg-[#20b958]"><MessageCircle className="h-5 w-5" />WhatsApp ile İlet</a>}<a href="#talep-formu" className="inline-flex items-center justify-center gap-2 border border-white/20 px-6 py-4 text-sm font-bold text-white hover:border-white"><span>Talep Formu ile İlet</span><ArrowRight className="h-4 w-4" /></a></div>;
 }
