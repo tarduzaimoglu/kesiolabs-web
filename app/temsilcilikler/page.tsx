@@ -59,7 +59,7 @@ export default async function RepresentativesPage() {
                         className="group grid min-w-0 gap-5 bg-white py-7 text-[#151A20] sm:grid-cols-[minmax(180px,38%)_minmax(0,1fr)] sm:items-center sm:gap-12 sm:py-12"
                       >
                         <RepresentativeLogo name={item.name} logo={item.logo} />
-                        <div className="min-w-0"><p className="text-[11px] uppercase tracking-[0.08em] text-[#DA291C] font-semibold">{item.relationship === "our-partner" ? t("İş Ortağımız") : item.relationship === "partner" ? t("İş ortağı") : t("Temsilcilik")}</p><h3 className="mt-1 text-lg font-semibold tracking-tight">{item.name}</h3>
+                        <div className="min-w-0"><p className="text-[11px] uppercase tracking-[0.08em] text-[#DA291C] font-semibold">{item.relationship === "partner" ? t("İş Ortağımız") : t("Temsilcilik")}</p><h3 className="mt-1 text-lg font-semibold tracking-tight">{item.name}</h3>
                         {item.shortDescription && <p className="mt-2 text-sm leading-6 text-[#5B626A]">{item.shortDescription}</p>}
                         {item.websiteUrl && (
                           <a href={item.websiteUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#DA291C] hover:text-black">{t("Web sitesini ziyaret et")}<ExternalLink className="h-4 w-4" />
