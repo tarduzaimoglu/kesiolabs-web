@@ -1,8 +1,8 @@
-// Deliberately preview-only editorial draft. Publish to Strapi separately after
-// the owner approves the final article. Never use this as a production source.
+// Owner-approved editorial article released on 2026-12-22. Source-controlled
+// until a corresponding Strapi record is published; CMS then takes precedence.
 import type { StrapiPost } from "@/lib/strapi";
 
-const draft: StrapiPost = {
+const article: StrapiPost = {
   id: -20261222,
   title: "Metal 3D Baskıda İç Yapının Tasarımı",
   slug: "metal-3d-baskida-ic-yapinin-tasarimi",
@@ -11,7 +11,7 @@ const draft: StrapiPost = {
   articleType: "news",
   category: { title: "Malzeme", slug: "malzeme" },
   coverImage: { url: "/editorial/articles/metal-am-news.webp", alternativeText: "Metal katmanlı imalat ve malzeme inceleme alanına ait editoryal görsel" },
-  previewDraft: true,
+  localEditorial: true,
   contentBlocks: `16 Aralık 2026 tarihinde *Nature* dergisinde yayımlanan bir perspektif makalesi, metal 3D baskının malzeme tasarımındaki rolünü yeniden gündeme taşıdı. Cambridge Üniversitesi’nden Matteo Seita ve Monash Üniversitesi’nden Christopher Hutchinson tarafından hazırlanan yayın, toz yatağında ergitme yönteminde mikro ve mezo ölçekli iç yapıların bölgesel olarak kontrol edilmesine yönelik araştırmaları değerlendiriyor. Çalışma, tek bir yeni deneysel buluşu duyurmaktan ziyade mevcut bilimsel birikimi bir araya getiriyor ve gelecekteki araştırma sorularını ortaya koyuyor.
 
 ## Toz yatağında ergitme nasıl çalışır?
@@ -58,8 +58,4 @@ Malzeme inceleme ve teknik ölçüm ihtiyaçları için [teknik ürün grupları
 - Mikroyapı görseli: [NIST – Metal melted with laser](https://www.nist.gov/image/metal-melted-laser), [NIST kullanım koşulları](https://www.nist.gov/copyrights-disclaimers). Görsel WebP biçimine dönüştürülmüştür.`,
 };
 
-export function previewNewsDraft(): StrapiPost | null {
-  // Vercel's production environment always wins, even if a local flag is set.
-  if (process.env.VERCEL_ENV === "production") return null;
-  return process.env.VERCEL_ENV === "preview" || process.env.KESIO_PREVIEW === "1" ? draft : null;
-}
+export function approvedEditorialNews(): StrapiPost { return article; }

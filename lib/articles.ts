@@ -52,10 +52,10 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
 export function getEditorialPost(post: StrapiPost, locale:Locale="tr"): StrapiPost {
   const filename = getMediaUrl(post.coverImage)?.split("?")[0].split("/").pop();
   const revision = editorial.find(item => item.slug === post.slug && item.originalCover === filename);
-  const localized = locale !== "tr" && (revision || post.previewDraft) ? (locale === "en" ? articleEn : articleDe).find(item => item.slug === post.slug) : undefined;
+  const localized = locale !== "tr" && (revision || post.localEditorial || post.previewDraft) ? (locale === "en" ? articleEn : articleDe).find(item => item.slug === post.slug) : undefined;
   if(localized){
     let body=localized.body;
-    if(post.previewDraft){
+    if(post.localEditorial || post.previewDraft){
       if(locale==="en"){
         body=body.replace("## Why does this matter for materials design?","![NIST microstructure of metal melted and resolidified by laser](/editorial/articles/metal-am-microstructure.webp)\n\n*Separate NIST microstructure example, not a specimen from the Nature study. Source: NIST.*\n\n## Why does this matter for materials design?");
         body+="\n\n## Image credits\n\n- Cover: [Oak Ridge National Laboratory](https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(9067742195).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), resized. Electron-beam manufactured titanium examples; not specimens from the Nature study.\n- Microstructure: [NIST – Metal melted with laser](https://www.nist.gov/image/metal-melted-laser), [NIST use conditions](https://www.nist.gov/copyrights-disclaimers), converted to WebP.";
