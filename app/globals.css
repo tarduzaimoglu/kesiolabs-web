@@ -292,3 +292,13 @@ body {
 @media(prefers-reduced-motion:reduce) {
  .site-header-shell,.site-header-nav,.site-header-utility,.site-brand,.site-logo-light,.site-logo-dark,.site-header .nav-link,.site-header .header-mobile-trigger,.site-header .header-mobile-trigger .menu-mark span {transition:none !important;}
 }
+
+/* Direction-aware hiding moves the entire visible shell without moving its rail.
+   Focus entering the navigation always reveals it, and touch/keyboard menus stay usable. */
+.site-header-shell {
+ transform: translateY(0);
+ transition: transform 350ms cubic-bezier(.4,0,.2,1), background-color var(--header-motion) var(--header-ease), color var(--header-motion) var(--header-ease), box-shadow var(--header-motion) var(--header-ease);
+}
+.site-header[data-hidden="true"] .site-header-shell {transform:translateY(calc(-100% - 24px));pointer-events:none;}
+.site-header[data-hidden="true"] .site-header-shell:has(:focus-visible) {transform:translateY(0);pointer-events:auto;}
+@media(prefers-reduced-motion:reduce) { .site-header-shell {transition:none !important;} }

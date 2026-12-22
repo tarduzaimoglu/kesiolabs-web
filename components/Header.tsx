@@ -24,6 +24,7 @@ const articleLinks = [
 export default function Header({ categories = [] }: { categories?: CatalogCategory[] }) {
   const pathname = usePathname();
   const [compact, setCompact] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const home = pathname === "/";
   const overHero = home && !compact;
   const [desktopMenu, setDesktopMenu] = useState<MenuName>(null);
@@ -36,15 +37,33 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
 
   useEffect(() => {
     let raf = 0;
+    let acceptedY = Math.max(0, window.scrollY);
+    setCompact(acceptedY > 50);
+    setHeaderHidden(false);
     const update = () => {
       raf = 0;
-      setCompact(current => window.scrollY > (current ? 48 : 88));
+      const y = Math.max(0, window.scrollY);
+      setCompact(y > 50);
+      if (y <= 100) {
+        acceptedY = y;
+        setHeaderHidden(false);
+        return;
+      }
+      if (Math.abs(y - acceptedY) < 10) return;
+      const goingDown = y > acceptedY;
+      acceptedY = y;
+      const keyboardFocus = rootRef.current?.querySelector(":focus-visible");
+      if (!goingDown || mobileDialogRef.current?.open || keyboardFocus) {
+        setHeaderHidden(false);
+        return;
+      }
+      setDesktopMenu(null);
+      setHeaderHidden(true);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const dialog = mobileDialogRef.current;
@@ -100,7 +119,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
   const linkClass = (href: string) => `nav-link relative whitespace-nowrap px-1 py-3 text-sm font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DA291C] focus-visible:ring-offset-4 ${active(href) ? "nav-link-active" : ""}`;
 
   return (
-    <header ref={rootRef} onClick={(event) => { if ((event.target as Element).closest("a")) { setDesktopMenu(null); setMobileOpen(false); } }} data-home={home ? "true" : "false"} data-compact={compact ? "true" : "false"} data-over-hero={overHero ? "true" : "false"} className="site-header sticky top-0 z-[100]">
+    <header ref={rootRef} onFocusCapture={() => setHeaderHidden(false)} onClick={(event) => { if ((event.target as Element).closest("a")) { setDesktopMenu(null); setMobileOpen(false); } }} data-hidden={headerHidden && !mobileOpen ? "true" : "false"} data-home={home ? "true" : "false"} data-compact={compact ? "true" : "false"} data-over-hero={overHero ? "true" : "false"} className="site-header sticky top-0 z-[100]">
       <div className="site-header-shell">
       <div className="site-header-utility hidden xl:block" inert={compact} aria-hidden={compact || undefined}><div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6 text-xs"><span>Endüstriyel teknoloji · Tasarım · Üretim</span><div className="flex items-center gap-6"><a href="tel:+905465868005" className="inline-flex items-center gap-2 hover:underline"><Phone className="h-3.5 w-3.5 text-[#EF756C]"/>0546 586 80 05</a><a href="mailto:info@kesiolabs.com" className="inline-flex items-center gap-2 hover:underline"><Mail className="h-3.5 w-3.5 text-[#EF756C]"/>info@kesiolabs.com</a><a href={COMPANY_LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="KesioLabs LinkedIn" className="inline-flex h-9 w-9 items-center justify-center hover:opacity-75"><Linkedin className="h-4 w-4"/></a></div></div></div>
       <div className="site-header-nav mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
