@@ -4,10 +4,10 @@ import { useT } from "@/lib/i18n/client";
 import Link, { LanguageSelector } from "@/lib/i18n/client";
 import { stripLocale } from "@/lib/i18n/locale";
 import Image from "next/image";
-import { COMPANY_INSTAGRAM, COMPANY_LINKEDIN } from "@/lib/social";
+import SocialLinks from "@/components/SocialLinks";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Instagram, Linkedin, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
 import type { CatalogCategory } from "@/lib/strapi";
 
 type MenuName = "products" | "solutions" | "articles" | null;
@@ -125,7 +125,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
   return (
     <header ref={rootRef} onFocusCapture={() => setHeaderHidden(false)} onClick={(event) => { if ((event.target as Element).closest("a")) { setDesktopMenu(null); setMobileOpen(false); } }} data-hidden={headerHidden && !mobileOpen ? "true" : "false"} data-home={home ? "true" : "false"} data-compact={compact ? "true" : "false"} data-over-hero={overHero ? "true" : "false"} className="site-header sticky top-0 z-[100]">
       <div className="site-header-shell">
-      <div className="site-header-utility hidden xl:block" inert={compact} aria-hidden={compact || undefined}><div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6 text-xs"><span>{t("Endüstriyel teknoloji · Tasarım · Üretim")}</span><div className="flex items-center gap-6"><a href="tel:+905465868005" className="inline-flex items-center gap-2 hover:underline"><Phone className="h-3.5 w-3.5 text-[#EF756C]"/>0546 586 80 05</a><a href="mailto:info@kesiolabs.com" className="inline-flex items-center gap-2 hover:underline"><Mail className="h-3.5 w-3.5 text-[#EF756C]"/>info@kesiolabs.com</a><a href={COMPANY_LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="KesioLabs LinkedIn" className="inline-flex h-9 w-9 items-center justify-center hover:opacity-75"><Linkedin className="h-4 w-4"/></a><a href={COMPANY_INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="KesioLabs Instagram" className="inline-flex h-9 w-9 items-center justify-center hover:opacity-75"><Instagram className="h-4 w-4"/></a></div></div></div>
+      <div className="site-header-utility hidden xl:block" inert={compact} aria-hidden={compact || undefined}><div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6 text-xs"><span>{t("Endüstriyel teknoloji · Tasarım · Üretim")}</span><div className="flex items-center gap-6"><a href="tel:+905465868005" className="inline-flex items-center gap-2 hover:underline"><Phone className="h-3.5 w-3.5 text-[#EF756C]"/>0546 586 80 05</a><a href="mailto:info@kesiolabs.com" className="inline-flex items-center gap-2 hover:underline"><Mail className="h-3.5 w-3.5 text-[#EF756C]"/>info@kesiolabs.com</a><SocialLinks variant="utility"/></div></div></div>
       <div className="site-header-nav mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="site-brand relative block shrink-0" aria-label={t("KesioLabs ana sayfa")}>
           <Image src="/kesiolabs-official-logo.png" alt="KesioLabs" width={2172} height={724} sizes="(min-width:1280px) 220px,(min-width:640px) 190px,164px" priority className="site-logo-light absolute inset-0 h-full w-full object-contain" />
@@ -187,7 +187,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
           </nav>
           <div className="shrink-0 border-t border-[#E1E4E7] bg-[#F3F4F5] px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <Link href="/contact" className="editorial-action flex min-h-12 items-center justify-between gap-3 bg-[#DA291C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B62418]">{t("İletişim / Teklif iste")}<ArrowUpRight className="h-4 w-4 shrink-0"/></Link>
-            <a href="mailto:info@kesiolabs.com" className="mt-2 flex min-h-11 items-center justify-center gap-2 break-all text-xs text-[#5B626A]"><Mail className="h-4 w-4 shrink-0"/>info@kesiolabs.com</a><a href={COMPANY_LINKEDIN} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 text-xs font-semibold" aria-label="KesioLabs LinkedIn"><Linkedin className="h-4 w-4"/>LinkedIn</a><a href={COMPANY_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 text-xs font-semibold" aria-label="KesioLabs Instagram"><Instagram className="h-4 w-4"/>Instagram</a>
+            <a href="mailto:info@kesiolabs.com" className="mt-2 flex min-h-11 items-center justify-center gap-2 break-all text-xs text-[#5B626A]"><Mail className="h-4 w-4 shrink-0"/>info@kesiolabs.com</a><SocialLinks variant="mobile"/>
           </div>
         </div>
       </dialog>
