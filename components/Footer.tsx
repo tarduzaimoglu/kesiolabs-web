@@ -6,7 +6,7 @@ const address = "Acıbadem Mahallesi, Akçaağaç Sokak No: 8 Üsküdar, İstanb
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#10151A] text-white">
-      <div className="mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-7 px-5 py-10 min-[390px]:grid-cols-2 sm:px-8 md:gap-9 md:py-12 lg:grid-cols-4">
         <div>
           <Link href="/" className="text-2xl font-black italic tracking-[-0.045em]">KESIO<span className="text-[#DA291C]">LABS</span></Link>
           <p className="mt-5 text-sm leading-7 text-[#B7B7B7]">Endüstriyel ekipman, ürün geliştirme, dijital üretim ve projeye özel çözümler.</p>
@@ -15,7 +15,7 @@ export default function Footer() {
           <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">İletişim</h2>
           <div className="mt-5 space-y-4 text-sm text-[#B7B7B7]">
             <a className="flex gap-3 hover:text-white" href="tel:+905465868005"><Phone className="h-4 w-4 text-[#DA291C]" />0546 586 80 05</a>
-            <a className="flex gap-3 hover:text-white" href="mailto:info@kesiolabs.com"><Mail className="h-4 w-4 text-[#DA291C]" />info@kesiolabs.com</a>
+            <a className="flex gap-3 hover:text-white" href="mailto:info@kesiolabs.com"><Mail className="h-4 w-4 shrink-0 text-[#DA291C]" /><span className="min-w-0 break-all">info@kesiolabs.com</span></a>
             <a className="flex gap-3 leading-6 hover:text-white" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[#DA291C]" />{address}</a>
           </div>
         </div>

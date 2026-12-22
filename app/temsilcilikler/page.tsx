@@ -48,7 +48,7 @@ export default async function RepresentativesPage() {
                     <h2 className="text-2xl font-bold">{group?.title ?? "İş ortaklarımız"}</h2>
                     <span className="text-xs font-bold text-black/45">{items.length} marka</span>
                   </div>
-                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className={"grid gap-5 sm:grid-cols-2 " + (items.length === 2 ? "" : "lg:grid-cols-3")}>
                     {items.map((item) => (
                       <article
                         key={item.id}
