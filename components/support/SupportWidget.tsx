@@ -30,9 +30,9 @@ export default function SupportWidget({mode}:{mode:"demo"|"ai"}){
   }catch{if(seq.current===id)setMessages(prev=>[...prev,{id,question,answer:answerSupport("",locale)}]);}
   finally{if(seq.current===id)setBusy(false)}
  }
- return <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] right-3 z-50 sm:bottom-6 sm:right-6">
+ return <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] right-3 z-[120] sm:bottom-6 sm:right-6">
  <button ref={launcher} type="button" onClick={()=>setOpen(v=>!v)} aria-label={open?c.close:c.open} aria-expanded={open} aria-controls="kesio-support-panel" className={"ml-auto flex h-14 items-center gap-2 rounded-full bg-[#DA291C] px-4 text-sm font-semibold text-white shadow-lg outline-offset-4 transition-colors hover:bg-[#B92117] focus-visible:outline-2 focus-visible:outline-[#DA291C] "+(open?"w-14 justify-center px-0":"")}>{open?<X aria-hidden size={24}/>:<><MessageCircle aria-hidden size={23}/><span>{c.open}</span></>}</button>
- {open&&<section id="kesio-support-panel" role="region" aria-label={c.title} className="absolute bottom-[68px] right-0 flex h-[min(580px,calc(100dvh-92px))] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white text-[#151A20] shadow-[0_18px_65px_rgba(0,0,0,.21)]">
+ {open&&<section id="kesio-support-panel" role="region" aria-label={c.title} className="absolute bottom-[68px] right-0 flex h-[min(580px,calc(100dvh-100px-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] w-[min(390px,calc(100vw-24px))] sm:h-[min(580px,calc(100dvh-112px-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white text-[#151A20] shadow-[0_18px_65px_rgba(0,0,0,.21)]">
  <header className="flex shrink-0 items-center gap-3 bg-[#151A20] px-4 py-4 text-white">
  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10"><Sparkles aria-hidden size={20}/></span>
  <div className="min-w-0 flex-1"><h2 className="text-[15px] font-bold leading-tight">{c.title}</h2><p className="mt-1 text-xs text-white/75">{mode==="demo"?c.demo:c.ai}</p></div>
