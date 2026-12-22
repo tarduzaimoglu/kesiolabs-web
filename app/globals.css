@@ -266,9 +266,6 @@ body {
   .site-header[data-home="true"] + #main-content {margin-top:-132px;}
   .site-header[data-home="true"] + #main-content > main > section:first-child {padding-top:132px;}
 }
-@media(prefers-reduced-motion:reduce) {
- .site-header-shell,.site-header-nav,.site-header-utility,.site-brand,.site-logo-light,.site-logo-dark {transition:none !important;}
-}
 
 /* A single visual cadence controls the entire adaptive header, in both directions.
    Logo variants are stacked in the same box; neither image is replaced on scroll. */
@@ -289,9 +286,6 @@ body {
 .site-header .nav-link {transition:color var(--header-motion) var(--header-ease);}
 .site-header .header-mobile-trigger {border:1px solid transparent; transition:background-color var(--header-motion) var(--header-ease),border-color var(--header-motion) var(--header-ease);}
 .site-header .header-mobile-trigger .menu-mark span {transition:background-color var(--header-motion) var(--header-ease),width 180ms ease,transform 180ms ease;}
-@media(prefers-reduced-motion:reduce) {
- .site-header-shell,.site-header-nav,.site-header-utility,.site-brand,.site-logo-light,.site-logo-dark,.site-header .nav-link,.site-header .header-mobile-trigger,.site-header .header-mobile-trigger .menu-mark span {transition:none !important;}
-}
 
 /* Direction-aware hiding moves the entire visible shell without moving its rail.
    Focus entering the navigation always reveals it, and touch/keyboard menus stay usable. */
@@ -301,7 +295,6 @@ body {
 }
 .site-header[data-hidden="true"] .site-header-shell {transform:translateY(calc(-100% - 24px));pointer-events:none;}
 .site-header[data-hidden="true"] .site-header-shell:has(:focus-visible) {transform:translateY(0);pointer-events:auto;}
-@media(prefers-reduced-motion:reduce) { .site-header-shell {transition:none !important;} }
 /* Keyboard focus must become visible before the browser scrolls it into view. */
 .site-header[data-hidden="true"] .site-header-shell:has(:focus-visible) {transition:none !important;}
 
@@ -331,6 +324,8 @@ body {
 .site-header .site-header-nav {transition:height var(--header-motion) var(--header-ease),border-color var(--header-dissolve) var(--header-dissolve-ease);}
 .site-header .header-mobile-trigger {transition:background-color var(--header-dissolve) var(--header-dissolve-ease),border-color var(--header-dissolve) var(--header-dissolve-ease);}
 .site-header .header-mobile-trigger .menu-mark span {transition:background-color var(--header-dissolve) var(--header-dissolve-ease),width 180ms ease,transform 180ms ease;}
-@media(prefers-reduced-motion:reduce) {
- .site-header-shell,.site-header-shell::before,.site-header-shell::after,.site-logo-light,.site-logo-dark,.site-header .nav-link,.site-header .site-header-utility,.site-header .site-header-nav,.site-header .header-mobile-trigger,.site-header .header-mobile-trigger .menu-mark span {transition:none !important;}
-}
+/* Switch text contrast at the dissolve midpoint rather than interpolating
+   through illegible gray-on-gray; photographic surfaces still crossfade. */
+.site-header .nav-link {transition:color var(--header-dissolve) steps(2,jump-none);}
+
+/* At the site owner’s explicit request, scroll header state transitions remain animated. Keyboard focus reveal above remains immediate; other page and menu motion preferences are unchanged. */

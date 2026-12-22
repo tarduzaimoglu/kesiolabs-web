@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { COMPANY_LINKEDIN } from "@/lib/social";
-import { ArrowUpRight, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { COMPANY_INSTAGRAM, COMPANY_LINKEDIN } from "@/lib/social";
+import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 const address = "Acıbadem Mahallesi, Akçaağaç Sokak No: 8 Üsküdar, İstanbul";
 const solutions = [
@@ -48,7 +48,7 @@ export default function Footer() {
               <a className="flex min-h-11 items-center gap-3 hover:text-white" href="tel:+905465868005"><Phone className="h-4 w-4 shrink-0 text-[#EF756C]"/>0546 586 80 05</a>
               <a className="flex min-h-11 items-center gap-3 hover:text-white" href="mailto:info@kesiolabs.com"><Mail className="h-4 w-4 shrink-0 text-[#EF756C]"/><span className="min-w-0 break-all">info@kesiolabs.com</span></a>
               <a className="flex min-h-11 items-start gap-3 py-2 hover:text-white" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address)} target="_blank" rel="noreferrer"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EF756C]"/><span className="min-w-0">{address}</span></a>
-              <a className="flex min-h-11 items-center gap-3 hover:text-white" href={COMPANY_LINKEDIN} target="_blank" rel="noopener noreferrer"><Linkedin className="h-4 w-4 shrink-0 text-[#EF756C]"/>LinkedIn</a>
+              <a className="flex min-h-11 items-center gap-3 hover:text-white" href={COMPANY_LINKEDIN} target="_blank" rel="noopener noreferrer"><Linkedin className="h-4 w-4 shrink-0 text-[#EF756C]"/>LinkedIn</a><a className="flex min-h-11 items-center gap-3 hover:text-white" href={COMPANY_INSTAGRAM} target="_blank" rel="noopener noreferrer"><Instagram className="h-4 w-4 shrink-0 text-[#EF756C]"/>Instagram</a>
             </address>
           </div>
         </div>
