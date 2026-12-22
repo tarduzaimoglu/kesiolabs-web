@@ -5,11 +5,11 @@ const address = "Acıbadem Mahallesi, Akçaağaç Sokak No: 8 Üsküdar, İstanb
 
 export default function Footer() {
   return (
-    <footer className="border-t-4 border-[#DA291C] bg-black text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-white/10 bg-[#10151A] text-white">
+      <div className="mx-auto grid max-w-7xl gap-9 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="text-2xl font-black italic tracking-[-0.045em]">KESIO<span className="text-[#DA291C]">LABS</span></Link>
-          <p className="mt-5 text-sm leading-7 text-[#B7B7B7]">İşletmeler için dijital üretim, 3D baskı ve endüstriyel tasarım çözümleri.</p>
+          <p className="mt-5 text-sm leading-7 text-[#B7B7B7]">Endüstriyel ekipman, ürün geliştirme, dijital üretim ve projeye özel çözümler.</p>
         </div>
         <div>
           <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">İletişim</h2>
@@ -20,15 +20,15 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em]">Keşfet</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.2em]">Çözümler</h2>
           <div className="mt-5 grid gap-3 text-sm text-[#B7B7B7]">
-            <Link href="/products" className="hover:text-white">Ürünler</Link><Link href="/temsilcilikler" className="hover:text-white">Temsilcilikler</Link><Link href="/makaleler" className="hover:text-white">Makaleler</Link><Link href="/contact" className="hover:text-white">İletişim</Link>
+            <Link href="/products" className="hover:text-white">Teknik ekipman</Link><Link href="/3d-uretim?mode=design" className="hover:text-white">Endüstriyel tasarım</Link><Link href="/3d-uretim" className="hover:text-white">3D baskı ve prototipleme</Link><Link href="/custom-products" className="hover:text-white">Projeye özel üretim</Link><Link href="/#uygulamalar" className="hover:text-white">Uygulama alanları</Link>
           </div>
         </div>
         <div>
           <h2 className="text-xs font-bold uppercase tracking-[0.2em]">Kurumsal</h2>
           <div className="mt-5 grid gap-3 text-sm text-[#B7B7B7]">
-            <Link href="/about" className="hover:text-white">Hakkımızda</Link><Link href="/privacy-policy" className="hover:text-white">Gizlilik Politikası</Link><Link href="/delivery-returns" className="hover:text-white">Teslimat ve İade</Link><Link href="/faq" className="hover:text-white">Sık Sorulan Sorular</Link>
+            <Link href="/about" className="hover:text-white">Hakkımızda</Link><Link href="/temsilcilikler" className="hover:text-white">Temsilcilikler</Link><Link href="/makaleler" className="hover:text-white">Bilgi merkezi</Link><Link href="/privacy-policy" className="hover:text-white">Gizlilik Politikası</Link><Link href="/delivery-returns" className="hover:text-white">Teslimat ve İade</Link><Link href="/faq" className="hover:text-white">Sık Sorulan Sorular</Link>
           </div>
         </div>
       </div>

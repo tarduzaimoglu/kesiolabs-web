@@ -575,7 +575,7 @@ export async function getRepresentatives(): Promise<Representative[]> {
     "/api/representatives?sort=sortOrder:asc&populate[0]=logo&populate[1]=group&pagination[pageSize]=200",
     { next: { revalidate: 300 } },
   );
-  return unwrapCollection(res).map((x: AnyObj) => {
+  const representatives: Representative[] = unwrapCollection(res).map((x: AnyObj) => {
     const group = unwrapRelation(x?.group);
     return {
       id: String(x?.id ?? x?.documentId ?? ""),
@@ -588,6 +588,12 @@ export async function getRepresentatives(): Promise<Representative[]> {
       groupSlug: group?.slug ? String(group.slug) : null,
     };
   });
+  // Owner-approved representative, until the CMS record is published. Official brand logo:
+  // https://admin.troy-met.com/content/media/uploads/Company/logo.svg
+  if (!representatives.some(item => item.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === "troymet" || item.name.toLowerCase().replace(/[^a-z0-9]/g, "").includes("troymet") || item.websiteUrl.includes("troy-met.com"))) {
+    representatives.push({ id: "approved-troy-met", name: "Troy-Met", slug: "troy-met", logo: "/representatives/troy-met.png", shortDescription: "Endüstriyel kalite kontrol ve test sistemleri", websiteUrl: "https://www.troy-met.com/", sortOrder: 999, groupSlug: null });
+  }
+  return representatives;
 }
 
 /* ---------------------------------------

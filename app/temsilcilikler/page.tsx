@@ -28,10 +28,10 @@ export default async function RepresentativesPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      <section className="border-b border-black/10 bg-black px-6 py-20 text-white">
+      <section className="border-b border-black/10 bg-[#151A20] px-5 py-14 sm:px-8 md:py-[72px] text-white">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#DA291C]">Markalar</p>
-          <h1 className="mt-5 text-4xl font-bold tracking-[-0.04em] md:text-6xl">Temsilcilikler</h1>
+          <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-5xl">Temsilcilikler</h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-[#B7B7B7]">
             Birlikte çalıştığımız teknoloji markalarını ve çözüm alanlarını inceleyin.
           </p>
@@ -52,7 +52,7 @@ export default async function RepresentativesPage() {
                     {items.map((item) => (
                       <article
                         key={item.id}
-                        className="group flex min-h-80 flex-col border border-black/10 bg-white p-6 transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-[#DA291C]/40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)]"
+                        className="group flex min-h-72 flex-col border border-black/10 bg-white p-6 transition-[transform,box-shadow,border-color] hover:border-[#DA291C]/40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.10)]"
                       >
                         <RepresentativeLogo name={item.name} logo={item.logo} />
                         <h3 className="mt-6 text-xl font-bold tracking-tight">{item.name}</h3>
