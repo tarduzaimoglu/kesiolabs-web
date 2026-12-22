@@ -5,8 +5,8 @@ import cms from "./cms-products.json";
 import supplemental from "./supplemental.json";
 type Map = Record<string,string>;
 const dictionaries:Record<"en"|"de",Map>={
- en:{...cms.en,...marketing.en,...ui.en,...supplemental.en,"Dil seçin":"Choose language","kg/varil":"kg/barrel"},
- de:{...cms.de,...marketing.de,...ui.de,...supplemental.de,"Dil seçin":"Sprache wählen","kg/varil":"kg/Fass"},
+ en:{...cms.en,...marketing.en,...ui.en,...supplemental.en,"Dil seçin":"Choose language","kg/varil":"kg/barrel","İş Ortağımız":"Our partner"},
+ de:{...cms.de,...marketing.de,...ui.de,...supplemental.de,"Dil seçin":"Sprache wählen","kg/varil":"kg/Fass","İş Ortağımız":"Unser Partner"},
 };
 export function translate(locale:Locale,text:string):string {
  if(locale==="tr" || typeof text!=="string")return text;
