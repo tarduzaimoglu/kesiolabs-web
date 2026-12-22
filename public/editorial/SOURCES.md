@@ -6,3 +6,5 @@ All photographs were downloaded from the publisher's direct CDN on 2026-12-22 an
 - fdm-process.webp — Jakub Zerdzicki, "Precision 3D Printing in a Modern Workshop": https://www.pexels.com/photo/precision-3d-printing-in-a-modern-workshop-31121900/
 - optical-inspection.webp — Edward Jenner, "Close-Up Shot of a Microscope": https://www.pexels.com/photo/close-up-shot-of-a-microscope-4033307/
 - engineering-design.webp — ThisIsEngineering, "Female Engineer Designing Equipment": https://www.pexels.com/photo/female-engineer-designing-equipment-3861938/
+
+- precision-mechanism-hero.webp — James Hayward, "Close Up of Details in the Machine Structure": https://www.pexels.com/photo/close-up-of-details-in-the-machine-structure-17126404/ (decorative industrial hero image, not a KesioLabs machine or facility).

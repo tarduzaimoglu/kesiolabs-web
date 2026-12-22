@@ -39,21 +39,21 @@ function CategoryCard({ category, count }: { category: CatalogCategory; count: n
 export default async function HomePage() {
   const [categories, products, representatives, posts] = await Promise.all([getCatalogCategories().catch(() => []), getCatalogProducts().catch(() => []), getRepresentatives().catch(() => []), getPosts().catch(() => [])]);
   const latestPosts = posts.slice(0, 3);
-  const heroEquipment = categories.find(c => c.image)?.image;
 
   return <main className="overflow-hidden bg-white text-[#171B20]">
-    <section className="relative isolate bg-[#151A20] text-white">
-      <div className="relative mx-auto grid max-w-[1600px] lg:grid-cols-[52%_48%]">
-        <div className="relative z-10 flex flex-col justify-center px-5 py-10 sm:px-10 sm:py-20 lg:min-h-[530px] lg:py-24 xl:pl-20">
-          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/75"><span className="h-[3px] w-9 bg-[#DA291C]"/> KesioLabs · Teknoloji ve üretim</div>
-          <h1 className="mt-6 max-w-3xl break-words text-[clamp(2.4rem,4.8vw,4.7rem)] font-semibold leading-[1.03] tracking-[-0.045em]">Endüstriyel teknoloji, tasarım ve üretim çözümleri.</h1>
-          <p className="mt-6 max-w-xl text-[1.02rem] leading-7 text-white/73 sm:text-lg sm:leading-8">Laboratuvar ve üretim ekipmanlarından 3D baskı ve ürün geliştirmeye, teknik ihtiyaçlarınıza uygun çözümü birlikte belirliyoruz.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Link href="/products" className="inline-flex min-h-12 items-center gap-3 bg-[#DA291C] px-5 py-3 text-sm font-bold transition-colors hover:bg-[#B62418] sm:px-6">Ürünleri inceleyin <ArrowRight className="h-4 w-4" /></Link><Link href="/contact" className="inline-flex min-h-12 items-center gap-3 border border-white/40 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white hover:text-[#151A20] sm:px-6">Projenizi paylaşın <ArrowUpRight className="h-4 w-4" /></Link></div>
-        </div>
-        <div className="relative grid min-h-0 grid-cols-[1.1fr_.9fr] grid-rows-2 gap-1 border-t border-white/10 bg-[#222930] lg:border-l lg:border-t-0" aria-hidden="true">
-          <div className="relative row-span-2 min-h-[205px] overflow-hidden sm:min-h-[360px] lg:min-h-full"><Image src="/editorial/precision-parts.webp" alt="" fill priority sizes="(min-width:1024px) 26vw,55vw" className="object-contain bg-white" /><div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"/><p className="absolute bottom-3 left-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:bottom-5 sm:left-5 sm:text-xs">Tasarım ve geliştirme · Temsili</p></div>
-          <div className="relative min-h-0 overflow-hidden"><Image src="/editorial/fdm-process.webp" alt="" fill priority sizes="(min-width:1024px) 22vw,45vw" className="object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"/><p className="absolute bottom-3 left-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:bottom-4 sm:text-xs">Dijital üretim · Temsili</p></div>
-          <div className="relative min-h-0 overflow-hidden bg-white">{heroEquipment ? <Image src={heroEquipment} alt="" fill sizes="(min-width:1024px) 22vw,45vw" className="object-contain p-[10%]" /> : <Image src="/blog/covers/tasarim-1.jpg" alt="" fill sizes="(min-width:1024px) 22vw,45vw" className="object-contain p-[6%]" />}<p className="absolute bottom-3 left-3 bg-[#151A20] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white sm:bottom-4 sm:text-xs">Teknik ekipman</p></div>
+    <section className="relative isolate overflow-hidden bg-[#151A20] text-white">
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Image src="/editorial/precision-mechanism-hero.webp" alt="" fill priority sizes="100vw" className="object-cover object-center" />
+        <div className="absolute inset-0 bg-[#10151A]/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#10151A]/20 via-[#10151A]/10 to-[#10151A]/35" />
+      </div>
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center px-5 py-14 text-center sm:px-8 sm:py-20 lg:min-h-[470px] lg:py-24">
+        <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.13em] text-white/90 sm:text-xs"><span aria-hidden="true" className="h-[3px] w-7 shrink-0 bg-[#DA291C]" /> KesioLabs · Teknoloji ve üretim</div>
+        <h1 className="mt-5 max-w-4xl break-words text-[clamp(2.1rem,4.7vw,4.2rem)] font-semibold leading-[1.08] tracking-[-0.04em]">Endüstriyel teknoloji, tasarım ve üretim çözümleri.</h1>
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-white/90 sm:text-lg sm:leading-8">Laboratuvar ve üretim ekipmanlarından 3D baskı ve ürün geliştirmeye, teknik ihtiyaçlarınıza uygun çözümü birlikte belirliyoruz.</p>
+        <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-9 sm:w-auto">
+          <Link href="/products" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#DA291C] px-5 py-3 text-sm font-bold transition-colors hover:bg-[#B62418] sm:px-6">Ürünleri inceleyin <ArrowRight className="h-4 w-4 shrink-0" /></Link>
+          <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-3 border border-white/60 bg-[#151A20]/25 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white hover:text-[#151A20] sm:px-6">Projenizi paylaşın <ArrowUpRight className="h-4 w-4 shrink-0" /></Link>
         </div>
       </div>
     </section>
