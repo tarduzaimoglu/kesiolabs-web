@@ -570,7 +570,7 @@ export type Representative = {
   websiteUrl: string;
   sortOrder: number;
   groupSlug: string | null;
-  relationship?: "partner" | "representative";
+  relationship?: "partner" | "representative" | "our-partner";
 };
 
 export async function getRepresentativeGroups(): Promise<RepresentativeGroup[]> {
@@ -604,16 +604,17 @@ export async function getRepresentatives(): Promise<Representative[]> {
       groupSlug: group?.slug ? String(group.slug) : null,
     };
   });
-  // Owner-approved representative, until the CMS record is published. Official brand logo:
+  // Owner-approved business partner, until the CMS record is published. Official brand logo:
   // https://admin.troy-met.com/content/media/uploads/Company/logo.svg
-  if (!representatives.some(item => item.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === "troymet" || item.name.toLowerCase().replace(/[^a-z0-9]/g, "").includes("troymet") || item.websiteUrl.includes("troy-met.com"))) {
-    representatives.push({ id: "approved-troy-met", name: "Troy-Met", slug: "troy-met", logo: "/representatives/troy-met.png", shortDescription: "Endüstriyel kalite kontrol ve test sistemleri", websiteUrl: "https://www.troy-met.com/", sortOrder: 999, groupSlug: null });
+  const isTroy = (item: Representative) => item.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === "troymet" || item.name.toLowerCase().replace(/[^a-z0-9]/g, "").includes("troymet") || item.websiteUrl.includes("troy-met.com");
+  if (!representatives.some(isTroy)) {
+    representatives.push({ id: "approved-troy-met", name: "Troy-Met", slug: "troy-met", logo: "/representatives/troy-met.png", shortDescription: "Endüstriyel kalite kontrol ve test sistemleri", websiteUrl: "https://www.troy-met.com/", sortOrder: 999, groupSlug: null, relationship: "our-partner" });
   }
   const isLeeb = (item: Representative) => item.slug.toLowerCase().includes("leeb") || item.name.toLowerCase().includes("leeb") || item.websiteUrl.includes("leebtest.com");
   if (!representatives.some(isLeeb)) {
     representatives.push({ id: "approved-leeb", name: "LEEB Instrument", slug: "leeb-instrument", logo: "/representatives/leeb.png", shortDescription: "Metalurjik mikroskoplar ve malzeme ölçüm cihazları", websiteUrl: "https://leebtest.com/", sortOrder: 1000, groupSlug: null, relationship: "partner" });
   }
-  return representatives.map(item => isLeeb(item) ? {...item, relationship:"partner", logo:"/representatives/leeb.png", shortDescription:"Metalurjik mikroskoplar ve malzeme ölçüm cihazları"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("vnici") || item.logo === "/representatives/vnici-transparent.png" ? {...item,shortDescription:"Endüstriyel 3D baskı ve eklemeli imalat sistemleri"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("troymet") ? {...item,shortDescription:"Endüstriyel kalite kontrol ve test sistemleri"} : item);
+  return representatives.map(item => isLeeb(item) ? {...item, relationship:"partner", logo:"/representatives/leeb.png", shortDescription:"Metalurjik mikroskoplar ve malzeme ölçüm cihazları"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("vnici") || item.logo === "/representatives/vnici-transparent.png" ? {...item,shortDescription:"Endüstriyel 3D baskı ve eklemeli imalat sistemleri"} : isTroy(item) ? {...item,relationship:"our-partner",shortDescription:"Endüstriyel kalite kontrol ve test sistemleri"} : item);
 }
 
 /* ---------------------------------------
