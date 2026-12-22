@@ -1,17 +1,155 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import sanitizeHtml from "sanitize-html";
-import { ArrowLeft, Calendar } from "lucide-react";
-import { getCategoryTitle, getMediaUrl, getPostBySlug, getPosts } from "@/lib/strapi";
+import { ArrowLeft, ArrowUpRight, Calendar, Clock3 } from "lucide-react";
+import { getCategorySlug, getCategoryTitle, getPostBySlug, getPosts, mediaUrl, type StrapiPost } from "@/lib/strapi";
+
+import { getArticleCover } from "@/lib/articles";
 
 const typeLabels: Record<string, string> = { article: "Makale", news: "Haber", "application-note": "Uygulama Notu" };
-function dateTR(value?: string) { return value ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(value)) : ""; }
-function safeContent(value: unknown) { if (typeof value !== "string") return ""; return sanitizeHtml(value, { allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]), allowedAttributes: { a: ["href", "target", "rel"], img: ["src", "alt", "title", "width", "height"] }, transformTags: { a: sanitizeHtml.simpleTransform("a", { target: "_blank", rel: "noopener noreferrer" }) } }); }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const post = await getPostBySlug(slug); if (!post) return { title: "Makale bulunamadı" }; const image = getMediaUrl(post.coverImage); return { title: post.title, description: post.excerpt, alternates: { canonical: `/makaleler/${slug}` }, openGraph: { title: post.title, description: post.excerpt, type: "article", images: image ? [image] : [] } }; }
+function validDate(value?: string) {
+  return typeof value === "string" && value.trim() && !Number.isNaN(Date.parse(value)) ? value : undefined;
+}
+
+function dateTR(value?: string) {
+  const date = validDate(value);
+  return date ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(date)) : "";
+}
+
+// Existing CMS posts contain plain text / Markdown. Actual HTML bodies from the
+// CMS remain supported, but are sanitized before rendering.
+function isHtml(value: string) {
+  return /<(?:p|div|section|article|h[1-6]|ul|ol|li|blockquote|table|img|figure|pre|strong|em|br|a)(?:\s[^<>]*|\s*\/?)>/i.test(value);
+}
+
+function safeHtml(value: string) {
+  return sanitizeHtml(value, {
+    allowedTags: Array.from(new Set([...sanitizeHtml.defaults.allowedTags, "img", "figure", "figcaption", "h2", "h3", "h4"])),
+    allowedAttributes: {
+      a: ["href", "target", "rel"],
+      img: ["src", "alt", "title", "width", "height", "loading", "decoding"],
+    },
+    allowedSchemes: ["http", "https", "mailto", "tel"],
+    allowedSchemesByTag: { img: ["http", "https"] },
+    allowProtocolRelative: false,
+    transformTags: {
+      h1: "h2",
+      a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }, true),
+      img: (tagName, attribs) => ({
+        tagName,
+        attribs: {
+          ...attribs,
+          src: mediaUrl(attribs.src) || "",
+          loading: "lazy",
+          decoding: "async",
+        },
+      }),
+    },
+  });
+}
+
+function articleText(value: string, html: boolean) {
+  const text = html ? sanitizeHtml(value.replace(/<\/?(?:p|div|li|h[1-6]|br|blockquote|td|tr)\b[^>]*>/gi, " "), { allowedTags: [], allowedAttributes: {} }) : value;
+  return text.replace(/[#*_~\x60]+/g, " ").trim();
+}
+
+function readingMinutes(value: string, html: boolean) {
+  const text = articleText(value, html);
+  if (!text) return 0;
+  const words = text.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu)?.length || 0;
+  return words ? Math.max(1, Math.ceil(words / 210)) : 0;
+}
+
+function relatedPosts(post: StrapiPost, allPosts: StrapiPost[]) {
+  const category = getCategorySlug(post.category);
+  const type = post.articleType;
+  const time = (item: StrapiPost) => validDate(item.date) ? Date.parse(item.date!) : 0;
+  return allPosts.filter(item => item.slug !== post.slug).sort((a,b) => {
+    const sameCategory = (item: StrapiPost) => category && getCategorySlug(item.category) === category ? 1 : 0;
+    const sameType = (item: StrapiPost) => type && item.articleType === type ? 1 : 0;
+    return sameCategory(b) - sameCategory(a) || sameType(b) - sameType(a) || time(b) - time(a);
+  }).slice(0,3);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
+  if (!post) return { title: "Makale bulunamadı" };
+  const cover = getArticleCover(post);
+  const image = cover.src;
+  const publishedTime = validDate(post.date);
+  return {
+    title: post.title, description: post.excerpt,
+    alternates: { canonical: "/makaleler/" + slug },
+    openGraph: {
+      title: post.title, description: post.excerpt, type: "article",
+      ...(publishedTime ? { publishedTime } : {}),
+      images: image ? [image] : [],
+    },
+  };
+}
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params; const post = await getPostBySlug(slug); if (!post) notFound(); const all = await getPosts(); const related = all.filter((item) => item.slug !== slug).slice(0, 3); const image = getMediaUrl(post.coverImage); const html = safeContent(post.contentBlocks);
-  return <main className="min-h-screen bg-white"><article><header className="border-b border-black/10 bg-[#F3F4F5] px-5 py-9 text-[#151A20] sm:px-8 md:py-12"><div className="mx-auto max-w-4xl"><Link href="/makaleler" className="inline-flex items-center gap-2 text-sm font-bold text-[#5B626A] hover:text-[#DA291C]"><ArrowLeft className="h-4 w-4" />Makalelere dön</Link><div className="mt-5 flex flex-wrap gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#DA291C]"><span>{post.articleType ? typeLabels[post.articleType] : "Makale"}</span>{getCategoryTitle(post.category) && <span className="text-[#5B626A]">{getCategoryTitle(post.category)}</span>}</div><h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">{post.title}</h1><p className="mt-4 text-base leading-7 text-[#5B626A]">{post.excerpt}</p><div className="mt-8 flex items-center gap-2 text-sm text-[#5B626A]"><Calendar className="h-4 w-4 text-[#DA291C]" /><time>{dateTR(post.date)}</time></div></div></header>{image && <div className="mx-auto max-w-6xl px-6 pt-10"><img src={image} alt={post.title} className="max-h-[620px] w-full object-cover" /></div>}<div className="mx-auto max-w-3xl px-6 py-14"><div className="article-content" dangerouslySetInnerHTML={{ __html: html || `<p>${post.excerpt ?? ""}</p>` }} /></div></article>{related.length > 0 && <section className="border-t border-black/10 bg-black/[0.025] px-6 py-14"><div className="mx-auto max-w-6xl"><h2 className="text-2xl font-bold">Diğer Makaleler</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{related.map((item) => <Link key={item.slug} href={`/makaleler/${item.slug}`} className="border border-black/10 bg-white p-5 font-bold leading-6 hover:border-[#DA291C] hover:text-[#DA291C]">{item.title}</Link>)}</div></div></section>}</main>;
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
+  if (!post) notFound();
+  const all = await getPosts();
+  const related = relatedPosts(post, all);
+  const cover = getArticleCover(post);
+  const image = cover.src;
+  const body = typeof post.contentBlocks === "string" ? post.contentBlocks : "";
+  const html = isHtml(body);
+  const minutes = readingMinutes(body || post.excerpt || "", html);
+  const date = validDate(post.date);
+  const category = getCategoryTitle(post.category);
+
+  return <main className="bg-white text-[#151A20]">
+    <article>
+      <header className="border-b border-[#E1E4E7] bg-[#F3F4F5] px-5 py-8 sm:px-8 md:py-12">
+        <div className="mx-auto max-w-4xl">
+          <Link href="/makaleler" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#5B626A] hover:text-[#DA291C]"><ArrowLeft className="h-4 w-4 shrink-0" /> Bilgi merkezine dön</Link>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em]"><span className="text-[#DA291C]">{post.articleType ? typeLabels[post.articleType] : "Makale"}</span>{category && <span className="text-[#5B626A]">{category}</span>}</div>
+          <h1 className="mt-4 max-w-4xl break-words text-[clamp(1.9rem,4.2vw,3.2rem)] font-semibold leading-[1.14] tracking-[-0.035em]">{post.title}</h1>
+          {post.excerpt && <p className="mt-4 max-w-[65ch] text-base leading-7 text-[#5B626A] md:text-lg md:leading-8">{post.excerpt}</p>}
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#5B626A]">
+            {date && <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-[#DA291C]" /><time dateTime={date}>{dateTR(date)}</time></div>}
+            {minutes > 0 && <span className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-[#DA291C]"/>Yaklaşık {minutes} dk okuma</span>}
+          </div>
+        </div>
+      </header>
+      {image && <figure className="mx-auto max-w-4xl px-5 pt-6 sm:px-8 md:pt-10"><div className="relative aspect-[3/2] overflow-hidden bg-[#F3F4F5]"><Image src={image} alt={cover.alt} fill sizes="(min-width: 1024px) 840px, 92vw" priority className="object-contain" /></div>{cover.illustrative && <figcaption className="mt-2 text-right text-xs text-[#69717A]">Temsili görsel</figcaption>}</figure>}
+      <div className="mx-auto max-w-[760px] px-5 pb-12 pt-7 sm:px-8 md:pb-16 md:pt-10">
+        {body.trim() ? html ? (
+          <div className="article-content" dangerouslySetInnerHTML={{ __html: safeHtml(body) }} />
+        ) : (
+          <div className="article-content">
+            <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]} components={{
+              h1: ({ children }) => <h2>{children}</h2>,
+              img: ({ src, alt, title }) => {
+                const safeSrc = typeof src === "string" ? mediaUrl(src) : null;
+                return safeSrc ? <img src={safeSrc} alt={alt || ""} title={title} loading="lazy" decoding="async" /> : null;
+              },
+            }}>{body}</ReactMarkdown>
+          </div>
+        ) : post.excerpt ? <div className="article-content"><p>{post.excerpt}</p></div> : null}
+      </div>
+    </article>
+    {related.length > 0 && <section className="border-t border-[#E1E4E7] bg-[#F3F4F5] px-5 py-10 sm:px-8 md:py-14">
+      <div className="mx-auto max-w-7xl"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DA291C]">Bilgi merkezi</p><h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">İlgili makaleler</h2></div><Link href="/makaleler" className="editorial-action inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-[#DA291C]">Tüm makaleleri görün <ArrowUpRight className="h-4 w-4"/></Link></div>
+        <div className="mt-5 grid gap-3 md:grid-cols-3">{related.map(item => {
+          const relatedCover = getArticleCover(item);
+          const relatedImage = relatedCover.src;
+          return <Link key={item.slug} href={"/makaleler/" + item.slug} className="group grid min-w-0 grid-cols-[minmax(92px,32%)_minmax(0,1fr)] items-start gap-3 border-b border-[#D9DDE0] bg-white p-3 hover:border-[#DA291C] md:flex md:flex-col md:p-4">
+            {relatedImage && <div className="relative aspect-square w-full overflow-hidden bg-[#F3F4F5] md:aspect-[3/2]"><Image src={relatedImage} alt={relatedCover.illustrative ? relatedCover.alt : ""} fill sizes="(min-width:1024px) 30vw,32vw" className="object-cover"/></div>}
+            <div className="min-w-0"><p className="text-[11px] font-semibold text-[#DA291C]">{getCategoryTitle(item.category) || "Makale"}</p><h3 className="mt-1 break-words text-sm font-semibold leading-snug group-hover:text-[#DA291C] md:text-base">{item.title}</h3><span className="mt-2 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#5B626A]">Oku <ArrowUpRight className="h-4 w-4 text-[#DA291C]"/></span></div>
+          </Link>;
+        })}</div>
+      </div>
+    </section>}
+  </main>;
 }

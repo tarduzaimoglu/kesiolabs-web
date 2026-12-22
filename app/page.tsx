@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Box, DraftingCompass, Factory, ImageIcon, Layers3 } from "lucide-react";
-import { getCatalogCategories, getCatalogProducts, getCategoryTitle, getMediaUrl, getPosts, getRepresentatives, type CatalogCategory, type StrapiPost } from "@/lib/strapi";
+import { getCatalogCategories, getCatalogProducts, getCategoryTitle, getPosts, getRepresentatives, type CatalogCategory, type StrapiPost } from "@/lib/strapi";
+import { getArticleCover } from "@/lib/articles";
 import { RepresentativeLogo } from "@/components/representatives/RepresentativeLogo";
 
 export const metadata: Metadata = {
@@ -96,11 +97,12 @@ export default async function HomePage() {
       <SectionHeading eyebrow="Bilgi merkezi" title="Son Makaleler" href="/makaleler" link="Tüm makaleleri görün" />
       {latestPosts.length ? <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-8 lg:gap-y-5">
         {latestPosts.map((post, index) => {
-          const image = getMediaUrl(post.coverImage);
+          const cover = getArticleCover(post);
+          const image = cover.src;
           const featured = index === 0;
           return <article key={post.id} className={"group grid min-w-0 grid-cols-[minmax(92px,31%)_minmax(0,1fr)] items-start gap-3 border-b border-[#E1E4E7] pb-4 " + (featured ? "lg:row-span-2 lg:flex lg:flex-col lg:gap-5" : "lg:grid-cols-[minmax(140px,39%)_minmax(0,1fr)] lg:gap-5")}>
             <Link href={"/makaleler/" + post.slug} className={"relative aspect-square w-full min-w-0 overflow-hidden bg-[#F3F4F5] " + (featured ? "lg:aspect-[16/9]" : "lg:aspect-[4/3]")}>
-              {image ? <Image src={image} alt={post.title} fill sizes={featured ? "(min-width:1024px) 52vw,31vw" : "(min-width:1024px) 20vw,31vw"} className="object-cover" /> : <div className="flex h-full items-center justify-center"><ImageIcon className="h-9 w-9 text-black/25" /></div>}
+              {image ? <Image src={image} alt={cover.alt} fill sizes={featured ? "(min-width:1024px) 52vw,31vw" : "(min-width:1024px) 20vw,31vw"} className="object-cover" /> : <div className="flex h-full items-center justify-center"><ImageIcon className="h-9 w-9 text-black/25" /></div>}
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.08em]"><span className="text-[#DA291C]">{post.articleType ? articleLabels[post.articleType] : "Makale"}</span><time className="text-[#69717A]">{formatDate(post.date)}</time></div>

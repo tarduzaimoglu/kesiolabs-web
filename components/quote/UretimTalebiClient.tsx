@@ -123,8 +123,8 @@ export default function UretimTalebiClient({ initialMode = "model", preview = fa
       <section className="bg-[#151A20] px-5 py-10 text-white sm:px-8 md:py-14">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EF756C]">Dijital üretim · Tasarım desteği</p>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">Projenizi teknik değerlendirmeye gönderin.</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Hazır modelinizi inceleyelim veya tasarım ihtiyacınızı paylaşın. Üretim yöntemi, süre ve teklif teknik değerlendirme sonrasında belirlenir.</p>
+          <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{mode === "model" ? "3D üretim talebinizi paylaşın." : "Tasarım ihtiyacınızı anlatın."}</h1>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">{mode === "model" ? "Modelinizi teknik açıdan inceleyip uygun üretim yöntemi, süre ve teklifi belirleyelim." : "Kullanım amacınızı paylaşın; tasarım ve üretim gereksinimlerini birlikte değerlendirelim."}</p>
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-8 md:py-10">
@@ -133,7 +133,7 @@ export default function UretimTalebiClient({ initialMode = "model", preview = fa
           <button id="mode-design" type="button" aria-controls="request-panel" aria-pressed={mode === "design"} onClick={() => setMode("design")} className={mode === "design" ? "flex min-h-14 items-center justify-between gap-3 border-2 border-[#DA291C] bg-white px-4 py-3 text-left text-sm font-bold text-[#DA291C]" : "flex min-h-14 items-center justify-between gap-3 border border-[#D9DDE0] bg-white px-4 py-3 text-left text-sm font-semibold"}><span>Tasarım desteğine ihtiyacım var<br/><span className="text-xs font-normal text-[#69717A]">Fikrimi veya projemi anlatayım</span></span><DraftingCompass className="h-5 w-5 shrink-0" /></button>
         </div>
         <form id="request-panel" aria-labelledby={mode === "model" ? "mode-model" : "mode-design"} onSubmit={submitRequest} className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_.85fr]">
-          <div className="min-w-0 border border-[#E1E4E7] bg-white p-4 sm:p-6">
+          <div className="min-w-0 self-start border border-[#E1E4E7] bg-white p-4 sm:p-6">
             {mode === "model" ? <>
               <h2 className="text-xl font-semibold">Model ve üretim bilgileri</h2>
               <p className="mt-2 text-sm leading-6 text-[#5B626A]">Dosyanızı seçin ve varsa üretim beklentilerinizi ekleyin.</p>
