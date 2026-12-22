@@ -3,7 +3,7 @@ import type {Locale} from "@/lib/i18n/locale";
 import {retrieve,answerSupport,type SupportAnswer} from "./knowledge";
 
 export function productionSupportEnabled(){
- return process.env.VERCEL_ENV==="production" && process.env.KESIO_SUPPORT_AI==="1" &&
+ return process.env.VERCEL_ENV==="production" && process.env.KESIO_PREVIEW!=="1" && process.env.KESIO_SUPPORT_AI==="1" &&
  !!(process.env.OPENAI_API_KEY && process.env.KESIO_SUPPORT_MODEL && process.env.KESIO_SUPPORT_REDIS_URL && process.env.KESIO_SUPPORT_REDIS_TOKEN);
 }
 // Atomic limits shared across Vercel instances; count before provider request, never store transcript.

@@ -12,9 +12,12 @@ export const entries:Entry[]=[...topics,...products];
 function normalize(value:string,locale:Locale){return value.toLocaleLowerCase(locale).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^\p{L}\p{N}]+/gu," ").trim()}
 export function retrieve(question:string,locale:Locale){
  const q=" "+normalize(question,locale)+" ";
- const quote=entries.find(e=>e.id==="quote")!;
- if(quote.keys[locale].some(k=>q.includes(" "+normalize(k,locale)+" ")))return [quote];
- const exactProducts=products.filter(e=>e.keys[locale].some(k=>q.includes(" "+normalize(k,locale)+" ")));
+ const match=(e:Entry)=>e.keys[locale].some(k=>q.includes(" "+normalize(k,locale)+" "));
+ const get=(id:string)=>entries.find(e=>e.id===id)!;
+ if(match(get("returns")))return [get("returns")];
+ if(match(get("privacy")))return [get("privacy")];
+ const exactProducts=products.filter(match);
+ if(match(get("quote")))return [exactProducts.length || match(get("catalogue")) ? get("equipment-quote") : get("quote")];
  if(exactProducts.length===1)return exactProducts;
  if(exactProducts.length>1)return [];
  return entries.map(e=>({e,score:e.keys[locale].reduce((n,k)=>n+(q.includes(" "+normalize(k,locale)+" ")?Math.max(1,k.split(" ").length):0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.e).slice(0,3)
