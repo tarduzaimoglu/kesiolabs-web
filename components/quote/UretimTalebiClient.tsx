@@ -121,11 +121,11 @@ export default function UretimTalebiClient({ initialMode = "model", preview = fa
 
   return (
     <main className="min-h-screen bg-[#F3F4F5] text-[#151A20]">
-      <section className="bg-[#151A20] px-5 py-10 text-white sm:px-8 md:py-14">
+      <section className="border-b border-[#E1E4E7] bg-white px-5 py-10 text-[#151A20] sm:px-8 md:py-14">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EF756C]">Dijital üretim · Tasarım desteği</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#DA291C]">Dijital üretim · Tasarım desteği</p>
           <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{mode === "model" ? "3D üretim talebinizi paylaşın." : "Tasarım ihtiyacınızı anlatın."}</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">{mode === "model" ? "Modelinizi teknik açıdan inceleyip uygun üretim yöntemi, süre ve teklifi belirleyelim." : "Kullanım amacınızı paylaşın; tasarım ve üretim gereksinimlerini birlikte değerlendirelim."}</p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5B626A] sm:text-base">{mode === "model" ? "Modelinizi teknik açıdan inceleyip uygun üretim yöntemi, süre ve teklifi belirleyelim." : "Kullanım amacınızı paylaşın; tasarım ve üretim gereksinimlerini birlikte değerlendirelim."}</p>
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-8 md:py-10">

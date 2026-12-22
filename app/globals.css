@@ -222,3 +222,8 @@ body {
   .catalog-filter-sheet[open] { animation-name: catalog-filter-enter; }
   @keyframes catalog-filter-enter { from { transform: translateX(-12%); opacity: .8; } to { transform: translateX(0); opacity: 1; } }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .application-frame { animation: application-reveal 300ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes application-reveal { from { opacity:.78; transform:scale(1.015); } to { opacity:1; transform:none; } }
+}
