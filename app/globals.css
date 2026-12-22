@@ -302,3 +302,5 @@ body {
 .site-header[data-hidden="true"] .site-header-shell {transform:translateY(calc(-100% - 24px));pointer-events:none;}
 .site-header[data-hidden="true"] .site-header-shell:has(:focus-visible) {transform:translateY(0);pointer-events:auto;}
 @media(prefers-reduced-motion:reduce) { .site-header-shell {transition:none !important;} }
+/* Keyboard focus must become visible before the browser scrolls it into view. */
+.site-header[data-hidden="true"] .site-header-shell:has(:focus-visible) {transition:none !important;}
