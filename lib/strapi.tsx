@@ -1,3 +1,4 @@
+import { previewNewsDraft } from "./preview-news";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Legacy Strapi v4/v5 normalization intentionally accepts heterogeneous API shapes.
 import type { ReactNode } from "react";
@@ -308,6 +309,7 @@ export type StrapiPost = {
   category?: any;
   contentBlocks?: any;
   articleType?: "article" | "news" | "application-note" | null;
+  previewDraft?: true;
 };
 
 export async function getCategories(): Promise<StrapiCategory[]> {
@@ -344,7 +346,7 @@ export async function getPosts(): Promise<StrapiPost[]> {
   });
   const items = unwrapCollection(res);
 
-  return items.map((x: AnyObj) => ({
+  const posts: StrapiPost[] = items.map((x: AnyObj) => ({
     id: x?.id,
     title: x?.title || "",
     slug: x?.slug || "",
@@ -355,6 +357,8 @@ export async function getPosts(): Promise<StrapiPost[]> {
     contentBlocks: x?.contentBlocks,
     articleType: x?.articleType ?? null,
   }));
+  const draft = previewNewsDraft();
+  return draft && !posts.some(post => post.slug === draft.slug) ? [draft, ...posts].sort((a,b)=>(Date.parse(b.date || "") || 0)-(Date.parse(a.date || "") || 0)) : posts;
 }
 
 export async function getPostBySlug(slug: string): Promise<StrapiPost | null> {
@@ -372,7 +376,7 @@ export async function getPostBySlug(slug: string): Promise<StrapiPost | null> {
   });
   const items = unwrapCollection(res);
   const x = items?.[0];
-  if (!x) return null;
+  if (!x) { const draft = previewNewsDraft(); return draft?.slug === slug ? draft : null; }
 
   return {
     id: x?.id,

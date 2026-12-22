@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const publishedTime = validDate(post.date);
   return {
     title: post.title, description: post.excerpt,
-    alternates: { canonical: "/makaleler/" + slug },
+    ...(post.previewDraft ? { robots: { index: false, follow: false } } : { alternates: { canonical: "/makaleler/" + slug } }),
     openGraph: {
       title: post.title, description: post.excerpt, type: "article",
       ...(publishedTime ? { publishedTime } : {}),

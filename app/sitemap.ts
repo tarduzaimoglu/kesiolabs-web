@@ -8,6 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map((path) => ({ url: `${base}${path}`, changeFrequency: "weekly" as const, priority: path === "" ? 1 : 0.7 })),
     ...products.map((product) => ({ url: `${base}/products/${product.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
-    ...posts.map((post) => ({ url: `${base}/makaleler/${post.slug}`, lastModified: post.date ? new Date(post.date) : undefined, changeFrequency: "monthly" as const, priority: 0.65 })),
+    ...posts.filter(post => !post.previewDraft).map((post) => ({ url: `${base}/makaleler/${post.slug}`, lastModified: post.date ? new Date(post.date) : undefined, changeFrequency: "monthly" as const, priority: 0.65 })),
   ];
 }

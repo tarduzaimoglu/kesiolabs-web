@@ -13,3 +13,7 @@ License: Pexels License, https://www.pexels.com/license/ (free commercial use; a
 - functional-prototype.webp — Mikhail Nilov: https://www.pexels.com/photo/close-up-photo-of-gear-miniature-9242925/
 - print-removal.webp — Jakub Zerdzicki: https://www.pexels.com/photo/hand-over-3d-printer-17509941/
 - assembly.webp — Mikhail Nilov: https://www.pexels.com/photo/hands-of-a-person-holding-a-pliers-9242830/
+
+## Industry-news preview draft imagery
+- metal-am-news.webp — Oak Ridge National Laboratory, title Additive manufacturing (9067742195), https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(9067742195).jpg ; CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ ; resized and encoded WebP, no specimen edits. Electron-beam titanium specimens distinct from the Nature paper's samples.
+- metal-am-microstructure.webp — NIST, Metal melted with laser https://www.nist.gov/image/metal-melted-laser ; NIST use conditions https://www.nist.gov/copyrights-disclaimers ; converted to WebP; separate example, not the Nature paper's specimen.
