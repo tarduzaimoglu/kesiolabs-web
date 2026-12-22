@@ -22,3 +22,9 @@ https://developers.cloudflare.com/ai-gateway/features/rate-limiting/
 https://developers.cloudflare.com/ai-gateway/usage/rest-api/
 https://developers.cloudflare.com/ai-gateway/configuration/authentication/
 https://developers.cloudflare.com/ai-gateway/observability/logging/
+
+## Trial checkpoint (2026-12-22)
+
+Dedicated gateway kesio-support-preview configured and verified by operator: Free Workers plan, no payment method, standard billing, 6/min sliding request cap, authentication on, logs/cache/retries/multi-provider disabled. Gateway-only token expires 2026-12-29; renew only with user approval and verified free controls. This is preview-only, not deployment approval for production.
+
+Test one synthetic question at a time. Response UI identifies AI-selected vs verified local fallback; diagnostic HTTP headers X-Kesio-Support-Engine and X-Kesio-Support-Result expose only fixed outcomes, never prompts, credentials, provider raw responses or customer data. No console/sensitive logs. This enables reliable validation of actual inference.

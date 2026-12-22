@@ -1,7 +1,7 @@
 import topics from "./topics.json";
 import products from "./products.json";
 import type { Locale } from "@/lib/i18n/locale";
-export type SupportAnswer={text:string;route:string;engine?:"local"|"ai"};
+export type SupportAnswer={text:string;route:string;engine?:"local"|"ai";diagnostic?:"disabled"|"selected"|"unknown"|"rate-limit"|"auth"|"unavailable"|"invalid-output"|"timeout"|"privacy"};
 export type Entry={id:string;route:string;keys:Record<Locale,string[]>;answers:Record<Locale,string>};
 export const supportCopy={
 tr:{title:"KesioLabs destek",demo:"Önizleme · Tanımlı bilgi asistanı",ai:"Yapay zekâ önizlemesi · İnsan değil",aiAnswer:"Yapay zekâ ile seçildi",localAnswer:"Doğrulanmış yerel yanıt",open:"Destek",close:"Desteği kapat",reset:"Sohbeti sıfırla",welcome:"Merhaba! Ürün gruplarımız, tasarım, 3D üretim ve teklif süreci hakkında size yardımcı olabilirim.",prompts:["3D baskı hizmeti hakkında bilgi","Teklif nasıl alınır?","Ürün gruplarınız nelerdir?"],more:"İlgili sayfaya git",waiting:"Yanıt hazırlanıyor…",localNotice:"Demo: Mesajlar bu tarayıcıda kalır. Gerçek yapay zekâ servisine gönderilmez.",privacyNotice:"Deneme: Sorunuz Cloudflare AI tarafından işlenir. Yalnızca örnek sorular kullanın; kişisel veya gizli bilgi paylaşmayın.",placeholder:"Sorunuzu yazın…",send:"Gönder",limit:"Yeni soru için sohbeti sıfırlayın.",team:"Ekibe ulaşın",email:"E-posta",fallback:"Bu konuda doğrulanmış bir yanıtım yok. KesioLabs ekibiyle iletişim kurarak ayrıntıları netleştirebilirsiniz."},

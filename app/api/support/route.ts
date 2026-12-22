@@ -1,11 +1,12 @@
 import {NextResponse} from "next/server";
 import {isLocale} from "@/lib/i18n/locale";
 import {cloudflareTrialEnabled,previewOriginAllowed,providerAnswer} from "@/lib/support/provider";
-import {answerSupport} from "@/lib/support/knowledge";
+import {answerSupport,type SupportAnswer} from "@/lib/support/knowledge";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 function reply(body:unknown,status=200){return NextResponse.json(body,{status,headers:{"Cache-Control":"no-store"}})}
+function answerReply(answer:SupportAnswer){return NextResponse.json(answer,{headers:{"Cache-Control":"no-store","X-Kesio-Support-Engine":answer.engine??"local","X-Kesio-Support-Result":answer.diagnostic??"unavailable"}})}
 export async function POST(req:Request){
  // Only the explicitly authorized protected preview trial can call the free provider.
  if(!cloudflareTrialEnabled())return reply({error:"disabled"},403);
@@ -22,8 +23,8 @@ export async function POST(req:Request){
  const {locale,question,session}=payload as Record<string,unknown>;
  if(!isLocale(locale)||typeof question!=="string"||!question.trim()||question.length>500||typeof session!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(session))return reply({error:"invalid"},400);
  // Avoid sending obvious personal identifiers to a model; no logging of the message.
- if(/[^\s@]+@[^\s@]+\.[^\s@]+|(?:\d[\s.()+-]*){8,}/.test(question))return reply(answerSupport("",locale));
+ if(/[^\s@]+@[^\s@]+\.[^\s@]+|(?:\d[\s.()+-]*){8,}/.test(question))return answerReply({...answerSupport("",locale),engine:"local",diagnostic:"privacy"});
  try{
-  return reply(await providerAnswer(question,locale));
- }catch{return reply(answerSupport("",locale),503)}
+  return answerReply(await providerAnswer(question,locale));
+ }catch{return answerReply({...answerSupport(question,locale),engine:"local",diagnostic:"unavailable"})}
 }
