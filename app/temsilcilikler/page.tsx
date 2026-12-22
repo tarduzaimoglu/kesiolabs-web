@@ -27,7 +27,7 @@ export default async function RepresentativesPage() {
     : [{ group: null, items: representatives }];
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="bg-white">
       <section className="border-b border-black/10 bg-[#F3F4F5] px-5 py-9 sm:px-8 md:py-12 text-[#151A20]">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#DA291C]">Markalar</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { QuoteForm } from "@/components/custom-products/QuoteForm";
 import { ProductTypeGrid } from "@/components/custom-products/ProductTypeGrid";
 import type { CustomProductType } from "@/lib/custom-products/types";
@@ -23,6 +23,7 @@ function fileExt(name: string) {
 }
 
 export default function CustomProductsClient({ types }: { types: CustomProductType[] }) {
+  const fileInput = useRef<HTMLInputElement>(null);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [selectedTypeIds, setSelectedTypeIds] = useState<string[]>([]);
@@ -74,7 +75,7 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
             <div className="mt-4"><ProductTypeGrid types={types} selectedIds={selectedTypeIds} onToggle={toggleType}/></div>
             <details className="mt-5 border border-[#E1E4E7]"><summary className="min-h-12 cursor-pointer px-4 py-3 text-sm font-semibold">Logo ekle (isteğe bağlı)</summary><div className="border-t border-[#E1E4E7] p-4">
               <div className={"flex flex-col items-center justify-center border border-dashed p-4 text-center " + (isDragging ? "border-[#DA291C] bg-[#DA291C]/5" : "border-[#D9DDE0] bg-[#F3F4F5]")} onDragEnter={e => {e.preventDefault();setIsDragging(true);}} onDragOver={e => {e.preventDefault();setIsDragging(true);}} onDragLeave={e => {e.preventDefault();setIsDragging(false);}} onDrop={e => {e.preventDefault();setIsDragging(false);acceptFile(e.dataTransfer.files?.[0]);}}>
-                <UploadCloud className="h-7 w-7 text-[#DA291C]"/><p className="mt-2 text-sm font-semibold">PNG, JPG veya PDF</p><p className="mt-1 text-xs leading-5 text-[#69717A]">En fazla 4 MB. Şeffaf PNG önerilir.</p><label className="mt-3 flex min-h-11 cursor-pointer items-center bg-[#DA291C] px-4 py-2.5 text-sm font-semibold text-white">Dosya seç<input type="file" accept=".png,.jpg,.jpeg,.pdf" className="hidden" onChange={e => acceptFile(e.target.files?.[0])}/></label>
+                <UploadCloud className="h-7 w-7 text-[#DA291C]"/><p className="mt-2 text-sm font-semibold">PNG, JPG veya PDF</p><p className="mt-1 text-xs leading-5 text-[#69717A]">En fazla 4 MB. Şeffaf PNG önerilir.</p><button type="button" onClick={() => fileInput.current?.click()} className="mt-3 flex min-h-11 items-center bg-[#DA291C] px-4 py-2.5 text-sm font-semibold text-white">Dosya seç</button><input ref={fileInput} type="file" accept=".png,.jpg,.jpeg,.pdf" className="hidden" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; acceptFile(file); }}/>
               </div>
               {logoFile && <div className="mt-4"><div className="flex items-center gap-3 border border-[#E1E4E7] p-3"><FileImage className="h-5 w-5 shrink-0 text-[#DA291C]"/><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{logoFile.name}</p><p className="text-xs text-[#69717A]">{fileExt(logoFile.name)} · {formatBytes(logoFile.size)}</p></div><button type="button" onClick={() => setLogoFile(null)} aria-label="Logoyu kaldır" className="flex h-11 w-11 shrink-0 items-center justify-center text-[#DA291C]"><X className="h-5 w-5"/></button></div>{logoFile.type !== "application/pdf" ? <div className="mt-3 aspect-[4/3] overflow-hidden border border-[#E1E4E7] bg-[#F3F4F5]"><Logo3DPreview file={logoFile}/></div> : <p className="mt-3 text-xs text-[#5B626A]">PDF talebinizle birlikte iletilir. PDF için 3D önizleme bulunmaz.</p>}</div>}
             </div></details>

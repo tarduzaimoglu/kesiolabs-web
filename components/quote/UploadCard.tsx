@@ -91,7 +91,8 @@ export default function UploadCard({
           accept=".stl"
           className="hidden"
           onChange={(e) => {
-            const f = e.target.files?.[0];
+            const f = e.currentTarget.files?.[0];
+            e.currentTarget.value = "";
             onPickEnd?.();
             if (f) handleFile(f);
           }}

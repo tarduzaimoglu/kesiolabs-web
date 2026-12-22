@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { ArrowUpRight, Filter, ImageIcon, Search, X } from "lucide-react";
 import type { CatalogCategory, CatalogProduct } from "@/lib/strapi";
 
@@ -17,24 +17,94 @@ function filterHref(category: string, query: string) {
 
 export default function ProductsClient({ products, categories }: { products: CatalogProduct[]; categories: CatalogCategory[] }) {
   const pathname = usePathname();
-  const router = useRouter();
   const searchParams = useSearchParams();
   const requestedCategory = searchParams.get("category") ?? "all";
   const category = categories.some((item) => item.key === requestedCategory) ? requestedCategory : "all";
   const query = searchParams.get("q") ?? "";
   const selectedCategory = categories.find(item => item.key === category);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchInput, setSearchInput] = useState(query);
+  const pendingSearch = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ownSearch = useRef<string | null>(null);
+  const categoryDialog = useRef<HTMLDialogElement>(null);
+  const filterButton = useRef<HTMLButtonElement>(null);
+  const filterClose = useRef<HTMLButtonElement>(null);
+
+  const cancelPendingSearch = useCallback(() => {
+    if (pendingSearch.current) clearTimeout(pendingSearch.current);
+    pendingSearch.current = null;
+    ownSearch.current = null;
+  }, []);
+
+  // Search is client-only; native history updates shareable params without
+  // invoking a new server fetch for each key. URL navigation/reset wins.
+  useEffect(() => {
+    if (ownSearch.current === query) {
+      ownSearch.current = null;
+      return;
+    }
+    cancelPendingSearch();
+    setSearchInput(query);
+  }, [query, category, cancelPendingSearch]);
+
+  useEffect(() => {
+    const syncHistory = () => {
+      cancelPendingSearch();
+      setSearchInput(new URLSearchParams(window.location.search).get("q") || "");
+      setMobileOpen(false);
+    };
+    window.addEventListener("popstate", syncHistory);
+    return () => {
+      cancelPendingSearch();
+      window.removeEventListener("popstate", syncHistory);
+    };
+  }, [cancelPendingSearch]);
+
+  const updateSearch = (value: string) => {
+    setSearchInput(value);
+    if (pendingSearch.current) clearTimeout(pendingSearch.current);
+    pendingSearch.current = setTimeout(() => {
+      pendingSearch.current = null;
+      if (window.location.pathname !== pathname) return;
+      const params = new URLSearchParams(window.location.search);
+      const trimmed = value.trim();
+      if (trimmed) params.set("q", trimmed); else params.delete("q");
+      ownSearch.current = trimmed;
+      const next = params.toString();
+      window.history.replaceState(null, "", pathname + (next ? "?" + next : ""));
+    }, 250);
+  };
+
+  useEffect(() => {
+    const dialog = categoryDialog.current;
+    if (!dialog) return;
+    if (!mobileOpen) { if (dialog.open) dialog.close(); return; }
+    if (!dialog.open) dialog.showModal();
+    filterClose.current?.focus({ preventScroll: true });
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.body.style.overflow = oldOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
+      if (dialog.open) dialog.close();
+    };
+  }, [mobileOpen]);
+  const closeFilter = () => { setMobileOpen(false); requestAnimationFrame(() => filterButton.current?.focus({preventScroll: true})); };
+
   const categoryNames = useMemo(() => new Map(categories.map((item) => [item.key, item.label])), [categories]);
   const filtered = useMemo(() => products.filter((product) => {
     const categoryMatch = category === "all" || product.category === category;
     const haystack = `${product.title} ${product.model} ${product.manufacturer} ${product.productType} ${categoryNames.get(product.category) ?? ""} ${product.shortDescription}`.toLocaleLowerCase("tr");
-    return categoryMatch && haystack.includes(query.toLocaleLowerCase("tr").trim());
-  }), [products, category, categoryNames, query]);
+    return categoryMatch && haystack.includes(searchInput.toLocaleLowerCase("tr").trim());
+  }), [products, category, categoryNames, searchInput]);
 
   const categoriesList = (mobile = false) => (
     <nav aria-label="Ürün kategorileri" className="space-y-1">
       {[{ key: "all", label: "Tümü" }, ...categories].map((item) => (
-        <Link key={item.key} href={filterHref(item.key, query)} onClick={() => mobile && setMobileOpen(false)} className={`flex items-center justify-between border-l-2 px-4 py-3 text-sm font-semibold transition-colors ${category === item.key ? "border-[#DA291C] bg-[#DA291C]/[0.07] text-[#DA291C]" : "border-transparent text-black/65 hover:border-black/20 hover:bg-black/[0.035] hover:text-black"}`}>
+        <Link key={item.key} href={filterHref(item.key, searchInput.trim())} aria-current={category === item.key ? "page" : undefined} onClick={() => { cancelPendingSearch(); if (mobile) setMobileOpen(false); }} className={`flex items-center justify-between border-l-2 px-4 py-3 text-sm font-semibold transition-colors ${category === item.key ? "border-[#DA291C] bg-[#DA291C]/[0.07] text-[#DA291C]" : "border-transparent text-black/65 hover:border-black/20 hover:bg-black/[0.035] hover:text-black"}`}>
           <span>{item.label}</span>{category === item.key && <span className="h-1.5 w-1.5 rounded-full bg-[#DA291C]" />}
         </Link>
       ))}
@@ -47,9 +117,9 @@ export default function ProductsClient({ products, categories }: { products: Cat
       <div className="min-w-0">
         {selectedCategory && <div className="mb-6"><h2 className="text-2xl font-semibold tracking-tight">{selectedCategory.label}</h2>{selectedCategory.description && <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5B626A]">{selectedCategory.description}</p>}</div>}
         <div className="flex flex-col gap-4 border-b border-black/10 pb-6 sm:flex-row sm:items-center">
-          <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex h-12 items-center justify-center gap-2 border border-black/15 bg-white px-4 text-sm font-bold lg:hidden"><Filter className="h-4 w-4" /> Kategoriler</button>
-          <label className="flex h-12 min-h-12 flex-none items-center gap-3 border border-black/15 bg-white px-4 focus-within:border-[#DA291C] sm:flex-1"><Search className="h-4 w-4 text-black/45" /><span className="sr-only">Ürün ara</span><input defaultValue={query} onChange={(event) => { const params = new URLSearchParams(searchParams.toString()); const value = event.target.value.trimStart(); if (value) params.set("q", value); else params.delete("q"); router.replace(`${pathname}?${params.toString()}`, { scroll: false }); }} placeholder="Ürün, model veya üretici ara" className="min-h-11 w-full bg-transparent text-sm outline-none placeholder:text-black/40" /></label>
-          <p className="whitespace-nowrap text-sm font-semibold text-black/50">{filtered.length} ürün</p>
+          <button ref={filterButton} type="button" aria-expanded={mobileOpen} aria-controls="catalog-category-dialog" aria-haspopup="dialog" onClick={() => setMobileOpen(true)} className="inline-flex h-12 items-center justify-center gap-2 border border-black/15 bg-white px-4 text-sm font-bold lg:hidden"><Filter className="h-4 w-4" /> Kategoriler</button>
+          <label className="flex h-12 min-h-12 flex-none items-center gap-3 border border-black/15 bg-white px-4 focus-within:border-[#DA291C] sm:flex-1"><Search className="h-4 w-4 text-black/45" /><span className="sr-only">Ürün ara</span><input value={searchInput} onChange={(event) => updateSearch(event.target.value)} placeholder="Ürün, model veya üretici ara" className="min-h-11 w-full bg-transparent text-sm outline-none placeholder:text-black/40" /></label>
+          <p role="status" aria-live="polite" className="whitespace-nowrap text-sm font-semibold text-black/50">{filtered.length} ürün</p>
         </div>
         {filtered.length ? <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3">{filtered.map((product) => (
           <article key={product.id} className="group grid min-w-0 grid-cols-[minmax(94px,35%)_minmax(0,1fr)] items-start overflow-hidden border border-[#E1E4E7] bg-white transition-colors hover:border-[#DA291C] sm:flex sm:flex-col sm:items-stretch">
@@ -58,9 +128,14 @@ export default function ProductsClient({ products, categories }: { products: Cat
               {product.technicalSpecifications.length > 0 && <dl className="mt-2 space-y-1 border-t border-black/10 pt-2 sm:mt-5 sm:space-y-2 sm:pt-4">{product.technicalSpecifications.slice(0, 2).map((spec, index) => <div key={`${spec.group}-${spec.label}`} className={"gap-1 text-[11px] leading-4 sm:flex sm:justify-between sm:gap-3 sm:text-xs " + (index === 0 ? "flex flex-wrap" : "hidden")}><dt className="break-words text-black/60">{spec.label}</dt><dd className="min-w-0 break-words font-semibold sm:text-right">{spec.value}{spec.unit ? ` ${spec.unit}` : ""}</dd></div>)}</dl>}
               <Link href={`/products/${product.slug}`} className="mt-2 inline-flex min-h-11 items-center justify-between gap-2 border-t border-black/10 pt-1 text-xs font-bold hover:text-[#DA291C] sm:mt-6 sm:pt-4 sm:text-sm">Detayları İncele <ArrowUpRight className="h-4 w-4 shrink-0" /></Link></div>
           </article>
-        ))}</div> : <div className="mt-8 border border-dashed border-[#B7B7B7] bg-black/[0.02] px-6 py-16 text-center"><h2 className="text-xl font-bold">Eşleşen ürün bulunamadı</h2><p className="mt-2 text-sm text-black/55">Arama ifadenizi veya kategori seçiminizi değiştirin.</p><Link href="/products" className="mt-6 inline-flex bg-black px-5 py-3 text-sm font-bold text-white hover:bg-[#DA291C]">Filtreleri temizle</Link></div>}
+        ))}</div> : <div className="mt-8 border border-dashed border-[#B7B7B7] bg-black/[0.02] px-6 py-16 text-center"><h2 className="text-xl font-bold">Eşleşen ürün bulunamadı</h2><p className="mt-2 text-sm text-black/55">Arama ifadenizi veya kategori seçiminizi değiştirin.</p><Link href="/products" onClick={() => { cancelPendingSearch(); setSearchInput(""); }} className="mt-6 inline-flex bg-black px-5 py-3 text-sm font-bold text-white hover:bg-[#DA291C]">Filtreleri temizle</Link></div>}
       </div>
-      {mobileOpen && <div className="fixed inset-0 z-[120] lg:hidden"><button type="button" aria-label="Kategori filtresini kapat" className="absolute inset-0 bg-black/55" onClick={() => setMobileOpen(false)} /><aside role="dialog" aria-modal="true" aria-label="Ürün kategorileri" className="absolute inset-y-0 left-0 w-[min(88vw,360px)] overflow-y-auto bg-white p-5 shadow-2xl"><div className="mb-5 flex items-center justify-between border-b border-black/10 pb-4"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DA291C]">Ürün kataloğu</p><h2 className="mt-1 text-xl font-bold">Kategoriler</h2></div><button type="button" onClick={() => setMobileOpen(false)} className="inline-flex h-10 w-10 items-center justify-center border border-black/15" aria-label="Kapat"><X className="h-5 w-5" /></button></div>{categoriesList(true)}</aside></div>}
+      <dialog ref={categoryDialog} id="catalog-category-dialog" aria-labelledby="catalog-category-title" onCancel={(event) => {event.preventDefault(); closeFilter();}} onClick={event => {if(event.target === event.currentTarget) closeFilter();}} className="mobile-menu-sheet catalog-filter-sheet fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-[min(88vw,360px)] max-w-none overflow-hidden border-0 bg-white text-[#151A20] backdrop:bg-[#10151A]/50 lg:hidden">
+        <div className="flex h-full min-h-0 flex-col">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#E1E4E7] px-5 py-4"><div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DA291C]">Ürün kataloğu</p><h2 id="catalog-category-title" className="mt-1 text-xl font-semibold">Kategoriler</h2></div><button ref={filterClose} type="button" onClick={closeFilter} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F3F4F5]" aria-label="Kategori filtresini kapat"><X className="h-5 w-5"/></button></div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">{categoriesList(true)}</div>
+        </div>
+      </dialog>
     </div>
   );
 }
