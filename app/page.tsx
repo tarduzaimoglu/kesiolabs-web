@@ -8,6 +8,7 @@ import Link from "@/lib/i18n/client";
 import { ArrowRight, ArrowUpRight, Box, DraftingCompass, Factory, ImageIcon, Layers3 } from "lucide-react";
 import { getCatalogCategories, getCatalogProducts, getCategoryTitle, getPosts, getRepresentatives, type CatalogCategory, type StrapiPost } from "@/lib/strapi";
 import { getArticleCover, getEditorialPost } from "@/lib/articles";
+import HeroMotion from "@/components/home/HeroMotion";
 import ApplicationExplorer from "@/components/home/ApplicationExplorer";
 import { RepresentativeLogo } from "@/components/representatives/RepresentativeLogo";
 
@@ -54,11 +55,12 @@ export default async function HomePage() {
 
   return <main className="overflow-hidden bg-white text-[#171B20]">
     <section className="relative isolate overflow-hidden bg-[#151A20] text-white">
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src="/editorial/precision-mechanism-hero.webp" alt="" fill priority sizes="100vw" className="object-cover object-center" />
-        <div className="absolute inset-0 bg-[#10151A]/45" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#10151A]/20 via-[#10151A]/10 to-[#10151A]/35" />
-      </div>
+      <HeroMotion
+        desktopPoster="/editorial/kesiolabs-cad-hero-desktop.webp"
+        mobilePoster="/editorial/kesiolabs-cad-hero-mobile.webp"
+        desktopVideo="/editorial/kesiolabs-cad-hero-desktop.mp4"
+        mobileVideo="/editorial/kesiolabs-cad-hero-mobile.mp4"
+      />
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-center px-5 py-14 text-center sm:px-8 sm:py-24 lg:min-h-[550px] lg:py-24">
         <div className="flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.13em] text-white/90 sm:text-xs"><span aria-hidden="true" className="h-[3px] w-7 shrink-0 bg-[#DA291C]" />{t("KesioLabs · Teknoloji ve üretim")}</div>
         <h1 className="mt-5 max-w-4xl break-words text-[clamp(2.1rem,4.7vw,4.6rem)] font-bold leading-[1.04] tracking-[-0.04em]">{t("Endüstriyel teknoloji, tasarım ve üretim çözümleri.")}</h1>
