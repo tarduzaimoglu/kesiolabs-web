@@ -60,7 +60,7 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
   };
 
   return (
-    <main className="min-h-screen bg-[#F3F4F5] text-[#151A20]">
+    <main className="bg-[#F3F4F5] text-[#151A20]">
       <section className="bg-[#151A20] px-5 py-10 text-white sm:px-8 md:py-14"><div className="mx-auto max-w-6xl"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EF756C]">Projeye özel üretim</p><h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">Markanıza özel ürünler geliştirelim.</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Kurumsal ihtiyaçlarınıza göre özel ürün ve üretim seçeneklerini değerlendirelim.</p></div></section>
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-8 md:py-10">
         {types.length === 0 ? (
