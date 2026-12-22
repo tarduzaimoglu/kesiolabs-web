@@ -7,6 +7,7 @@ import staticHashes from "@/lib/i18n/static-source-hashes.json";
 import staticEn from "@/lib/i18n/static-en.json";
 import staticDe from "@/lib/i18n/static-de.json";
 import Link from "@/lib/i18n/client";
+import SupportPrivacy from "@/components/support/SupportPrivacy";
 import { getPageBySlug } from "@/lib/strapi";
 
 export default async function StaticPage({
@@ -98,6 +99,7 @@ export default async function StaticPage({
   >
     {body}
   </ReactMarkdown>
+{slug==="privacy-policy"&&<SupportPrivacy locale={locale}/>}
 </article>
       </section>
     </main>

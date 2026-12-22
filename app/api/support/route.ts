@@ -1,6 +1,6 @@
 import {NextResponse} from "next/server";
 import {isLocale} from "@/lib/i18n/locale";
-import {cloudflareTrialEnabled,previewOriginAllowed,providerAnswer} from "@/lib/support/provider";
+import {supportProviderEnabled,supportOriginAllowed,providerAnswer} from "@/lib/support/provider";
 import {answerSupport,type SupportAnswer} from "@/lib/support/knowledge";
 
 export const runtime="nodejs";
@@ -8,9 +8,9 @@ export const dynamic="force-dynamic";
 function reply(body:unknown,status=200){return NextResponse.json(body,{status,headers:{"Cache-Control":"no-store"}})}
 function answerReply(answer:SupportAnswer){return NextResponse.json(answer,{headers:{"Cache-Control":"no-store","X-Kesio-Support-Engine":answer.engine??"local","X-Kesio-Support-Result":answer.diagnostic??"unavailable"}})}
 export async function POST(req:Request){
- // Only the explicitly authorized protected preview trial can call the free provider.
- if(!cloudflareTrialEnabled())return reply({error:"disabled"},403);
- if(!previewOriginAllowed(req))return reply({error:"forbidden"},403);
+ // Explicit branch-scoped trial or separately enabled production free gateway.
+ if(!supportProviderEnabled())return reply({error:"disabled"},403);
+ if(!supportOriginAllowed(req))return reply({error:"forbidden"},403);
  if(!req.headers.get("content-type")?.startsWith("application/json"))return reply({error:"invalid"},415);
  let payload:unknown;
  try{
