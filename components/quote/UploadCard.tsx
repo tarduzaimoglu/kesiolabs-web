@@ -46,20 +46,20 @@ export default function UploadCard({
   );
 
   return (
-    <div className="rounded-3xl bg-white/[0.02] p-6 md:p-8 border border-white/10 shadow-2xl backdrop-blur-md">
-      <div className="mb-6 flex items-center justify-between">
+    <div className="min-w-0">
+      <div className="mb-3 flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-xl font-bold text-white">STL Yükleme</h2>
-          <p className="text-sm text-slate-400 mt-1">Sadece <strong className="text-white">.STL</strong> formatı · Maksimum 50 MB</p>
+          <h2 className="text-sm font-semibold text-[#151A20]">STL Yükleme</h2>
+          <p className="text-xs text-[#69717A] mt-1">Sadece <strong className="text-[#151A20]">.STL</strong> formatı · Maksimum 50 MB</p>
         </div>
-        <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-          <FileBox className="w-5 h-5 text-indigo-400" />
+        <div className="w-9 h-9 shrink-0 bg-[#F3F4F5] flex items-center justify-center border border-[#E1E4E7]">
+          <FileBox className="w-5 h-5 text-[#DA291C]" />
         </div>
       </div>
 
       <div
-        className={`rounded-2xl border-2 border-dashed p-8 transition-all duration-300 flex flex-col items-center justify-center text-center
-          ${isDragging ? "border-indigo-500 bg-indigo-500/10 scale-[1.02]" : "border-white/10 bg-black/20 hover:bg-white/[0.02] hover:border-indigo-400/50"}
+        className={`border border-dashed p-4 sm:p-5 transition-all duration-300 flex flex-col items-center justify-center text-center
+          ${isDragging ? "border-[#DA291C] bg-[#DA291C]/5" : "border-[#D9DDE0] bg-[#F3F4F5] hover:border-[#DA291C]"}
         `}
         onDragEnter={(e) => { e.preventDefault(); setIsDragging(true); }}
         onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -71,14 +71,14 @@ export default function UploadCard({
           if (f) handleFile(f);
         }}
       >
-        <UploadCloud className={`w-12 h-12 mb-4 transition-colors ${isDragging ? "text-indigo-400" : "text-slate-500"}`} />
+        <UploadCloud className={`w-7 h-7 mb-2 transition-colors ${isDragging ? "text-[#DA291C]" : "text-[#69717A]"}`} />
         
-        <p className="text-base font-medium text-white mb-2">STL dosyanızı buraya sürükleyin</p>
-        <p className="text-xs text-slate-500 mb-6">veya bilgisayarınızdan seçin</p>
+        <p className="text-sm font-semibold text-[#151A20] mb-1">STL dosyanızı buraya sürükleyin</p>
+        <p className="text-xs text-[#69717A] mb-3">veya bilgisayarınızdan seçin</p>
 
         <button
           type="button"
-          className="rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5"
+          className="min-h-11 bg-[#DA291C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#B62418] transition-colors"
           onPointerDown={() => onPickStart?.()}
           onClick={() => inputRef.current?.click()}
         >
@@ -98,11 +98,11 @@ export default function UploadCard({
         />
 
         {fileName && (
-          <div className="mt-6 w-full rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-4 py-3 text-left text-sm flex items-center justify-between gap-3 animate-in fade-in zoom-in duration-300">
-            <span className="truncate font-medium text-indigo-300">{fileName}</span>
+          <div className="mt-6 w-full bg-white border border-[#E1E4E7] px-4 py-3 text-left text-sm flex items-center justify-between gap-3 animate-in fade-in zoom-in duration-300">
+            <span className="truncate font-medium text-[#151A20]">{fileName}</span>
             <button
               type="button"
-              className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors shrink-0"
+              className="min-h-11 min-w-11 flex items-center justify-center bg-[#DA291C]/5 text-[#DA291C] hover:bg-[#DA291C]/10 transition-colors shrink-0"
               onClick={() => { onClear(); setErrorCode(null); }}
               title="Kaldır"
             >

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Logo3DPreview from "./Logo3DPreview";
+import Link from "next/link";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 type CustomType = {
@@ -37,7 +37,9 @@ export function QuoteForm({
 
   const canSend = accepted && selectedTypes.length > 0 && name.trim() && company.trim() && phone.trim() && email.trim() && !isSending;
 
-  const onSubmit = async () => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!canSend) return;
     setStatusMsg(null);
     setIsSending(true);
 
@@ -63,70 +65,68 @@ export function QuoteForm({
       }
 
       setStatusMsg("SUCCESS");
-    } catch (e: any) {
-      setStatusMsg(e?.message || "Bir hata oluştu.");
+    } catch (e: unknown) {
+      setStatusMsg(e instanceof Error ? e.message : "Bir hata oluştu.");
     } finally {
       setIsSending(false);
     }
   };
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-8 md:p-10 shadow-2xl backdrop-blur-md relative overflow-hidden">
-      {/* Arka plan ışıltısı */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 blur-[80px] rounded-full pointer-events-none" />
+    <div className="min-w-0 self-start border border-[#E1E4E7] bg-white p-4 sm:p-6">
 
-      <div className="text-2xl font-bold text-white mb-8">4. Teklif Formu</div>
+      <div className="text-xl font-semibold text-[#151A20] mb-5">Teklif talebi</div>
 
       {statusMsg === "SUCCESS" ? (
         <div className="flex flex-col items-center justify-center py-10 text-center animate-in fade-in zoom-in duration-500">
           <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-6 border border-emerald-500/30">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h3 className="text-2xl font-bold text-white mb-2">Talebiniz Alındı!</h3>
-          <p className="text-slate-400">Üretim ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
+          <h3 className="text-xl font-semibold text-[#151A20] mb-2">Talebiniz Alındı!</h3>
+          <p className="text-[#69717A]">Üretim ekibimiz en kısa sürede sizinle iletişime geçecektir.</p>
         </div>
       ) : (
         <>
-          <div className="space-y-6">
+          <form onSubmit={onSubmit} className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-slate-300 block mb-2">Seçilen Ürün Türleri</label>
-              <div className={`rounded-xl border px-4 py-3 text-sm transition-colors ${selectedTypes.length > 0 ? "border-indigo-500/30 bg-indigo-500/10 text-indigo-300" : "border-white/10 bg-black/20 text-slate-500"}`}>
+              <label className="text-sm font-medium text-[#5B626A] block mb-2">Seçilen Ürün Türleri</label>
+              <div className={` border px-4 py-3 text-sm transition-colors ${selectedTypes.length > 0 ? "border-[#DA291C]/20 bg-[#DA291C]/5 text-[#151A20]" : "border-[#D9DDE0] bg-[#F3F4F5] text-[#69717A]"}`}>
                 {selectedLabelText}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-2 uppercase tracking-wider">Adınız Soyadınız</label>
-                <input
-                  className="h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-sm text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                <label htmlFor="quote-name" className="text-sm font-semibold block mb-2 text-[#151A20]">Adınız Soyadınız</label>
+                <input required id="quote-name" type="text" autoComplete="name"
+                  className="h-12 w-full  border border-[#D9DDE0] bg-[#F3F4F5] px-4 text-sm text-[#151A20] placeholder:text-[#69717A] focus:border-[#DA291C] focus:ring-1 focus:ring-[#DA291C] outline-none transition-all"
                   placeholder="Örn: Ahmet Yılmaz"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-2 uppercase tracking-wider">Firma Adı</label>
-                <input
-                  className="h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-sm text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                <label htmlFor="quote-company" className="text-sm font-semibold block mb-2 text-[#151A20]">Firma Adı</label>
+                <input required id="quote-company" type="text" autoComplete="organization"
+                  className="h-12 w-full  border border-[#D9DDE0] bg-[#F3F4F5] px-4 text-sm text-[#151A20] placeholder:text-[#69717A] focus:border-[#DA291C] focus:ring-1 focus:ring-[#DA291C] outline-none transition-all"
                   placeholder="Örn: KesioLabs"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-2 uppercase tracking-wider">Telefon Numarası</label>
-                <input
-                  className="h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-sm text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                <label htmlFor="quote-phone" className="text-sm font-semibold block mb-2 text-[#151A20]">Telefon Numarası</label>
+                <input required id="quote-phone" type="tel" autoComplete="tel"
+                  className="h-12 w-full  border border-[#D9DDE0] bg-[#F3F4F5] px-4 text-sm text-[#151A20] placeholder:text-[#69717A] focus:border-[#DA291C] focus:ring-1 focus:ring-[#DA291C] outline-none transition-all"
                   placeholder="05XX XXX XX XX"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-400 block mb-2 uppercase tracking-wider">E-Posta Adresi</label>
-                <input
-                  className="h-12 w-full rounded-xl border border-white/10 bg-black/20 px-4 text-sm text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all"
+                <label htmlFor="quote-email" className="text-sm font-semibold block mb-2 text-[#151A20]">E-Posta Adresi</label>
+                <input required id="quote-email" type="email" autoComplete="email"
+                  className="h-12 w-full  border border-[#D9DDE0] bg-[#F3F4F5] px-4 text-sm text-[#151A20] placeholder:text-[#69717A] focus:border-[#DA291C] focus:ring-1 focus:ring-[#DA291C] outline-none transition-all"
                   placeholder="ornek@firma.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -135,45 +135,45 @@ export function QuoteForm({
             </div>
 
             <div>
-              <label className="text-xs font-medium text-slate-400 block mb-2 uppercase tracking-wider">Ek Notlarınız (Opsiyonel)</label>
+              <label className="text-xs font-medium text-[#69717A] block mb-2 uppercase tracking-wider">Ek Notlarınız (Opsiyonel)</label>
               <textarea
-                className="min-h-[120px] w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all resize-y"
+                className="min-h-20 w-full  border border-[#D9DDE0] bg-[#F3F4F5] px-4 py-3 text-sm text-[#151A20] placeholder:text-[#69717A] focus:border-[#DA291C] focus:ring-1 focus:ring-[#DA291C] outline-none transition-all resize-y"
                 placeholder="Özel isteklerinizi veya projeniz hakkındaki detayları buraya yazabilirsiniz..."
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
               />
             </div>
 
-            <label className="flex items-start gap-3 text-sm text-slate-400 cursor-pointer group">
+            <label className="flex items-start gap-3 text-sm text-[#69717A] cursor-pointer group">
               <div className="relative flex items-center justify-center mt-0.5">
                 <input
                   type="checkbox"
+                  required
                   checked={accepted}
                   onChange={(e) => setAccepted(e.target.checked)}
-                  className="peer appearance-none w-5 h-5 border border-white/20 rounded bg-black/20 checked:bg-indigo-500 checked:border-indigo-500 transition-all cursor-pointer"
+                  className="peer appearance-none w-5 h-5 border border-[#D9DDE0] bg-white checked:bg-[#DA291C] checked:border-[#DA291C] transition-all cursor-pointer"
                 />
                 <CheckCircle2 className="absolute w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100 pointer-events-none" />
               </div>
-              <span className="group-hover:text-slate-300 transition-colors">
-                Paylaştığım bilgilerin, Gizlilik Politikası kapsamında fiyat teklifi oluşturulması amacıyla işlenmesini kabul ediyorum.
+              <span className="group-hover:text-[#5B626A] transition-colors">
+                Paylaştığım bilgilerin, <Link href="/privacy-policy" className="underline text-[#DA291C]">Gizlilik Politikası</Link> kapsamında fiyat teklifi oluşturulması amacıyla işlenmesini kabul ediyorum.
               </span>
             </label>
 
             {statusMsg && statusMsg !== "SUCCESS" && (
-              <div className="flex items-center gap-2 text-sm text-rose-400 bg-rose-500/10 border border-rose-500/20 p-3 rounded-lg">
+              <div className="flex items-center gap-2 text-sm text-[#DA291C] bg-[#DA291C]/5 border border-[#DA291C]/20 p-3 rounded-lg">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 {statusMsg}
               </div>
             )}
 
             <button
-              type="button"
+              type="submit"
               disabled={!canSend}
-              onClick={onSubmit}
-              className={`w-full md:w-auto mt-4 h-14 rounded-xl px-8 text-sm font-bold flex items-center justify-center gap-2 transition-all duration-300
+              className={`w-full md:w-auto mt-4 h-14  px-8 text-sm font-bold flex items-center justify-center gap-2 transition-all duration-300
                 ${canSend
-                  ? "bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5"
-                  : "bg-white/5 text-slate-500 border border-white/10 cursor-not-allowed"}
+                  ? "bg-[#DA291C] text-white hover:bg-[#B62418]"
+                  : "bg-[#F3F4F5] text-[#69717A] border border-[#D9DDE0] cursor-not-allowed"}
               `}
             >
               {isSending ? (
@@ -188,7 +188,7 @@ export function QuoteForm({
                 </>
               )}
             </button>
-          </div>
+          </form>
         </>
       )}
     </div>

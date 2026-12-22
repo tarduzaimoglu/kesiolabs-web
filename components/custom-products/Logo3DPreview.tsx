@@ -205,12 +205,12 @@ export default function Logo3DPreview({ file }: { file?: File | null }) {
       {busy && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#0b1120]/80 backdrop-blur-sm">
           <div className="flex items-center gap-3">
-            <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" />
-            <div className="text-sm font-medium text-slate-300">Logo Yapay Zeka ile İşleniyor…</div>
+            <Loader2 className="w-6 h-6 text-[#DA291C] animate-spin" />
+            <div className="text-sm font-medium text-slate-300">Logo önizlemesi hazırlanıyor…</div>
           </div>
           <div className="w-[70%] max-w-[200px]">
             <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-              <div className="h-full rounded-full bg-indigo-500 transition-[width] duration-200 ease-out shadow-[0_0_10px_rgba(99,102,241,0.5)]" style={{ width: `${progress}%` }} />
+              <div className="h-full rounded-full bg-[#DA291C] transition-[width] duration-200 ease-out " style={{ width: `${progress}%` }} />
             </div>
           </div>
         </div>

@@ -6,7 +6,7 @@ import { QuoteForm } from "@/components/custom-products/QuoteForm";
 import { ProductTypeGrid } from "@/components/custom-products/ProductTypeGrid";
 import type { CustomProductType } from "@/lib/custom-products/types";
 import Logo3DPreview from "@/components/custom-products/Logo3DPreview";
-import { UploadCloud, FileImage, X, RefreshCw } from "lucide-react";
+import { UploadCloud, FileImage, X } from "lucide-react";
 
 function formatBytes(bytes: number) {
   if (!bytes) return "0 B";
@@ -60,123 +60,28 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
   };
 
   return (
-    <>
-      {/* BAŞLIK ALANI */}
-      <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight drop-shadow-md">
-          Firmanıza Özel <span className="text-indigo-400">Ürünler</span> Tasarlayın
-        </h1>
-        <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
-          Logonuzu yükleyin, üretim seçeneklerini belirleyin ve markanıza özel teklif talebinizi gönderin.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {/* SOL BÖLÜM: DOSYA YÜKLEME */}
-        <div className="bg-white/[0.02] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-md shadow-2xl flex flex-col">
-          <h2 className="text-xl font-bold text-white mb-6">1. Logonuzu Yükleyin</h2>
-
-          {/* Mini Bilgi Akışı */}
-          <div className="grid grid-cols-3 gap-3 md:gap-4 mb-8">
-            <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 text-center">
-              <div className="w-8 h-8 mx-auto bg-indigo-500/20 text-indigo-400 flex items-center justify-center rounded-full font-bold text-sm mb-2 border border-indigo-500/30">1</div>
-              <div className="text-[13px] font-semibold text-slate-200">Logo Yükle</div>
-              <div className="text-[11px] text-slate-500 mt-1">PNG/JPG/PDF</div>
-            </div>
-            <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 text-center">
-              <div className="w-8 h-8 mx-auto bg-indigo-500/20 text-indigo-400 flex items-center justify-center rounded-full font-bold text-sm mb-2 border border-indigo-500/30">2</div>
-              <div className="text-[13px] font-semibold text-slate-200">Ürün Seç</div>
-              <div className="text-[11px] text-slate-500 mt-1">Sınırsız Seçim</div>
-            </div>
-            <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-4 text-center">
-              <div className="w-8 h-8 mx-auto bg-indigo-500/20 text-indigo-400 flex items-center justify-center rounded-full font-bold text-sm mb-2 border border-indigo-500/30">3</div>
-              <div className="text-[13px] font-semibold text-slate-200">Teklif Al</div>
-              <div className="text-[11px] text-slate-500 mt-1">Hızlı Dönüş</div>
-            </div>
-          </div>
-
-          {/* Drag & Drop Alanı */}
-          <div
-            className={`flex-1 rounded-3xl border-2 border-dashed p-8 md:p-10 transition-all duration-300 flex flex-col items-center justify-center text-center relative overflow-hidden group
-              ${isDragging ? "border-indigo-500 bg-indigo-500/10 scale-[1.02]" : "border-white/10 bg-black/20 hover:border-indigo-400/50 hover:bg-white/[0.02]"}`}
-            onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(true); }}
-            onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(true); }}
-            onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); }}
-            onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); const f = e.dataTransfer.files?.[0]; acceptFile(f); }}
-          >
-            <UploadCloud className={`w-14 h-14 mb-4 transition-colors ${isDragging ? "text-indigo-400" : "text-slate-500 group-hover:text-indigo-400"}`} />
-            
-            <div className="text-base font-medium text-slate-200">Dosyayı buraya sürükleyip bırakın</div>
-            <div className="mt-2 text-[13px] text-slate-500 max-w-xs">
-              Şeffaf arka planlı <strong className="text-slate-400">PNG</strong> tavsiye edilir. (En fazla 4 MB; form gönderim sınırı nedeniyle.)
-            </div>
-
-            <label className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-medium text-white hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-500/25 cursor-pointer hover:-translate-y-0.5">
-              Bilgisayardan Seç
-              <input
-                type="file"
-                accept=".png,.jpg,.jpeg,.pdf"
-                className="hidden"
-                onChange={(e) => acceptFile(e.target.files?.[0])}
-              />
-            </label>
-          </div>
-
-          {/* Yüklenen Dosya Kartı */}
-          {logoFile && (
-            <div className="mt-6 rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-4 backdrop-blur-sm flex items-center justify-between shadow-inner">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-indigo-500/20 rounded-xl">
-                  <FileImage className="w-6 h-6 text-indigo-400" />
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-white line-clamp-1">{logoFile.name}</div>
-                  <div className="mt-1 text-[11px] font-medium text-indigo-300 uppercase tracking-wider">
-                    {fileExt(logoFile.name)} • {formatBytes(logoFile.size)}
-                  </div>
-                </div>
+    <main className="min-h-screen bg-[#F3F4F5] text-[#151A20]">
+      <section className="bg-[#151A20] px-5 py-10 text-white sm:px-8 md:py-14"><div className="mx-auto max-w-6xl"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#EF756C]">Projeye özel üretim</p><h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">Markanıza özel ürünler geliştirelim.</h1><p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">Kurumsal ihtiyaçlarınıza göre özel ürün ve üretim seçeneklerini değerlendirelim.</p></div></section>
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-8 md:py-10">
+        {types.length === 0 ? (
+          <section className="grid gap-5 border border-[#E1E4E7] bg-white p-5 sm:p-7 md:grid-cols-[1fr_.65fr] md:items-center">
+            <div><h2 className="text-xl font-semibold">Projenizi doğrudan paylaşın</h2><p className="mt-3 max-w-lg text-sm leading-7 text-[#5B626A]">Hazır ürün seçenekleri şu anda yayımlanmamış. İhtiyacınız olan ürün, tasarım veya üretim hakkında bize yazın; uygun seçenekleri birlikte değerlendirelim.</p><Link href="/contact?subject=Projeye%20%C3%B6zel%20%C3%BCretim" className="mt-5 inline-flex min-h-12 items-center bg-[#DA291C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B62418]">Projenizi paylaşın</Link></div>
+            <div className="grid grid-cols-2 gap-2" aria-label="Örnek ürün görselleri"><img src="/custom-products/anahtarlik.png" alt="Örnek anahtarlık" className="aspect-square w-full object-contain bg-white" loading="lazy"/><img src="/custom-products/organizer.png" alt="Örnek düzenleyici" className="aspect-square w-full object-contain bg-white" loading="lazy"/></div>
+          </section>
+        ) : <div className="grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
+          <div className="min-w-0 self-start border border-[#E1E4E7] bg-white p-4 sm:p-6">
+            <h2 className="text-xl font-semibold">Ürün seçin</h2><p className="mt-2 text-sm leading-6 text-[#5B626A]">Bir veya birden fazla seçenek belirleyin.</p>
+            <div className="mt-4"><ProductTypeGrid types={types} selectedIds={selectedTypeIds} onToggle={toggleType}/></div>
+            <details className="mt-5 border border-[#E1E4E7]"><summary className="min-h-12 cursor-pointer px-4 py-3 text-sm font-semibold">Logo ekle (isteğe bağlı)</summary><div className="border-t border-[#E1E4E7] p-4">
+              <div className={"flex flex-col items-center justify-center border border-dashed p-4 text-center " + (isDragging ? "border-[#DA291C] bg-[#DA291C]/5" : "border-[#D9DDE0] bg-[#F3F4F5]")} onDragEnter={e => {e.preventDefault();setIsDragging(true);}} onDragOver={e => {e.preventDefault();setIsDragging(true);}} onDragLeave={e => {e.preventDefault();setIsDragging(false);}} onDrop={e => {e.preventDefault();setIsDragging(false);acceptFile(e.dataTransfer.files?.[0]);}}>
+                <UploadCloud className="h-7 w-7 text-[#DA291C]"/><p className="mt-2 text-sm font-semibold">PNG, JPG veya PDF</p><p className="mt-1 text-xs leading-5 text-[#69717A]">En fazla 4 MB. Şeffaf PNG önerilir.</p><label className="mt-3 flex min-h-11 cursor-pointer items-center bg-[#DA291C] px-4 py-2.5 text-sm font-semibold text-white">Dosya seç<input type="file" accept=".png,.jpg,.jpeg,.pdf" className="hidden" onChange={e => acceptFile(e.target.files?.[0])}/></label>
               </div>
-
-              <div className="flex items-center gap-2">
-                <label className="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white text-slate-400 cursor-pointer transition-colors" title="Değiştir">
-                  <RefreshCw className="w-4 h-4" />
-                  <input type="file" accept=".png,.jpg,.jpeg,.pdf" className="hidden" onChange={(e) => acceptFile(e.target.files?.[0])} />
-                </label>
-                <button type="button" onClick={() => setLogoFile(null)} className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 hover:bg-rose-500/20 text-rose-400 transition-colors" title="Kaldır">
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* SAĞ BÖLÜM: 3D ÖNİZLEME */}
-        <div className="bg-white/[0.02] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-md shadow-2xl flex flex-col min-h-[400px]">
-          <h2 className="text-xl font-bold text-white mb-6">2. 3D Önizleme</h2>
-          <div className="flex-1 bg-black/40 rounded-2xl border border-white/5 overflow-hidden flex items-center justify-center relative">
-            <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10 pointer-events-none" />
-            <Logo3DPreview file={logoFile} />
+              {logoFile && <div className="mt-4"><div className="flex items-center gap-3 border border-[#E1E4E7] p-3"><FileImage className="h-5 w-5 shrink-0 text-[#DA291C]"/><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{logoFile.name}</p><p className="text-xs text-[#69717A]">{fileExt(logoFile.name)} · {formatBytes(logoFile.size)}</p></div><button type="button" onClick={() => setLogoFile(null)} aria-label="Logoyu kaldır" className="flex h-11 w-11 shrink-0 items-center justify-center text-[#DA291C]"><X className="h-5 w-5"/></button></div>{logoFile.type !== "application/pdf" ? <div className="mt-3 aspect-[4/3] overflow-hidden border border-[#E1E4E7] bg-[#F3F4F5]"><Logo3DPreview file={logoFile}/></div> : <p className="mt-3 text-xs text-[#5B626A]">PDF talebinizle birlikte iletilir. PDF için 3D önizleme bulunmaz.</p>}</div>}
+            </div></details>
           </div>
-        </div>
+          <QuoteForm selectedTypes={selectedTypes} logoFile={logoFile}/>
+        </div>}
       </div>
-
-      {/* ALT BÖLÜM: ÜRÜN SEÇİMİ VE FORM */}
-      <section className="mt-24 border-t border-white/10 pt-20 relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none" />
-        
-        <div className="text-center mb-12 relative z-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">3. Ürün Türü Seçin</h2>
-          <p className="mt-3 text-lg text-slate-400">Üretilmesini istediğiniz modelleri aşağıdan belirleyin (Birden fazla seçebilirsiniz).</p>
-        </div>
-
-        <div className="relative z-10">
-          {types.length ? <ProductTypeGrid types={types} selectedIds={selectedTypeIds} onToggle={toggleType} /> : <div className="rounded-2xl border border-white/10 p-6 text-center"><h3 className="text-xl font-bold text-white">Özel ürün kataloğu şu anda boş.</h3><p className="mt-3 text-slate-300">Projenizi doğrudan bizimle paylaşabilirsiniz.</p><Link href="/contact" className="mt-5 inline-flex bg-[#DA291C] px-5 py-3 font-bold text-white">Projeniz için iletişime geçin</Link></div>}
-        </div>
-
-        <div className="mt-20 relative z-10 max-w-4xl mx-auto">
-          {types.length > 0 && <QuoteForm selectedTypes={selectedTypes} logoFile={logoFile} />}
-        </div>
-      </section>
-    </>
+    </main>
   );
 }

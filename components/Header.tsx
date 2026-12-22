@@ -65,7 +65,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
             )}
           </div>
           <div className="relative">
-            <button type="button" className={linkClass("/3d-uretim") + " inline-flex items-center gap-1.5"} aria-expanded={desktopMenu === "solutions"} aria-controls="solutions-menu" onClick={() => setDesktopMenu(desktopMenu === "solutions" ? null : "solutions")}>Çözümler <ChevronDown className="h-4 w-4" /></button>
+            <button type="button" className={linkClass(pathname === "/custom-products" ? "/custom-products" : "/3d-uretim") + " inline-flex items-center gap-1.5"} aria-expanded={desktopMenu === "solutions"} aria-controls="solutions-menu" onClick={() => setDesktopMenu(desktopMenu === "solutions" ? null : "solutions")}>Çözümler <ChevronDown className="h-4 w-4" /></button>
             {desktopMenu === "solutions" && <div id="solutions-menu" className="absolute left-0 top-full mt-2 w-72 border border-[#E1E4E7] bg-white p-2 shadow-xl">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="flex items-center justify-between border-b border-[#E1E4E7] px-4 py-3 text-sm font-semibold last:border-b-0 hover:bg-[#F3F4F5] hover:text-[#DA291C]">{item.label}<ArrowUpRight className="h-4 w-4 text-[#DA291C]" /></Link>)}</div>}
           </div>
           <Link className={linkClass("/#uygulamalar")} href="/#uygulamalar">Uygulamalar</Link>

@@ -1,0 +1,8 @@
+# Licensed editorial imagery (not KesioLabs staff, facility, products, or projects)
+
+All photographs were downloaded from the publisher's direct CDN on 2026-12-22 and encoded as optimized WebP without altering product geometry. They are used as generic application illustrations. Source: Pexels License, https://www.pexels.com/license/ (free commercial use; attribution appreciated).
+
+- precision-parts.webp — Alex Andrews, "Stainless Steel Parts of Device": https://www.pexels.com/photo/stainless-steel-parts-of-device-9666305/
+- fdm-process.webp — Jakub Zerdzicki, "Precision 3D Printing in a Modern Workshop": https://www.pexels.com/photo/precision-3d-printing-in-a-modern-workshop-31121900/
+- optical-inspection.webp — Edward Jenner, "Close-Up Shot of a Microscope": https://www.pexels.com/photo/close-up-shot-of-a-microscope-4033307/
+- engineering-design.webp — ThisIsEngineering, "Female Engineer Designing Equipment": https://www.pexels.com/photo/female-engineer-designing-equipment-3861938/

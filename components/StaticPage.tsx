@@ -19,19 +19,19 @@ export default async function StaticPage({
 
   return (
     <main className="min-h-screen">
-      <section className="mx-auto max-w-[900px] px-4 py-12">
-        <h1 className="text-3xl md:text-4xl font-semibold text-center">
+      <section className="mx-auto max-w-[900px] px-5 py-9 sm:px-8 md:py-12">
+        <h1 className="text-3xl md:text-4xl font-semibold text-left tracking-tight">
           {title}
         </h1>
 
         {subtitle ? (
-          <p className="mt-3 text-sm md:text-base text-center opacity-70 whitespace-pre-line">
+          <p className="mt-3 text-sm md:text-base text-[#5B626A] whitespace-pre-line">
             {subtitle}
           </p>
         ) : null}
 
         {/* Eğer Tailwind Typography plugin yoksa bile markdown düzgün çalışır */}
-        <article className="mt-10 text-[15px] md:text-[16px] leading-7 text-slate-900">
+        <article className="mt-6 border-t border-[#E1E4E7] pt-4 text-[15px] md:text-[16px] leading-7 text-[#151A20]">
   <ReactMarkdown
     remarkPlugins={[remarkGfm]}
     components={{
@@ -61,7 +61,7 @@ export default async function StaticPage({
       a: ({ children, href }) => (
         <a
           href={href}
-          className="underline underline-offset-4"
+          className="text-[#DA291C] underline underline-offset-4"
           target="_blank"
           rel="noreferrer"
         >

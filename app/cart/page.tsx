@@ -511,7 +511,7 @@ export default function CartPage() {
           <button
             type="button"
             onClick={handleContinue}
-            className="mt-6 h-12 w-full rounded-xl bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700"
+            className="mt-6 h-12 w-full rounded-xl bg-[#DA291C] text-sm font-semibold text-white hover:bg-[#B62418]"
           >
             Devam Et
           </button>
