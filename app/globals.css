@@ -269,3 +269,26 @@ body {
 @media(prefers-reduced-motion:reduce) {
  .site-header-shell,.site-header-nav,.site-header-utility,.site-brand,.site-logo-light,.site-logo-dark {transition:none !important;}
 }
+
+/* A single visual cadence controls the entire adaptive header, in both directions.
+   Logo variants are stacked in the same box; neither image is replaced on scroll. */
+.site-header { --header-motion: 420ms; --header-ease: cubic-bezier(.23,.72,.22,1); }
+.site-header-shell {
+  backdrop-filter: blur(6px);
+  transition: background-color var(--header-motion) var(--header-ease), color var(--header-motion) var(--header-ease), box-shadow var(--header-motion) var(--header-ease);
+}
+.site-header-nav {
+  border-bottom: 1px solid transparent;
+  transition: height var(--header-motion) var(--header-ease), border-color var(--header-motion) var(--header-ease);
+}
+.site-header-utility {
+  transition: height var(--header-motion) var(--header-ease), opacity var(--header-motion) var(--header-ease), background-color var(--header-motion) var(--header-ease), color var(--header-motion) var(--header-ease), border-color var(--header-motion) var(--header-ease), border-width var(--header-motion) var(--header-ease);
+}
+.site-brand {transition: width var(--header-motion) var(--header-ease), height var(--header-motion) var(--header-ease);}
+.site-logo-light,.site-logo-dark {transition:opacity var(--header-motion) var(--header-ease);}
+.site-header .nav-link {transition:color var(--header-motion) var(--header-ease);}
+.site-header .header-mobile-trigger {border:1px solid transparent; transition:background-color var(--header-motion) var(--header-ease),border-color var(--header-motion) var(--header-ease);}
+.site-header .header-mobile-trigger .menu-mark span {transition:background-color var(--header-motion) var(--header-ease),width 180ms ease,transform 180ms ease;}
+@media(prefers-reduced-motion:reduce) {
+ .site-header-shell,.site-header-nav,.site-header-utility,.site-brand,.site-logo-light,.site-logo-dark,.site-header .nav-link,.site-header .header-mobile-trigger,.site-header .header-mobile-trigger .menu-mark span {transition:none !important;}
+}
