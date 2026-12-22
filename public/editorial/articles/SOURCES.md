@@ -1,6 +1,6 @@
 # Licensed editorial article cover photographs
 
-All seven photographs were inspected for thematic relevance, downloaded from official Pexels direct URLs and encoded as 1440×960 WebP display crops. They are generic illustrative images, not KesioLabs personnel, facilities, products, or client projects. The originals in the CMS are unchanged. Exact slug and original filename matching is in lib/articles.ts.
+All nine photographs were inspected for thematic relevance, downloaded from official Pexels direct URLs and encoded as 1440×960 WebP display crops. They are generic illustrative images, not KesioLabs personnel, facilities, products, or client projects. The originals in the CMS are unchanged. Exact slug and original filename matching is in lib/articles.ts.
 
 License: Pexels License, https://www.pexels.com/license/ (free commercial use; attribution appreciated).
 
@@ -11,3 +11,5 @@ License: Pexels License, https://www.pexels.com/license/ (free commercial use; a
 - prototype-batch.webp — Jakub Zerdzicki: https://www.pexels.com/photo/man-holding-a-tray-with-plastic-3d-printed-items-19583534/
 - printer-machinery.webp — Jakub Zerdzicki: https://www.pexels.com/photo/3d-printer-design-prototype-studio-26969628/
 - functional-prototype.webp — Mikhail Nilov: https://www.pexels.com/photo/close-up-photo-of-gear-miniature-9242925/
+- print-removal.webp — Jakub Zerdzicki: https://www.pexels.com/photo/hand-over-3d-printer-17509941/
+- assembly.webp — Mikhail Nilov: https://www.pexels.com/photo/hands-of-a-person-holding-a-pliers-9242830/

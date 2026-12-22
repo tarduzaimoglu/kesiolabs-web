@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Box, DraftingCompass, Factory, ImageIcon, Layers3 } from "lucide-react";
 import { getCatalogCategories, getCatalogProducts, getCategoryTitle, getPosts, getRepresentatives, type CatalogCategory, type StrapiPost } from "@/lib/strapi";
-import { getArticleCover } from "@/lib/articles";
+import { getArticleCover, getEditorialPost } from "@/lib/articles";
 import ApplicationExplorer from "@/components/home/ApplicationExplorer";
 import { RepresentativeLogo } from "@/components/representatives/RepresentativeLogo";
 
@@ -40,7 +40,7 @@ function CategoryCard({ category, count }: { category: CatalogCategory; count: n
 
 export default async function HomePage() {
   const [categories, products, representatives, posts] = await Promise.all([getCatalogCategories().catch(() => []), getCatalogProducts().catch(() => []), getRepresentatives().catch(() => []), getPosts().catch(() => [])]);
-  const latestPosts = posts.slice(0, 3);
+  const latestPosts = posts.slice(0, 3).map(getEditorialPost);
 
   return <main className="overflow-hidden bg-white text-[#171B20]">
     <section className="relative isolate overflow-hidden bg-[#151A20] text-white">
@@ -86,7 +86,7 @@ export default async function HomePage() {
         ["Uygulamaya geçelim","Belirlenen teknik kapsam doğrultusunda ilerleyelim."]
       ].map(([title, description],i) => <div key={title} className="border-l-2 border-[#DA291C] pl-4"><p className="text-xs font-semibold text-[#69717A]">0{i+1} / Aşama</p><h3 className="mt-2 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#5B626A]">{description}</p></div>)}</div></div></div>
     </section>
-    {representatives.length > 0 && <section className="border-y border-black/10 bg-white px-5 py-14 sm:px-8 md:py-20"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Teknoloji ağı" title="İş Ortaklarımız ve Referanslarımız" href="/temsilcilikler" link="Tüm iş ortaklarımızı görün" /><div className={"mt-6 grid grid-cols-2 divide-x divide-[#E1E4E7] " + (representatives.length === 2 ? "" : "lg:grid-cols-3")}>{representatives.slice(0,10).map(item => <Link key={item.id} href="/temsilcilikler" className="group editorial-action flex min-w-0 flex-col items-center gap-2 px-2 py-4 text-center hover:text-[#DA291C] sm:px-6 sm:py-7"><RepresentativeLogo name={item.name} logo={item.logo}/><span className="text-xs font-semibold text-[#69717A]">Temsilcilik</span><span className="text-sm font-semibold sm:text-base">{item.name}</span></Link>)}</div></div></section>}
+    {representatives.length > 0 && <section className="border-y border-black/10 bg-white px-5 py-14 sm:px-8 md:py-20"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Teknoloji ağı" title="İş Ortaklarımız ve Referanslarımız" href="/temsilcilikler" link="Tüm iş ortaklarımızı görün" /><div className={"mt-6 grid grid-cols-2 divide-x divide-[#E1E4E7] " + (representatives.length === 2 ? "" : "lg:grid-cols-3")}>{representatives.slice(0,10).map(item => <Link key={item.id} href="/temsilcilikler" className={"group editorial-action flex min-w-0 flex-col items-center gap-2 px-2 py-4 text-center hover:text-[#DA291C] sm:px-6 sm:py-7 "+(representatives.length===3?"last:col-span-2 last:border-l-0 lg:last:col-span-1 lg:last:border-l":"")}><RepresentativeLogo name={item.name} logo={item.logo}/><span className="text-xs font-semibold text-[#69717A]">{item.relationship === "partner" ? "İş ortağı" : "Temsilcilik"}</span><span className="text-sm font-semibold sm:text-base">{item.name}</span>{item.shortDescription && <span className="max-w-[26ch] text-xs leading-5 text-[#5B626A] sm:text-sm">{item.shortDescription}</span>}</Link>)}</div></div></section>}
     <section className="editorial-entry mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-24">
       <SectionHeading eyebrow="Bilgi merkezi" title="Son Makaleler" href="/makaleler" link="Tüm makaleleri görün" />
       {latestPosts.length ? <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_.9fr] lg:gap-x-8 lg:gap-y-5">

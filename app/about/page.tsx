@@ -90,7 +90,6 @@ export default async function AboutPage() {
           <div className="relative aspect-[3/2] w-full overflow-hidden">
             <Image src="/editorial/product-development-workspace.webp" alt="Dizüstü bilgisayar ve fiziksel model örnekleriyle temsili ürün geliştirme ve prototipleme çalışması" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-center" />
           </div>
-          <figcaption className="flex items-center gap-2 border-t border-[#E1E4E7] px-3 py-2.5 text-[11px] font-semibold text-[#5B626A]"><span className="h-0.5 w-5 bg-[#DA291C]" aria-hidden="true"/> Ürün geliştirme ve prototipleme · Temsili çalışma görseli</figcaption>
         </figure>
       </div>
     </section>

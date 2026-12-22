@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { useState } from "react";
 type Application = { title: string; description: string; href: string; image: string; label: string };
 export default function ApplicationExplorer({ applications }: { applications: readonly Application[] }) {
@@ -9,7 +9,7 @@ export default function ApplicationExplorer({ applications }: { applications: re
   const app = applications[selected];
   return <div className="mt-10 grid gap-6 lg:grid-cols-[.78fr_1.22fr] lg:gap-12 lg:items-center">
     <div className="flex flex-col" role="group" aria-label="Uygulama alanı seçin">
-      {applications.map((item,i) => <button type="button" key={item.title} aria-pressed={i === selected} aria-controls="application-feature" onClick={()=>setSelected(i)} className={"group editorial-action grid min-h-16 grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-black/15 py-4 text-left sm:min-h-20 sm:py-6 "+(i===selected?"text-[#DA291C]":"text-[#151A20] hover:text-[#DA291C]")}><span className="text-xs font-semibold">0{i+1}</span><span className="text-base font-semibold leading-tight sm:text-xl">{item.title}</span><ArrowUpRight className="h-5 w-5"/></button>)}
+      {applications.map((item,i) => <button type="button" key={item.title} aria-pressed={i === selected} aria-controls="application-feature" onClick={()=>setSelected(i)} className={"group editorial-action grid min-h-16 grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-black/15 py-4 text-left sm:min-h-20 sm:py-6 "+(i===selected?"text-[#DA291C] border-l-2 border-l-[#DA291C] pl-3":"text-[#151A20] hover:bg-white/70 pl-3 border-l-2 border-l-transparent")}><span className="text-xs font-semibold">0{i+1}</span><span className="text-base font-semibold leading-tight sm:text-xl">{item.title}</span><ChevronRight className="h-5 w-5"/></button>)}
     </div>
     <div id="application-feature" aria-live="polite" className="min-w-0 bg-white">
       <div className="relative aspect-[16/10] overflow-hidden bg-[#E1E4E7]"><Image key={app.image} src={app.image} alt={app.title+" — temsili uygulama görseli"} fill sizes="(min-width:1024px) 52vw, 90vw" className="application-frame object-cover object-center"/></div>

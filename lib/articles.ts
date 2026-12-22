@@ -1,8 +1,11 @@
 import { getMediaUrl, type StrapiPost } from "@/lib/strapi";
+import editorial from "./article-editorial.json";
 
 // Display-only editorial covers for explicitly verified published posts.
 // Match both slug and original source filename so future CMS changes win.
 const coverOverrides: Record<string, { original: string; replacement: string }> = {
+  "istanbulda-3d-baski-hizmetinde-uretilebilirlik-ve-teslim-sureci": { original: "20260720_istanbulda_3d_baski_hizmetinde_uretilebilirlik_ve_teslim_sureci_final_upscaled_60f9ceab99.jpg", replacement: "/editorial/articles/print-removal.webp" },
+  "istanbul-odakli-3d-baski-hizmeti-prototipten-uretime-teknik-yaklasim": { original: "20260714_istanbul_odakli_3d_baski_hizmeti_prototipten_uretime_teknik_yaklasim_final_upscaled_3d66bca64c.jpg", replacement: "/editorial/articles/assembly.webp" },
   "cnc-isleme-merkezine-uygun-parca-tasarimi-uretilebilirlik-ve-prototip-eslemesi": {
     original: "20260718_cnc_isleme_merkezine_uygun_parca_tasarimi_uretilebilirlik_ve_prototip_eslemesi_final_upscaled_a3e1982ce6.jpg",
     replacement: "/editorial/articles/cnc-machining.webp",
@@ -41,4 +44,10 @@ export function getArticleCover(post: StrapiPost) {
     return { src: override.replacement, alt: "Temsili görsel: " + post.title, illustrative: true };
   }
   return { src, alt: post.title, illustrative: false };
+}
+
+export function getEditorialPost(post: StrapiPost): StrapiPost {
+  const filename = getMediaUrl(post.coverImage)?.split("?")[0].split("/").pop();
+  const revision = editorial.find(item => item.slug === post.slug && item.originalCover === filename);
+  return revision ? { ...post, title: revision.title, excerpt: revision.excerpt, contentBlocks: revision.body } : post;
 }

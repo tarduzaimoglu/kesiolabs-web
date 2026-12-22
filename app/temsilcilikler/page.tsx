@@ -45,7 +45,7 @@ export default async function RepresentativesPage() {
               items.length ? (
                 <section key={group?.slug ?? "all"}>
                   <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-4">
-                    <h2 className="text-2xl font-bold">{group?.title ?? "Temsilciliklerimiz"}</h2>
+                    <h2 className="text-2xl font-bold">{group?.title ?? "Temsilcilikler ve iş ortakları"}</h2>
                     <span className="text-xs font-bold text-black/45">{items.length} marka</span>
                   </div>
                   <div className={"grid gap-0 divide-y divide-[#E1E4E7] "}>
@@ -55,7 +55,7 @@ export default async function RepresentativesPage() {
                         className="group grid min-w-0 gap-5 bg-white py-7 text-[#151A20] sm:grid-cols-[minmax(180px,38%)_minmax(0,1fr)] sm:items-center sm:gap-12 sm:py-12"
                       >
                         <RepresentativeLogo name={item.name} logo={item.logo} />
-                        <div className="min-w-0"><p className="text-[11px] uppercase tracking-[0.08em] text-[#DA291C] font-semibold">Temsilcilik</p><h3 className="mt-1 text-lg font-semibold tracking-tight">{item.name}</h3>
+                        <div className="min-w-0"><p className="text-[11px] uppercase tracking-[0.08em] text-[#DA291C] font-semibold">{item.relationship === "partner" ? "İş ortağı" : "Temsilcilik"}</p><h3 className="mt-1 text-lg font-semibold tracking-tight">{item.name}</h3>
                         {item.shortDescription && <p className="mt-2 text-sm leading-6 text-[#5B626A]">{item.shortDescription}</p>}
                         {item.websiteUrl && (
                           <a href={item.websiteUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#DA291C] hover:text-black">

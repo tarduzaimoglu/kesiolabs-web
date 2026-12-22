@@ -8,7 +8,7 @@ import sanitizeHtml from "sanitize-html";
 import { ArrowLeft, ArrowUpRight, Calendar, Clock3 } from "lucide-react";
 import { getCategorySlug, getCategoryTitle, getPostBySlug, getPosts, mediaUrl, type StrapiPost } from "@/lib/strapi";
 
-import { getArticleCover } from "@/lib/articles";
+import { getArticleCover, getEditorialPost } from "@/lib/articles";
 
 const typeLabels: Record<string, string> = { article: "Makale", news: "Haber", "application-note": "Uygulama Notu" };
 
@@ -78,8 +78,9 @@ function relatedPosts(post: StrapiPost, allPosts: StrapiPost[]) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
-  if (!post) return { title: "Makale bulunamadı" };
+  const original = await getPostBySlug(slug);
+  if (!original) return { title: "Makale bulunamadı" };
+  const post = getEditorialPost(original);
   const cover = getArticleCover(post);
   const image = cover.src;
   const publishedTime = validDate(post.date);
@@ -96,9 +97,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
-  if (!post) notFound();
-  const all = await getPosts();
+  const original = await getPostBySlug(slug);
+  if (!original) notFound();
+  const post = getEditorialPost(original);
+  const all = (await getPosts()).map(getEditorialPost);
   const related = relatedPosts(post, all);
   const cover = getArticleCover(post);
   const image = cover.src;
@@ -107,14 +109,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const minutes = readingMinutes(body || post.excerpt || "", html);
   const date = validDate(post.date);
   const category = getCategoryTitle(post.category);
+  const headings = html ? [] : [...body.matchAll(/^##\s+(.+)$/gm)].map((match,index)=>({ title:match[1].trim(), id:"section-"+(index+1) }));
+  let sectionIndex=0;
 
   return <main className="bg-white text-[#151A20]">
     <article>
-      <header className="border-b border-[#E1E4E7] bg-[#F3F4F5] px-5 py-8 sm:px-8 md:py-12">
-        <div className="mx-auto max-w-4xl">
+      <header className="bg-white px-5 py-8 sm:px-8 md:py-16">
+        <div className="mx-auto max-w-7xl">
           <Link href="/makaleler" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#5B626A] hover:text-[#DA291C]"><ArrowLeft className="h-4 w-4 shrink-0" /> Bilgi merkezine dön</Link>
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.1em]"><span className="text-[#DA291C]">{post.articleType ? typeLabels[post.articleType] : "Makale"}</span>{category && <span className="text-[#5B626A]">{category}</span>}</div>
-          <h1 className="mt-4 max-w-4xl break-words text-[clamp(1.9rem,4.2vw,3.2rem)] font-semibold leading-[1.14] tracking-[-0.035em]">{post.title}</h1>
+          <h1 className="mt-4 max-w-5xl break-words text-[clamp(2.1rem,5vw,4.2rem)] font-semibold leading-[1.14] tracking-[-0.035em]">{post.title}</h1>
           {post.excerpt && <p className="mt-4 max-w-[65ch] text-base leading-7 text-[#5B626A] md:text-lg md:leading-8">{post.excerpt}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#5B626A]">
             {date && <div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-[#DA291C]" /><time dateTime={date}>{dateTR(date)}</time></div>}
@@ -122,14 +126,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </header>
-      {image && <figure className="mx-auto max-w-4xl px-5 pt-6 sm:px-8 md:pt-10"><div className="relative aspect-[3/2] overflow-hidden bg-[#F3F4F5]"><Image src={image} alt={cover.alt} fill sizes="(min-width: 1024px) 840px, 92vw" priority className="object-contain" /></div>{cover.illustrative && <figcaption className="mt-2 text-right text-xs text-[#69717A]">Temsili görsel</figcaption>}</figure>}
-      <div className="mx-auto max-w-[760px] px-5 pb-12 pt-7 sm:px-8 md:pb-16 md:pt-10">
+      {image && <figure className="mx-auto max-w-7xl px-5 sm:px-8"><div className="relative aspect-[3/2] overflow-hidden md:aspect-[2/1] bg-[#F3F4F5]"><Image src={image} alt={cover.alt} fill sizes="(min-width: 1024px) 1200px, 92vw" priority className="object-cover" /></div></figure>}
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 pb-12 pt-9 sm:px-8 md:pb-20 md:pt-14 lg:grid-cols-[250px_minmax(0,760px)] lg:gap-16">
+        {headings.length>0 && <aside className="min-w-0 self-start lg:sticky lg:top-36"><details className="lg:hidden border-y border-black/10 py-3"><summary className="min-h-11 cursor-pointer text-sm font-bold">Bu makalede</summary><nav aria-label="İçindekiler" className="space-y-1">{headings.map(h=><a key={h.id} className="block min-h-11 py-2 text-sm leading-6 hover:text-[#DA291C]" href={"#"+h.id}>{h.title}</a>)}</nav></details><nav aria-label="İçindekiler" className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DA291C]">Bu makalede</p><div className="mt-4 divide-y divide-black/10 border-y border-black/10">{headings.map(h=><a key={h.id} className="block py-4 text-sm font-semibold leading-6 hover:text-[#DA291C]" href={"#"+h.id}>{h.title}</a>)}</div></nav></aside>}
+        <div className={"min-w-0 "+(!headings.length?"lg:col-start-2":"")}>
         {body.trim() ? html ? (
           <div className="article-content" dangerouslySetInnerHTML={{ __html: safeHtml(body) }} />
         ) : (
           <div className="article-content">
             <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]} components={{
               h1: ({ children }) => <h2>{children}</h2>,
+              h2: ({ children }) => <h2 id={"section-"+(++sectionIndex)} className="scroll-mt-36">{children}</h2>,
               img: ({ src, alt, title }) => {
                 const safeSrc = typeof src === "string" ? mediaUrl(src) : null;
                 return safeSrc ? <img src={safeSrc} alt={alt || ""} title={title} loading="lazy" decoding="async" /> : null;
@@ -137,7 +144,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             }}>{body}</ReactMarkdown>
           </div>
         ) : post.excerpt ? <div className="article-content"><p>{post.excerpt}</p></div> : null}
-      </div>
+        <div className="mt-10 border-t border-black/10 pt-7"><p className="text-xl font-semibold tracking-tight">Teknik ihtiyacınızı birlikte değerlendirelim.</p><Link href="/contact" className="mt-3 inline-flex min-h-12 items-center gap-2 bg-[#DA291C] px-5 py-3 text-sm font-bold text-white hover:bg-black">İletişime geçin <ArrowUpRight className="h-4 w-4"/></Link></div>
+      </div></div>
     </article>
     {related.length > 0 && <section className="border-t border-[#E1E4E7] bg-[#F3F4F5] px-5 py-10 sm:px-8 md:py-14">
       <div className="mx-auto max-w-7xl"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DA291C]">Bilgi merkezi</p><h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">İlgili makaleler</h2></div><Link href="/makaleler" className="editorial-action inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-[#DA291C]">Tüm makaleleri görün <ArrowUpRight className="h-4 w-4"/></Link></div>
