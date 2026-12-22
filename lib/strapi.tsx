@@ -618,7 +618,11 @@ export async function getRepresentatives(): Promise<Representative[]> {
   if (!partners.some(isTems)) {
     partners.push({ id: "approved-tems", name: "TEMS Mühendislik", slug: "tems-muhendislik", logo: "/representatives/tems.png", shortDescription: "Tahribatsız muayene ve malzeme analiz ekipmanları", websiteUrl: "https://temsmuhendislik.com/", sortOrder: 1000, groupSlug: null, relationship: "partner" });
   }
-  return partners.map(item => isTems(item) ? {...item, name:"TEMS Mühendislik", relationship:"partner", logo:"/representatives/tems.png", shortDescription:"Tahribatsız muayene ve malzeme analiz ekipmanları", websiteUrl:"https://temsmuhendislik.com/"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("vnici") || item.logo === "/representatives/vnici-transparent.png" ? {...item,shortDescription:"Endüstriyel 3D baskı ve eklemeli imalat sistemleri"} : isTroy(item) ? {...item,relationship:"partner",shortDescription:"Endüstriyel kalite kontrol ve test sistemleri"} : item);
+  const isJoyness = (item: Representative) => item.slug.toLowerCase().includes("joyness") || item.name.toLowerCase().includes("joyness") || item.websiteUrl.includes("joynessactive.com");
+  if (!partners.some(isJoyness)) {
+    partners.push({ id: "approved-joyness", name: "Joyness Active", slug: "joyness-active", logo: "/representatives/joyness.webp", shortDescription: "Pilates ekipmanları ve spor aksesuarları", websiteUrl: "https://joynessactive.com/magaza", sortOrder: 1001, groupSlug: null, relationship: "partner" });
+  }
+  return partners.map(item => isJoyness(item) ? {...item, name:"Joyness Active", relationship:"partner", logo:"/representatives/joyness.webp", shortDescription:"Pilates ekipmanları ve spor aksesuarları", websiteUrl:"https://joynessactive.com/magaza"} : isTems(item) ? {...item, name:"TEMS Mühendislik", relationship:"partner", logo:"/representatives/tems.png", shortDescription:"Tahribatsız muayene ve malzeme analiz ekipmanları", websiteUrl:"https://temsmuhendislik.com/"} : item.name.toLowerCase().replace(/[^a-z0-9]/g,"").includes("vnici") || item.logo === "/representatives/vnici-transparent.png" ? {...item,shortDescription:"Endüstriyel 3D baskı ve eklemeli imalat sistemleri"} : isTroy(item) ? {...item,relationship:"partner",shortDescription:"Endüstriyel kalite kontrol ve test sistemleri"} : item);
 }
 
 /* ---------------------------------------
