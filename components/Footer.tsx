@@ -57,7 +57,7 @@ export default async function Footer() {
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-white/12 py-5 text-xs leading-5 text-white/65 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
           <p>{t("© 2026 KesioLabs. Tüm hakları saklıdır.")}</p>
-          <nav aria-label="Yasal bilgiler" className="flex flex-wrap gap-x-5 gap-y-1">
+          <nav aria-label={t("Yasal bilgiler")} className="flex flex-wrap gap-x-5 gap-y-1">
             <Link href="/privacy-policy" className="inline-flex min-h-11 items-center py-1 hover:text-white">{t("Gizlilik Politikası")}</Link>
             <Link href="/delivery-returns" className="inline-flex min-h-11 items-center py-1 hover:text-white">{t("Teslimat ve İade")}</Link>
           </nav>

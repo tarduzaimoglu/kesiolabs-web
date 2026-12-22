@@ -1,4 +1,5 @@
 "use client";
+import { productCount } from "@/lib/i18n/locale";
 import { useLocale,useT } from "@/lib/i18n/client";
 
 import Link from "@/lib/i18n/client";
@@ -101,9 +102,9 @@ export default function ProductsClient({ products, categories }: { products: Cat
   const categoryNames = useMemo(() => new Map(categories.map((item) => [item.key, item.label])), [categories]);
   const filtered = useMemo(() => products.filter((product) => {
     const categoryMatch = category === "all" || product.category === category;
-    const haystack = `${product.title} ${product.model} ${product.manufacturer} ${product.productType} ${categoryNames.get(product.category) ?? ""} ${product.shortDescription}`.toLocaleLowerCase("tr");
-    return categoryMatch && haystack.includes(searchInput.toLocaleLowerCase("tr").trim());
-  }), [products, category, categoryNames, searchInput]);
+    const haystack = `${product.title} ${product.model} ${product.manufacturer} ${product.productType} ${categoryNames.get(product.category) ?? ""} ${product.shortDescription}`.toLocaleLowerCase(locale);
+    return categoryMatch && haystack.includes(searchInput.toLocaleLowerCase(locale).trim());
+  }), [products, category, categoryNames, searchInput, locale]);
 
   const categoriesList = (mobile = false) => (
     <nav aria-label={t("Ürün kategorileri")} className="space-y-1">
@@ -123,7 +124,7 @@ export default function ProductsClient({ products, categories }: { products: Cat
         <div className="flex flex-col gap-4 border-b border-black/10 pb-6 sm:flex-row sm:items-center">
           <button ref={filterButton} type="button" aria-expanded={mobileOpen} aria-controls="catalog-category-dialog" aria-haspopup="dialog" onClick={() => setMobileOpen(true)} className="inline-flex h-12 items-center justify-center gap-2 border border-black/15 bg-white px-4 text-sm font-bold lg:hidden"><Filter className="h-4 w-4" />{t("Kategoriler")}</button>
           <label className="flex h-12 min-h-12 flex-none items-center gap-3 border border-black/15 bg-white px-4 focus-within:border-[#DA291C] sm:flex-1"><Search className="h-4 w-4 text-black/45" /><span className="sr-only">{t("Ürün ara")}</span><input value={searchInput} onChange={(event) => updateSearch(event.target.value)} placeholder={t("Ürün, model veya üretici ara")} className="min-h-11 w-full bg-transparent text-sm outline-none placeholder:text-black/40" /></label>
-          <p role="status" aria-live="polite" className="whitespace-nowrap text-sm font-semibold text-black/50">{filtered.length}{t("ürün")}</p>
+          <p role="status" aria-live="polite" className="whitespace-nowrap text-sm font-semibold text-black/50">{productCount(locale,filtered.length)}</p>
         </div>
         {filtered.length ? <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3">{filtered.map((product) => (
           <article key={product.id} className="group grid min-w-0 grid-cols-[minmax(94px,35%)_minmax(0,1fr)] items-start overflow-hidden border border-[#E1E4E7] bg-white transition-colors hover:border-[#DA291C] sm:flex sm:flex-col sm:items-stretch">

@@ -18,3 +18,5 @@ export function chooseLocale(acceptLanguage: string, country: string | null): Lo
   if(["DE","AT","CH"].includes(country||""))return "de";
   return "en";
 }
+
+export function productCount(locale:Locale,count:number){return new Intl.NumberFormat(locale).format(count)+" "+(locale==="tr"?"ürün":locale==="en"?(count===1?"product":"products"):(count===1?"Produkt":"Produkte"));}

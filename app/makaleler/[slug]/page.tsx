@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       images: image ? [image] : [],
     },
   };
-  return post.previewDraft?base:translatedMetadata(base,"/makaleler/"+slug);
+  return post.previewDraft ? {...base, alternates:{canonical:null,languages:{}}} : translatedMetadata(base,"/makaleler/"+slug);
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {

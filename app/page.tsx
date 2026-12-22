@@ -1,4 +1,5 @@
 import {translatedMetadata} from "@/lib/i18n/server";
+import { productCount } from "@/lib/i18n/locale";
 import { translateObject } from "@/lib/i18n/dictionary";
 import { getLocale, getT } from "@/lib/i18n/server";
 import type { Metadata } from "next";
@@ -33,13 +34,13 @@ const articleLabels: Record<NonNullable<StrapiPost["articleType"]>, string> = { 
 const formatDate = (value?: string, locale="tr") => value ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(value)) : "";
 
 async function CategoryCard({ category, count }: { category: CatalogCategory; count: number }) {
-  const t = await getT();
+  const t = await getT();const locale=await getLocale();
 
   return <Link href={"/products?category=" + encodeURIComponent(category.key)} className="group grid min-w-0 grid-cols-[minmax(96px,38%)_minmax(0,1fr)] overflow-hidden bg-white transition-colors sm:flex sm:flex-col">
     <div className="relative aspect-square min-w-0 self-start overflow-hidden bg-white sm:aspect-[4/3] sm:w-full">
       {category.image ? <Image src={category.image} alt={category.label} fill sizes="(min-width:1024px) 33vw,(min-width:640px) 50vw,38vw" className="object-contain p-[2%]" /> : <ImageIcon aria-hidden="true" className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 text-black/25" />}
     </div>
-    <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:px-2 sm:pb-5 sm:pt-3"><p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#DA291C] sm:text-xs">{count} {t("ürün")}</p><h3 className="mt-2 break-words text-base font-semibold tracking-tight sm:mt-3 sm:text-2xl">{category.label}</h3>{category.description && <p className="mt-2 text-[13px] leading-5 text-black/65 sm:mt-3 sm:text-sm sm:leading-6">{category.description}</p>}<div className="mt-auto pt-3 sm:pt-6"><span className="flex items-center justify-between gap-2 pt-2.5 text-xs font-bold sm:pt-4 sm:text-sm">{t("Kategoriyi İncele")}<ArrowUpRight className="h-5 w-5 text-[#DA291C]" /></span></div></div>
+    <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:px-2 sm:pb-5 sm:pt-3"><p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#DA291C] sm:text-xs">{productCount(locale,count)}</p><h3 className="mt-2 break-words text-base font-semibold tracking-tight sm:mt-3 sm:text-2xl">{category.label}</h3>{category.description && <p className="mt-2 text-[13px] leading-5 text-black/65 sm:mt-3 sm:text-sm sm:leading-6">{category.description}</p>}<div className="mt-auto pt-3 sm:pt-6"><span className="flex items-center justify-between gap-2 pt-2.5 text-xs font-bold sm:pt-4 sm:text-sm">{t("Kategoriyi İncele")}<ArrowUpRight className="h-5 w-5 text-[#DA291C]" /></span></div></div>
   </Link>;
 }
 

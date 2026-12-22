@@ -488,9 +488,7 @@ export default function CartPage() {
 
             {!isFreeShipping ? (
               <div className="text-[12px] text-slate-500">
-                {t("Ücretsiz kargo için")}{" "}
-                <span className="font-semibold text-slate-700">{formatTry(remainingForFree)}</span>{" "}
-                daha ekleyebilirsin.
+                {locale==="tr"?<>Ücretsiz kargo için <span className="font-semibold text-slate-700">{formatTry(remainingForFree)}</span> daha ekleyebilirsin.</>:locale==="en"?<>Add <span className="font-semibold text-slate-700">{formatTry(remainingForFree)}</span> more for free shipping.</>:<>Noch <span className="font-semibold text-slate-700">{formatTry(remainingForFree)}</span> bis zum kostenlosen Versand.</>}
               </div>
             ) : (
               <div className="text-[12px] text-emerald-700">{t("Ücretsiz kargo koşulu sağlandı.")}</div>
