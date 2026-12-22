@@ -25,9 +25,9 @@ export default function SupportWidget({mode}:{mode:"demo"|"ai"}){
   if(!session.current)session.current=crypto.randomUUID();
   try{
    const r=await fetch("/api/support",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,locale,session:session.current}),signal:controller.signal});
-   const answer:SupportAnswer=r.ok?await r.json():answerSupport("",locale);
+   const answer:SupportAnswer=r.ok?await r.json():{...answerSupport(question,locale),engine:"local"};
    if(seq.current===id)setMessages(prev=>[...prev,{id,question,answer}]);
-  }catch{if(seq.current===id)setMessages(prev=>[...prev,{id,question,answer:answerSupport("",locale)}]);}
+  }catch{if(seq.current===id)setMessages(prev=>[...prev,{id,question,answer:{...answerSupport(question,locale),engine:"local"}}]);}
   finally{if(seq.current===id)setBusy(false)}
  }
  return <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] right-3 z-[120] sm:bottom-6 sm:right-6">
@@ -42,7 +42,7 @@ export default function SupportWidget({mode}:{mode:"demo"|"ai"}){
  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4">
  <div className="max-w-[95%] rounded-2xl rounded-tl-sm bg-[#F2F3F4] p-3 text-sm leading-relaxed">{c.welcome}</div>
  {!messages.length&&<div className="mt-3 grid gap-2">{c.prompts.map(p=><button key={p} type="button" onClick={()=>send(p)} className="min-h-11 rounded-xl border border-black/10 px-3 py-2 text-left text-sm font-semibold hover:border-[#DA291C] hover:text-[#DA291C] focus-visible:outline-2 focus-visible:outline-[#DA291C]">{p}<ArrowUpRight className="ml-2 inline" size={14} aria-hidden/></button>)}</div>}
- <div role="log" aria-live="polite" aria-relevant="additions" aria-atomic="false">{messages.map(({id,question,answer})=><div key={id} className="mt-4 space-y-2"><div className="ml-auto max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-[#DA291C] p-3 text-sm leading-relaxed text-white">{question}</div><div className="max-w-[96%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-[#F2F3F4] p-3 text-sm leading-relaxed">{answer.text}{answer.route&&<Link onClick={()=>setOpen(false)} href={answer.route} className="mt-2 flex min-h-11 items-center gap-1 font-bold text-[#B92117] underline underline-offset-4">{c.more}<ArrowUpRight aria-hidden size={15}/></Link>}</div></div>)}
+ <div role="log" aria-live="polite" aria-relevant="additions" aria-atomic="false">{messages.map(({id,question,answer})=><div key={id} className="mt-4 space-y-2"><div className="ml-auto max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-sm bg-[#DA291C] p-3 text-sm leading-relaxed text-white">{question}</div><div className="max-w-[96%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-[#F2F3F4] p-3 text-sm leading-relaxed">{mode==="ai"&&<span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-black/55">{answer.engine==="ai"?c.aiAnswer:c.localAnswer}</span>}{answer.text}{answer.route&&<Link onClick={()=>setOpen(false)} href={answer.route} className="mt-2 flex min-h-11 items-center gap-1 font-bold text-[#B92117] underline underline-offset-4">{c.more}<ArrowUpRight aria-hidden size={15}/></Link>}</div></div>)}
  {busy&&<p role="status" className="mt-3 text-sm text-black/60">{c.waiting}</p>}</div><div ref={end}/>
  </div>
  <div className="shrink-0 border-t border-black/10 bg-white p-3">

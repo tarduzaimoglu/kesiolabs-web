@@ -240,7 +240,8 @@
         "iş ortakları",
         "vnici",
         "troy met",
-        "leeb"
+        "tems",
+        "tems mühendislik"
       ],
       "en": [
         "partners",
@@ -248,7 +249,8 @@
         "representatives",
         "vnici",
         "troy met",
-        "leeb"
+        "tems",
+        "tems muhendislik"
       ],
       "de": [
         "partner",
@@ -256,13 +258,14 @@
         "vertretungen",
         "vnici",
         "troy met",
-        "leeb"
+        "tems",
+        "tems mühendislik"
       ]
     },
     "answers": {
-      "tr": "Sitemizde VNİCİ temsilcilik; Troy-Met ve LEEB Instrument iş ortağı olarak yer alıyor. Marka ve çözüm alanlarını ilgili sayfada inceleyebilirsiniz.",
-      "en": "Our site lists VNİCİ as a representation and Troy-Met and LEEB Instrument as partners. Explore the brands on the relevant page.",
-      "de": "VNİCİ ist als Vertretung, Troy-Met und LEEB Instrument sind als Partner aufgeführt. Weitere Informationen zu den Marken finden Sie auf der entsprechenden Seite."
+      "tr": "Sitemizde VNİCİ temsilcilik; Troy-Met ve TEMS Mühendislik iş ortağımız olarak yer alıyor. Marka ve çözüm alanlarını ilgili sayfada inceleyebilirsiniz. LEEB ürünleri katalogda ayrı bir üretici markası olarak yer alır.",
+      "en": "Our site lists VNİCİ as a representation and Troy-Met and TEMS Mühendislik as our partners. LEEB products remain listed under their manufacturer brand in the catalogue.",
+      "de": "VNİCİ ist als Vertretung, Troy-Met und TEMS Mühendislik sind als unsere Partner aufgeführt. LEEB-Produkte bleiben im Katalog unter ihrer Herstellermarke gelistet."
     }
   },
   {
