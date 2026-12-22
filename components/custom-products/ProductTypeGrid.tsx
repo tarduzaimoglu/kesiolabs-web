@@ -43,7 +43,7 @@ export function ProductTypeGrid({ types, selectedIds, onToggle }: Props) {
                 <img
                   src={t.imageUrl || "/placeholder.png"}
                   alt={t.title}
-                  className={`h-full w-full object-cover transition-transform duration-500 ${isSelected ? "scale-105" : "group-hover:scale-105"}`}
+                  className={`h-full w-full object-contain p-[10%] bg-white `}
                   loading="lazy"
                   draggable={false}
                 />

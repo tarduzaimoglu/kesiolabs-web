@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import { QuoteForm } from "@/components/custom-products/QuoteForm";
 import { ProductTypeGrid } from "@/components/custom-products/ProductTypeGrid";
@@ -49,7 +50,7 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
       return;
     }
 
-    const maxMb = 12;
+    const maxMb = 4;
     if (f.size > maxMb * 1024 * 1024) {
       alert(`Dosya çok büyük. Lütfen ${maxMb}MB altı yükleyin.`);
       return;
@@ -107,7 +108,7 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
             
             <div className="text-base font-medium text-slate-200">Dosyayı buraya sürükleyip bırakın</div>
             <div className="mt-2 text-[13px] text-slate-500 max-w-xs">
-              Şeffaf arka planlı <strong className="text-slate-400">PNG</strong> tavsiye edilir. (Max 12MB)
+              Şeffaf arka planlı <strong className="text-slate-400">PNG</strong> tavsiye edilir. (Max 4MB)
             </div>
 
             <label className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-medium text-white hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-500/25 cursor-pointer hover:-translate-y-0.5">
@@ -169,11 +170,11 @@ export default function CustomProductsClient({ types }: { types: CustomProductTy
         </div>
 
         <div className="relative z-10">
-          <ProductTypeGrid types={types} selectedIds={selectedTypeIds} onToggle={toggleType} />
+          {types.length ? <ProductTypeGrid types={types} selectedIds={selectedTypeIds} onToggle={toggleType} /> : <div className="rounded-2xl border border-white/10 p-6 text-center"><h3 className="text-xl font-bold text-white">Özel ürün kataloğu şu anda boş.</h3><p className="mt-3 text-slate-300">Projenizi doğrudan bizimle paylaşabilirsiniz.</p><Link href="/contact" className="mt-5 inline-flex bg-[#DA291C] px-5 py-3 font-bold text-white">Projeniz için iletişime geçin</Link></div>}
         </div>
 
         <div className="mt-20 relative z-10 max-w-4xl mx-auto">
-          <QuoteForm selectedTypes={selectedTypes} logoFile={logoFile} />
+          {types.length > 0 && <QuoteForm selectedTypes={selectedTypes} logoFile={logoFile} />}
         </div>
       </section>
     </>

@@ -3,6 +3,9 @@ import nodemailer from "nodemailer";
 export const runtime = "nodejs"; // nodemailer için şart
 
 export async function POST(req: Request) {
+  if (process.env.VERCEL_ENV === "preview" || process.env.KESIO_PREVIEW === "1") {
+    return Response.json({ ok: false, message: "Önizleme modunda teklif gönderilmedi." }, { status: 403 });
+  }
   try {
     const formData = await req.formData();
 
@@ -19,6 +22,10 @@ export async function POST(req: Request) {
         { ok: false, message: "Eksik alan var." },
         { status: 400 }
       );
+    }
+
+    if (logoFile && typeof logoFile.arrayBuffer === "function" && logoFile.size > 4 * 1024 * 1024) {
+      return Response.json({ ok: false, message: "Logo dosyası 4 MB sınırını aşıyor." }, { status: 413 });
     }
 
     // ✅ SMTP ENV doğrulama (localhost'a düşmesin)
@@ -56,12 +63,12 @@ export async function POST(req: Request) {
       },
     });
 
-    const attachments: any[] = [];
+    const attachments: { filename: string; content: Buffer }[] = [];
 
-    // Logo dosyası ek (opsiyonel) — 6MB limit
+    // Logo dosyası ek (opsiyonel) — 4MB limit
     if (logoFile && typeof logoFile.arrayBuffer === "function") {
       const buf = Buffer.from(await logoFile.arrayBuffer());
-      if (buf.length <= 6 * 1024 * 1024) {
+      if (buf.length <= 4 * 1024 * 1024) {
         attachments.push({
           filename: logoFile.name || "logo",
           content: buf,
@@ -90,10 +97,10 @@ export async function POST(req: Request) {
     });
 
     return Response.json({ ok: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("quote mail error:", err);
     return Response.json(
-      { ok: false, message: "Mail gönderilemedi.", debug: err?.message || String(err) },
+      { ok: false, message: "Mail gönderilemedi." },
       { status: 500 }
     );
   }

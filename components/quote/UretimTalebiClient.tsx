@@ -40,7 +40,7 @@ export default function UretimTalebiClient() {
   const [approximateDimensions, setApproximateDimensions] = useState("");
   const [materialExpectation, setMaterialExpectation] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">("idle");
+  const [formStatus, setFormStatus] = useState<"idle" | "success" | "error" | "preview">("idle");
 
   const clearFile = useCallback(() => {
     setFileUrl((current) => {
@@ -107,6 +107,7 @@ export default function UretimTalebiClient() {
           message: `${technicalSummary}\n\nİletişim notu: ${String(fields.get("contactNote") || "Belirtilmedi")}`,
         }),
       });
+      if (response.status === 403) { setFormStatus("preview"); return; }
       if (!response.ok) throw new Error("REQUEST_FAILED");
       setFormStatus("success");
       form.reset();
@@ -189,7 +190,7 @@ export default function UretimTalebiClient() {
             <label className="text-sm font-semibold text-white sm:col-span-2">İletişim Notu<textarea name="contactNote" className={`${inputClass} mt-2 min-h-28 resize-y`} placeholder="Size ulaşmamızı kolaylaştıracak ek bilgi" /></label>
             <div className="sm:col-span-2"><pre className="whitespace-pre-wrap border border-white/10 bg-black/30 p-4 text-xs leading-6 text-white/55">{technicalSummary}</pre></div>
             {formStatus === "success" && <p className="flex items-center gap-2 text-sm text-white sm:col-span-2"><CheckCircle2 className="h-5 w-5 text-[#DA291C]" />Talebiniz teknik değerlendirme için iletildi.</p>}
-            {formStatus === "error" && <p className="flex items-center gap-2 text-sm text-[#DA291C] sm:col-span-2"><AlertCircle className="h-5 w-5" />Talep gönderilemedi. Lütfen tekrar deneyin veya WhatsApp üzerinden iletişime geçin.</p>}
+            {formStatus === "preview" && <p role="status" className="mt-4 text-sm text-[#DA291C]">Önizleme modunda mesaj gönderilmedi.</p>}{formStatus === "error" && <p className="flex items-center gap-2 text-sm text-[#DA291C] sm:col-span-2"><AlertCircle className="h-5 w-5" />Talep gönderilemedi. Lütfen tekrar deneyin veya WhatsApp üzerinden iletişime geçin.</p>}
             <button disabled={submitting} className="inline-flex items-center justify-center gap-2 bg-[#DA291C] px-6 py-4 text-sm font-bold text-white hover:bg-white hover:text-black disabled:opacity-50 sm:col-span-2 sm:justify-self-start">{submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{submitting ? "Gönderiliyor" : "Talebi Gönder"}</button>
           </form>
         </section>

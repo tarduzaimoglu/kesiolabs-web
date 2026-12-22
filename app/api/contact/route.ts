@@ -2,9 +2,15 @@ import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview" || process.env.KESIO_PREVIEW === "1") {
+    return NextResponse.json({ success: false, message: "Önizleme modunda mesaj gönderilmedi." }, { status: 403 });
+  }
   try {
     const body = await request.json();
     const { name, email, subject, message } = body;
+    if (![name, email, subject, message].every(value => typeof value === "string" && value.trim()) || name.length > 200 || subject.length > 300 || email.length > 254 || message.length > 20000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\r\n]/.test(subject)) {
+      return NextResponse.json({ success: false, message: "Lütfen geçerli alanlar girin." }, { status: 400 });
+    }
 
     // Vercel'deki SMTP ayarlarını kullanarak transporter oluşturuyoruz
     const transporter = nodemailer.createTransport({
@@ -19,18 +25,18 @@ export async function POST(request: Request) {
 
     // Gönderilecek Mailin Şablonu
     const mailOptions = {
-      from: process.env.MAIL_FROM, 
+      from: process.env.MAIL_FROM,
       to: process.env.MAIL_TO, // Maillerin düşeceği adres (senin adresin)
       replyTo: email, // Müşteriye "Yanıtla" dediğinde gidecek adres
       subject: `KesioLabs Web Formu: ${subject}`,
       html: `
         <h2 style="color: #4f46e5;">Web Sitesinden Yeni İletişim Mesajı</h2>
-        <p><strong>Gönderen:</strong> ${name}</p>
-        <p><strong>E-posta:</strong> ${email}</p>
-        <p><strong>Konu:</strong> ${subject}</p>
+        <p><strong>Gönderen:</strong> ${escapeHtml(name)}</p>
+        <p><strong>E-posta:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Konu:</strong> ${escapeHtml(subject)}</p>
         <hr />
         <p><strong>Mesaj:</strong></p>
-        <p style="white-space: pre-wrap;">${message}</p>
+        <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
       `,
     };
 
@@ -43,4 +49,8 @@ export async function POST(request: Request) {
     console.error("Mail gönderme hatası:", error);
     return NextResponse.json({ success: false, message: "Mail gönderilemedi." }, { status: 500 });
   }
+}
+
+function escapeHtml(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
 }

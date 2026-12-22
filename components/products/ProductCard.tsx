@@ -118,7 +118,7 @@ export function ProductCard({ product, onOpen, isOpen }: Props) {
           width={800}
           height={800}
           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
-          className="h-full w-full object-contain bg-slate-100"
+          className="h-full w-full object-contain p-[10%] bg-white"
         />
 
         {/* küçük etiket */}

@@ -64,7 +64,7 @@ const pushToast: (payload: any) => void =
           <img
             src={imgSrc}
             alt={product.title}
-            className="h-[260px] w-full object-cover lg:h-[320px]"
+            className="h-[260px] w-full object-contain p-[10%] bg-white lg:h-[320px]"
             draggable={false}
           />
         </div>

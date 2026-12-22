@@ -151,7 +151,7 @@ export default function ProductImageGallery({ images, alt = "Ürün görseli", c
                   `}
                   aria-label={`Görsel ${idx + 1}`}
                 >
-                  <img src={src} alt={`${alt} ${idx + 1}`} className="h-full w-full object-cover" />
+                  <img src={src} alt={`${alt} ${idx + 1}`} className="h-full w-full object-contain p-[10%] bg-white" />
                 </button>
               );
             })}

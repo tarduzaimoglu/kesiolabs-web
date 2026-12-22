@@ -244,7 +244,7 @@ export function ProductExpandPanel({
                   alt={product.title}
                   loading="lazy"
                   draggable={false}
-                  className="aspect-square w-full object-cover"
+                  className="aspect-square w-full object-contain p-[10%] bg-white"
                 />
 
                 {/* oklar */}
@@ -321,7 +321,7 @@ export function ProductExpandPanel({
                         src={activeImg}
                         alt=""
                         draggable={false}
-                        className="absolute left-0 top-0 h-full w-full select-none object-cover"
+                        className="absolute left-0 top-0 h-full w-full select-none object-contain p-[10%] bg-white"
                         style={{
                           transform: `scale(${ZOOM_SCALE})`,
                           transformOrigin: `${origin.x}% ${origin.y}%`,
@@ -355,7 +355,7 @@ export function ProductExpandPanel({
                       <img
                         src={src}
                         alt={`${product.title} ${i + 1}`}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain p-[10%] bg-white"
                       />
                     </button>
                   );
