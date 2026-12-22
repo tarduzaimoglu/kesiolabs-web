@@ -241,7 +241,9 @@
         "vnici",
         "troy met",
         "tems",
-        "tems mühendislik"
+        "tems mühendislik",
+        "joyness",
+        "joyness active"
       ],
       "en": [
         "partners",
@@ -250,7 +252,9 @@
         "vnici",
         "troy met",
         "tems",
-        "tems muhendislik"
+        "tems muhendislik",
+        "joyness",
+        "joyness active"
       ],
       "de": [
         "partner",
@@ -259,13 +263,15 @@
         "vnici",
         "troy met",
         "tems",
-        "tems mühendislik"
+        "tems mühendislik",
+        "joyness",
+        "joyness active"
       ]
     },
     "answers": {
-      "tr": "Sitemizde VNİCİ temsilcilik; Troy-Met ve TEMS Mühendislik iş ortağımız olarak yer alıyor. Marka ve çözüm alanlarını ilgili sayfada inceleyebilirsiniz. LEEB ürünleri katalogda ayrı bir üretici markası olarak yer alır.",
-      "en": "Our site lists VNİCİ as a representation and Troy-Met and TEMS Mühendislik as our partners. LEEB products remain listed under their manufacturer brand in the catalogue.",
-      "de": "VNİCİ ist als Vertretung, Troy-Met und TEMS Mühendislik sind als unsere Partner aufgeführt. LEEB-Produkte bleiben im Katalog unter ihrer Herstellermarke gelistet."
+      "tr": "Sitemizde VNİCİ temsilcilik; Troy-Met, TEMS Mühendislik ve Joyness Active iş ortağımız olarak yer alıyor. Marka ve çözüm alanlarını ilgili sayfada inceleyebilirsiniz. LEEB ürünleri katalogda ayrı bir üretici markası olarak yer alır.",
+      "en": "Our site lists VNİCİ as a representation and Troy-Met, TEMS Mühendislik and Joyness Active as our partners. LEEB products remain listed under their manufacturer brand in the catalogue.",
+      "de": "VNİCİ ist als Vertretung, Troy-Met, TEMS Mühendislik und Joyness Active sind als unsere Partner aufgeführt. LEEB-Produkte bleiben im Katalog unter ihrer Herstellermarke gelistet."
     }
   },
   {

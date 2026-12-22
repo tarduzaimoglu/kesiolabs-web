@@ -1,18 +1,24 @@
-# KesioLabs support experiment
+# KesioLabs support preview
 
-Preview uses the public curated product and service knowledge in the browser and does not transmit, persist or track messages. It is not a live model. Clicking a source or contact/email link is an explicit visitor action. Product snapshots sourced from the existing site's published catalogue with 614a275 translations, checked 2026-12-22. Refresh from the published catalogue before production and when products change. Product availability is not inferred; no quote, order or contact endpoint is invoked.
+Production has no widget or live provider. In ordinary preview the public curated product and service knowledge works in the browser: messages stay local and no API calls occur. Product snapshots sourced from published catalogue and original locale data. No product prices, inferred stock, or quote/order submission.
 
-Production is off by default. Requires separately approved rollout and:
-- Vercel production runtime and KESIO_SUPPORT_AI=1
-- server-only OPENAI_API_KEY and KESIO_SUPPORT_MODEL (explicit currently supported model)
-- server-only KESIO_SUPPORT_REDIS_URL and KESIO_SUPPORT_REDIS_TOKEN for a durable private Redis REST store supporting atomic EVAL. The rolling counters cap each client UUID at 12 per hour and global requests at 200 per 24h; UUID is not identity, global limit is the hard bound. Limit keys only, no message content. Revisit abuse protection, capacity and budget before rollout.
-- approved AI-provider privacy disclosure and updated applicable privacy policy; store:false is not a promise of zero provider retention.
-- actual production smoke test with synthetic nonpersonal input after cost authorization.
+The specifically authorized protected Cloudflare Free preview can enable model classification only on the exact experiment/kesiolabs-support Vercel Preview branch, not production, with all six server-side config values:
 
-The Responses API adapter uses only bounded candidate public information and asks the model to classify the question to a known response ID. Unknown/unmatched answers escalate to the team. No generated claims, tools, account access, quote calculations or model-generated links. OpenAI/Redis requests are fail-closed and time-bounded. The public API is same-origin, checks the payload, caps input length, filters obvious personal identifiers and returns no raw provider errors. Use mock transport for testing until approved.
+- KESIO_SUPPORT_CF_ACCOUNT_ID
+- KESIO_SUPPORT_CF_GATEWAY_ID
+- KESIO_SUPPORT_CF_TOKEN (gateway-scoped Individual AI Gateway Run only)
+- KESIO_SUPPORT_CF_MODEL=@cf/google/gemma-4-26b-a4b-it
+- KESIO_SUPPORT_CF_FREE_TRIAL=1
+- KESIO_SUPPORT_CF_GATEWAY_READY=1 (set only after verifying Free plan, Workers AI Standard billing, dedicated gateway rate limits, no retries/caching/logging, no paid credits or automatic upgrades)
 
-References:
-https://platform.openai.com/docs/api-reference/responses
-https://developers.openai.com/api/docs/guides/your-data
-https://upstash.com/docs/redis/features/restapi
-https://upstash.com/docs/redis/overall/compatibility
+Cloudflare Workers AI Free has a hard daily allowance; exhaustion is an error and the app uses local curated fallback. AI Gateway rate limiting is free and applies uniformly across the gateway; set a conservative sliding limit, e.g. 6/60s, and keep Vercel deployment protection on. No Redis dependency or paid endpoint. For public production rollout separately review independent durable global request caps and privacy obligations, including third-party data processing. Gateway token is restricted to one gateway and cannot manage billing or bypass the gateway by omission. Never place credentials in the browser or repo.
+
+The model sees only synthetic user question and bounded approved candidates, outputs a numerical response index or unknown. Only exact approved text and links reach the visitor; no generated claims or raw provider output. 8 second timeout, no retry, no tool access or transcript history, no browser tracking, no request/response logs requested. Obvious personal identifiers rejected; disclosure asks for sample questions only. Cloudflare may retain operational metadata and has legal/security exceptions.
+
+Official references:
+https://developers.cloudflare.com/workers-ai/platform/pricing/
+https://developers.cloudflare.com/workers-ai/platform/data-usage/
+https://developers.cloudflare.com/ai-gateway/features/rate-limiting/
+https://developers.cloudflare.com/ai-gateway/usage/rest-api/
+https://developers.cloudflare.com/ai-gateway/configuration/authentication/
+https://developers.cloudflare.com/ai-gateway/observability/logging/
