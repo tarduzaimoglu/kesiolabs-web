@@ -1,4 +1,7 @@
 import { getMediaUrl, type StrapiPost } from "@/lib/strapi";
+import type { Locale } from "./i18n/locale";
+import articleEn from "./i18n/articles-en.json";
+import articleDe from "./i18n/articles-de.json";
 import editorial from "./article-editorial.json";
 
 // Display-only editorial covers for explicitly verified published posts.
@@ -36,18 +39,32 @@ const coverOverrides: Record<string, { original: string; replacement: string }> 
   },
 };
 
-export function getArticleCover(post: StrapiPost) {
+export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   const src = getMediaUrl(post.coverImage);
   const filename = src?.split("?")[0].split("/").pop();
   const override = coverOverrides[post.slug];
   if (override && filename === override.original) {
-    return { src: override.replacement, alt: "Temsili görsel: " + post.title, illustrative: true };
+    return { src: override.replacement, alt: (locale==="en"?"Illustrative image: ":locale==="de"?"Beispielbild: ":"Temsili görsel: ") + post.title, illustrative: true };
   }
   return { src, alt: post.title, illustrative: false };
 }
 
-export function getEditorialPost(post: StrapiPost): StrapiPost {
+export function getEditorialPost(post: StrapiPost, locale:Locale="tr"): StrapiPost {
   const filename = getMediaUrl(post.coverImage)?.split("?")[0].split("/").pop();
   const revision = editorial.find(item => item.slug === post.slug && item.originalCover === filename);
+  const localized = locale !== "tr" && (revision || post.previewDraft) ? (locale === "en" ? articleEn : articleDe).find(item => item.slug === post.slug) : undefined;
+  if(localized){
+    let body=localized.body;
+    if(post.previewDraft){
+      if(locale==="en"){
+        body=body.replace("## Why does this matter for materials design?","![NIST microstructure of metal melted and resolidified by laser](/editorial/articles/metal-am-microstructure.webp)\n\n*Separate NIST microstructure example, not a specimen from the Nature study. Source: NIST.*\n\n## Why does this matter for materials design?");
+        body+="\n\n## Image credits\n\n- Cover: [Oak Ridge National Laboratory](https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(9067742195).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), resized. Electron-beam manufactured titanium examples; not specimens from the Nature study.\n- Microstructure: [NIST – Metal melted with laser](https://www.nist.gov/image/metal-melted-laser), [NIST use conditions](https://www.nist.gov/copyrights-disclaimers), converted to WebP.";
+      }else{
+        body=body.replace("## Warum ist das für die Materialentwicklung relevant?","![NIST-Mikrostruktur eines per Laser aufgeschmolzenen und wieder erstarrten Metalls](/editorial/articles/metal-am-microstructure.webp)\n\n*Separates NIST-Beispiel, keine Probe aus der Nature-Studie. Quelle: NIST.*\n\n## Warum ist das für die Materialentwicklung relevant?");
+        body+="\n\n## Bildnachweise\n\n- Titelbild: [Oak Ridge National Laboratory](https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(9067742195).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), skaliert. Mit Elektronenstrahl gefertigte Titanbeispiele; keine Proben aus der Nature-Studie.\n- Mikrostruktur: [NIST – Metal melted with laser](https://www.nist.gov/image/metal-melted-laser), [NIST-Nutzungsbedingungen](https://www.nist.gov/copyrights-disclaimers), in WebP konvertiert.";
+      }
+    }
+    return {...post,title:localized.title,excerpt:localized.excerpt,contentBlocks:body};
+  }
   return revision ? { ...post, title: revision.title, excerpt: revision.excerpt, contentBlocks: revision.body } : post;
 }

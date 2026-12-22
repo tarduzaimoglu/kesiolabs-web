@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 
 import React, { useMemo, useRef, useState } from "react";
 
@@ -13,6 +14,8 @@ function clamp(n: number, min: number, max: number) {
 }
 
 export default function ProductImageGallery({ images, alt = "Ürün görseli", className }: Props) {
+  const t = useT();
+
   const safeImages = useMemo(() => (Array.isArray(images) ? images.filter(Boolean) : []), [images]);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -96,7 +99,7 @@ export default function ProductImageGallery({ images, alt = "Ürün görseli", c
                   transition
                   ${canPrev ? "hover:bg-white" : "opacity-40 cursor-not-allowed"}
                 `}
-                aria-label="Önceki görsel"
+                aria-label={t("Önceki görsel")}
               >
                 <span className="text-xl leading-none">‹</span>
               </button>
@@ -113,7 +116,7 @@ export default function ProductImageGallery({ images, alt = "Ürün görseli", c
                   transition
                   ${canNext ? "hover:bg-white" : "opacity-40 cursor-not-allowed"}
                 `}
-                aria-label="Sonraki görsel"
+                aria-label={t("Sonraki görsel")}
               >
                 <span className="text-xl leading-none">›</span>
               </button>
@@ -149,7 +152,7 @@ export default function ProductImageGallery({ images, alt = "Ürün görseli", c
                     ${active ? "border-blue-600 ring-2 ring-blue-200" : "border-slate-200 hover:border-slate-300"}
                     bg-white
                   `}
-                  aria-label={`Görsel ${idx + 1}`}
+                  aria-label={`${t("Görsel")} ${idx + 1}`}
                 >
                   <img src={src} alt={`${alt} ${idx + 1}`} className="h-full w-full object-contain p-[10%] bg-white" />
                 </button>
@@ -159,7 +162,7 @@ export default function ProductImageGallery({ images, alt = "Ürün görseli", c
         )}
 
         <div className="text-xs text-slate-500">
-          İpucu: Fareyi görsel üzerinde gezdirince sağda yakınlaştırma görünür.
+          {t("İpucu: Fareyi görsel üzerinde gezdirince sağda yakınlaştırma görünür.")}
         </div>
       </div>
 
@@ -187,7 +190,7 @@ export default function ProductImageGallery({ images, alt = "Ürün görseli", c
 
           {!isHover && (
             <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
-              Yakınlaştırma için görselin üstüne gel
+              {t("Yakınlaştırma için görselin üstüne gel")}
             </div>
           )}
         </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/client";
 import { Box, BookOpen, ShoppingBag } from "lucide-react";
 
 type QuickLink = {

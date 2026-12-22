@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { getLocale } from "@/lib/i18n/server";
+import {createHash} from "node:crypto";
+import staticHashes from "@/lib/i18n/static-source-hashes.json";
+import staticEn from "@/lib/i18n/static-en.json";
+import staticDe from "@/lib/i18n/static-de.json";
+import Link from "@/lib/i18n/client";
 import { getPageBySlug } from "@/lib/strapi";
 
 export default async function StaticPage({
@@ -10,12 +16,21 @@ export default async function StaticPage({
   slug: string;
   fallbackTitle: string;
 }) {
-  const page = await getPageBySlug(slug);
+  const original = await getPageBySlug(slug);
+  const locale=await getLocale();
+  const sourceMatches=!!original&&typeof original.body==="string"&&createHash("sha256").update(original.body).digest("hex")===(staticHashes as Record<string,string>)[slug];
+  const translated = locale==="tr"||!sourceMatches?null : ((locale==="en"?staticEn:staticDe) as Record<string,{title:string;heroTitle:string;heroSubtitle:string;body:string;translationNote?:string}>)[slug];
+  const page=original&&translated?{...original,...translated}:original;
   if (!page) return notFound();
 
   const title = page.heroTitle || page.title || fallbackTitle;
   const subtitle = page.heroSubtitle || "";
-  const body = page.body || "";
+  const originalBody = page.body || "";
+  const body = slug==="faq" && locale==="tr" ? originalBody
+    .replace("### 3D dosyamı nasıl yükleyebilirim?","### 3D dosyamı nasıl paylaşabilirim?")
+    .replace("3D dosyanızı, web sitemizde yer alan Teklif Al sayfası üzerinden ilgili alanı kullanarak yükleyebilirsiniz. Dosya yükleme işlemi sırasında, ürünle ilgili ölçü, adet ve kullanım amacı gibi bilgilerin eksiksiz iletilmesi değerlendirme sürecinin sağlıklı ilerlemesi açısından önemlidir.","3D Üretim sayfasında STL dosyanızı tarayıcınızda önizleyebilir ve teknik bilgileri inceleyebilirsiniz. Talep formu yalnızca dosya adını ve teknik özeti gönderir; STL dosyasının kendisi gönderilmez. Model dosyanızı WhatsApp veya e-posta üzerinden ayrıca iletin. Ölçü, adet ve kullanım amacını eksiksiz belirtmeniz değerlendirmeyi kolaylaştırır.")
+    .replace("### Yüklediğim dosya doğrudan üretime girer mi?","### Paylaştığım dosya doğrudan üretime girer mi?")
+    .replace("Hayır. Yüklenen tüm dosyalar öncelikle teknik kontrol sürecinden geçirilir. Dosyanın;","Hayır. İletilen tüm dosyalar öncelikle teknik kontrol sürecinden geçirilir. Dosyanın;") : originalBody;
 
   return (
     <main className="min-h-screen">
@@ -31,6 +46,8 @@ export default async function StaticPage({
         ) : null}
 
         {/* Eğer Tailwind Typography plugin yoksa bile markdown düzgün çalışır */}
+        {locale!=="tr"&&!sourceMatches&&<p className="mt-5 border-l-2 border-[#DA291C] pl-3 text-sm">{locale==="en"?"The Turkish source has been updated; its translation is being reviewed. The original text is shown below.":"Die türkische Fassung wurde aktualisiert; die Übersetzung wird geprüft. Unten steht der Originaltext."}</p>}
+        {translated?.translationNote && <p className="mt-5 border-l-2 border-[#DA291C] pl-3 text-sm leading-6 text-[#5B626A]">{translated.translationNote}</p>}
         <article className="mt-6 border-t border-[#E1E4E7] pt-4 text-[15px] md:text-[16px] leading-7 text-[#151A20]">
   <ReactMarkdown
     remarkPlugins={[remarkGfm]}
@@ -58,7 +75,7 @@ export default async function StaticPage({
         <ol className="my-4 ml-5 list-decimal space-y-1">{children}</ol>
       ),
       li: ({ children }) => <li className="pl-1">{children}</li>,
-      a: ({ children, href }) => (
+      a: ({ children, href }) => href?.startsWith("/") ? <Link href={href} className="text-[#DA291C] underline underline-offset-4">{children}</Link> : (
         <a
           href={href}
           className="text-[#DA291C] underline underline-offset-4"

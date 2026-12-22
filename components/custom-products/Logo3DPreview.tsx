@@ -1,5 +1,6 @@
 "use client";
 
+import {useT} from "@/lib/i18n/client";
 import React, { useEffect, useMemo, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Environment, OrbitControls } from "@react-three/drei";
@@ -143,6 +144,7 @@ function CoasterScene({ textureUrl, aspect }: { textureUrl: string; aspect: numb
 
 /* ---------- main (UI Güncellendi) ---------- */
 export default function Logo3DPreview({ file }: { file?: File | null }) {
+ const t=useT();
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
   const [aspect, setAspect] = useState<number>(2);
   const [busy, setBusy] = useState(false);
@@ -195,7 +197,7 @@ export default function Logo3DPreview({ file }: { file?: File | null }) {
         <div className="w-16 h-16 border-2 border-dashed border-slate-600 rounded-full flex items-center justify-center mb-4 opacity-50">
           <span className="text-2xl font-light">3D</span>
         </div>
-        Logo yüklendiğinde burada gözükecek
+        {t("Logo yüklendiğinde burada gözükecek")}
       </div>
     );
   }
@@ -206,7 +208,7 @@ export default function Logo3DPreview({ file }: { file?: File | null }) {
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#0b1120]/80 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <Loader2 className="w-6 h-6 text-[#DA291C] animate-spin" />
-            <div className="text-sm font-medium text-slate-300">Logo önizlemesi hazırlanıyor…</div>
+            <div className="text-sm font-medium text-slate-300">{t("Logo önizlemesi hazırlanıyor…")}</div>
           </div>
           <div className="w-[70%] max-w-[200px]">
             <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">

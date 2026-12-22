@@ -1,12 +1,13 @@
+import {translatedMetadata} from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import UretimTalebiClient from "@/components/quote/UretimTalebiClient";
 
-export const metadata: Metadata = {
+export async function generateMetadata(){return translatedMetadata({
   title: "3D Üretim",
   description: "Hazır STL modelinizi veya tasarım desteği ihtiyacınızı Kesiolabs teknik değerlendirmesine gönderin.",
   alternates: { canonical: "/3d-uretim" },
   openGraph: { title: "KesioLabs | 3D Üretim", description: "3D baskı, prototipleme, tasarım ve proje özelinde üretim talepleri.", url: "/3d-uretim", type: "website" },
-};
+},"/3d-uretim");}
 
 export default async function UretimPage({ searchParams }: { searchParams: Promise<{ mode?: string | string[] }> }) {
   const { mode } = await searchParams;

@@ -329,3 +329,7 @@ body {
 .site-header .nav-link {transition:color var(--header-dissolve) steps(2,jump-none);}
 
 /* At the site owner’s explicit request, scroll header state transitions remain animated. Keyboard focus reveal above remains immediate; other page and menu motion preferences are unchanged. */
+.language-selector option {background:#fff;color:#151A20;}
+@media(max-width:375px){.site-header-nav{gap:8px}.site-brand{width:138px}.site-header[data-compact="true"] .site-brand{width:128px}}
+.language-selector {width:66px;max-width:80px;}
+@media(max-width:375px){.language-selector{width:58px;min-width:50px;padding-inline:4px}}

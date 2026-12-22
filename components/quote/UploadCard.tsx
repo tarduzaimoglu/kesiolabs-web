@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 
 import { useCallback, useRef, useState } from "react";
 import { MAX_FILE_BYTES } from "@/lib/quote/constants";
@@ -22,6 +23,8 @@ export default function UploadCard({
   onPickStart,
   onPickEnd,
 }: Props) {
+  const t = useT();
+
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -49,8 +52,8 @@ export default function UploadCard({
     <div className="min-w-0">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-[#151A20]">STL Yükleme</h2>
-          <p className="text-xs text-[#69717A] mt-1">Sadece <strong className="text-[#151A20]">.STL</strong> formatı · Maksimum 50 MB</p>
+          <h2 className="text-sm font-semibold text-[#151A20]">{t("STL Yükleme")}</h2>
+          <p className="text-xs text-[#69717A] mt-1">{t("Sadece")}{" "}<strong className="text-[#151A20]">.STL</strong>{" "}{t("formatı · Maksimum 50 MB")}</p>
         </div>
         <div className="w-9 h-9 shrink-0 bg-[#F3F4F5] flex items-center justify-center border border-[#E1E4E7]">
           <FileBox className="w-5 h-5 text-[#DA291C]" />
@@ -73,17 +76,15 @@ export default function UploadCard({
       >
         <UploadCloud className={`w-7 h-7 mb-2 transition-colors ${isDragging ? "text-[#DA291C]" : "text-[#69717A]"}`} />
         
-        <p className="text-sm font-semibold text-[#151A20] mb-1">STL dosyanızı buraya sürükleyin</p>
-        <p className="text-xs text-[#69717A] mb-3">veya bilgisayarınızdan seçin</p>
+        <p className="text-sm font-semibold text-[#151A20] mb-1">{t("STL dosyanızı buraya sürükleyin")}</p>
+        <p className="text-xs text-[#69717A] mb-3">{t("veya bilgisayarınızdan seçin")}</p>
 
         <button
           type="button"
           className="min-h-11 bg-[#DA291C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#B62418] transition-colors"
           onPointerDown={() => onPickStart?.()}
           onClick={() => inputRef.current?.click()}
-        >
-          Dosya Seç
-        </button>
+        >{t("Dosya Seç")}</button>
 
         <input
           ref={inputRef}
@@ -105,7 +106,7 @@ export default function UploadCard({
               type="button"
               className="min-h-11 min-w-11 flex items-center justify-center bg-[#DA291C]/5 text-[#DA291C] hover:bg-[#DA291C]/10 transition-colors shrink-0"
               onClick={() => { onClear(); setErrorCode(null); }}
-              title="Kaldır"
+              title={t("Kaldır")}
             >
               <X className="w-4 h-4" />
             </button>

@@ -1,4 +1,5 @@
 "use client";
+import { useLocale,useT } from "@/lib/i18n/client";
 
 import React from "react";
 import { Trash2 } from "lucide-react";
@@ -48,9 +49,10 @@ function buildPrintableHtml(payload: {
   savings: number;
   shippingText: string;
   freeShippingHint?: string;
-}) {
+}, t:(value:string)=>string, locale:string) {
   const now = new Date();
-  const dateStr = now.toLocaleString("tr-TR");
+  const dateStr = now.toLocaleString(locale);
+  const formatTry=(n:number)=>new Intl.NumberFormat(locale,{style:"currency",currency:"TRY"}).format(n);
 
   const rows = payload.items
     .map((x) => {
@@ -74,16 +76,16 @@ function buildPrintableHtml(payload: {
     .join("");
 
   const hintLine = payload.freeShippingHint
-    ? `<div class="row"><span>Ücretsiz kargo</span><span>${escapeHtml(payload.freeShippingHint)}</span></div>`
+    ? `<div class="row"><span>${escapeHtml(t("Ücretsiz kargo"))}</span><span>${escapeHtml(payload.freeShippingHint)}</span></div>`
     : "";
 
   return `<!doctype html>
-<html>
+<html lang="${locale}">
 <head>
   <meta charset="utf-8" />
   <meta name="color-scheme" content="light" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KesioLabs - Sepet Özeti</title>
+  <title>${escapeHtml(t("KesioLabs - Sepet Özeti"))}</title>
   <style>
     *{box-sizing:border-box}
     body{font-family:Arial,Helvetica,sans-serif;padding:24px;color:#0f172a;background:#fff}
@@ -103,16 +105,16 @@ function buildPrintableHtml(payload: {
   </style>
 </head>
 <body>
-  <h1>KesioLabs - Sepet Özeti</h1>
-  <p class="meta">Tarih: ${escapeHtml(dateStr)}</p>
+  <h1>${escapeHtml(t("KesioLabs - Sepet Özeti"))}</h1>
+  <p class="meta">${escapeHtml(t("Tarih:"))} ${escapeHtml(dateStr)}</p>
 
   <table>
     <thead>
       <tr>
-        <th>Ürün</th>
-        <th style="text-align:right;">Adet</th>
-        <th style="text-align:right;">Birim</th>
-        <th style="text-align:right;">Satır Toplam</th>
+        <th>${escapeHtml(t("Ürün"))}</th>
+        <th style="text-align:right;">${escapeHtml(t("Adet"))}</th>
+        <th style="text-align:right;">${escapeHtml(t("Birim"))}</th>
+        <th style="text-align:right;">${escapeHtml(t("Satır Toplam"))}</th>
       </tr>
     </thead>
     <tbody>
@@ -122,24 +124,26 @@ function buildPrintableHtml(payload: {
 
   <div class="totals">
     <div class="box">
-      <div class="row"><span>Ara Toplam (indirimli)</span><span><b>${escapeHtml(formatTry(payload.subtotal))}</b></span></div>
-      <div class="row"><span>%20 KDV</span><span><b>${escapeHtml(formatTry(payload.vat))}</b></span></div>
-      <div class="row"><span>İndirim Kazancı</span><span class="save">${escapeHtml(formatTry(payload.savings))}</span></div>
-      <div class="row"><span>Kargo</span><span><b>${escapeHtml(payload.shippingText)}</b></span></div>
+      <div class="row"><span>${escapeHtml(t("Ara Toplam (indirimli)"))}</span><span><b>${escapeHtml(formatTry(payload.subtotal))}</b></span></div>
+      <div class="row"><span>${escapeHtml(t("%20 KDV"))}</span><span><b>${escapeHtml(formatTry(payload.vat))}</b></span></div>
+      <div class="row"><span>${escapeHtml(t("İndirim Kazancı"))}</span><span class="save">${escapeHtml(formatTry(payload.savings))}</span></div>
+      <div class="row"><span>${escapeHtml(t("Kargo"))}</span><span><b>${escapeHtml(payload.shippingText)}</b></span></div>
       ${hintLine}
       <div class="sep"></div>
-      <div class="row big"><span>Genel Toplam</span><span>${escapeHtml(formatTry(payload.grandTotal))}</span></div>
+      <div class="row big"><span>${escapeHtml(t("Genel Toplam"))}</span><span>${escapeHtml(formatTry(payload.grandTotal))}</span></div>
     </div>
   </div>
 
   <div class="note">
-    Not: Bu belge otomatik olarak oluşturulmuştur.
+    ${escapeHtml(t("Not: Bu belge otomatik olarak oluşturulmuştur."))}
   </div>
 </body>
 </html>`;
 }
 
 export default function CartPage() {
+  const t = useT(); const locale=useLocale();const formatTry=(n:number)=>new Intl.NumberFormat(locale,{style:"currency",currency:"TRY"}).format(n);
+
   const {
     items,
     qtyCount,
@@ -163,7 +167,7 @@ export default function CartPage() {
 
   const mapped = items.map((it) => {
     const id = it.id;
-    const title = it.product?.title ?? "Ürün";
+    const title = t(it.product?.title ?? "Ürün");
     const qty = Number(it.qty ?? CART_MIN_QTY);
 
     const unitBase = unitPriceOf(id);
@@ -186,17 +190,17 @@ export default function CartPage() {
   const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
   const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
-  const shippingText = isFreeShipping ? "Ücretsiz" : "Hesaplanacak";
+  const shippingText = isFreeShipping ? t("Ücretsiz") : t("Hesaplanacak");
 
   const freeShippingHint = isFreeShipping
-    ? "Koşul sağlandı"
-    : `${formatTry(remainingForFree)} daha ekle`;
+    ? t("Koşul sağlandı")
+    : `${formatTry(remainingForFree)} ${t("daha ekle")}`;
 
   // progress bar için 0..1
   const freeShipProgress = Math.min(1, subtotal / FREE_SHIPPING_THRESHOLD);
 
   const handleContinue = () => {
-    if (document.documentElement.dataset.preview === "true") { alert("Önizleme modunda WhatsApp talebi gönderilmez."); return; }
+    if (document.documentElement.dataset.preview === "true") { alert(t("Önizleme modunda WhatsApp talebi gönderilmez.")); return; }
     if (items.length === 0) return;
 
     const html = buildPrintableHtml({
@@ -207,7 +211,7 @@ export default function CartPage() {
       savings,
       shippingText,
       freeShippingHint: isFreeShipping ? undefined : freeShippingHint,
-    });
+    },t,locale);
 
     const w = window.open("", "_blank", "width=900,height=700");
     if (w) {
@@ -226,27 +230,27 @@ export default function CartPage() {
       .map((x, i) => {
         const hasDisc = x.discountPerUnit > 0;
         const unitText = hasDisc
-          ? `${formatTry(x.unitEffective)} (indirimli) | ${formatTry(x.unitBase)} (liste)`
+          ? `${formatTry(x.unitEffective)} (${t("indirimli")}) | ${formatTry(x.unitBase)} (${t("liste")})`
           : `${formatTry(x.unitBase)}`;
-        return `${i + 1}) ${x.title} — ${x.qty} adet — Birim: ${unitText} — Satır: ${formatTry(
+        return `${i + 1}) ${x.title} — ${x.qty} ${t("adet")} — ${t("Birim")}: ${unitText} — ${t("Satır")}: ${formatTry(
           x.total
         )}`;
       })
       .join("\n");
 
     const shippingLine = isFreeShipping
-      ? `Kargo: Ücretsiz`
-      : `Kargo: Hesaplanacak (Ücretsiz kargo için +${formatTry(remainingForFree)})`;
+      ? `${t("Kargo")}: ${t("Ücretsiz")}`
+      : `${t("Kargo")}: ${t("Hesaplanacak")} (${t("Ücretsiz kargo için")} +${formatTry(remainingForFree)})`;
 
     const message =
-      `Merhaba, sepet özetimi iletiyorum.\n\n` +
+      `${t("Merhaba, sepet özetimi iletiyorum.")}\n\n` +
       `${lines}\n\n` +
-      `Ara Toplam (indirimli): ${formatTry(subtotal)}\n` +
-      `%20 KDV: ${formatTry(vat)}\n` +
-      `İndirim Kazancı: ${formatTry(savings)}\n` +
-      `Genel Toplam: ${formatTry(grandTotal)}\n` +
+      `${t("Ara Toplam (indirimli)")}: ${formatTry(subtotal)}\n` +
+      `${t("%20 KDV")}: ${formatTry(vat)}\n` +
+      `${t("İndirim Kazancı")}: ${formatTry(savings)}\n` +
+      `${t("Genel Toplam")}: ${formatTry(grandTotal)}\n` +
       `${shippingLine}\n\n` +
-      `Not: PDF dosyasını bu mesaja ek olarak göndereceğim.`;
+      `${t("Not: PDF dosyasını bu mesaja ek olarak göndereceğim.")}`;
 
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
@@ -259,12 +263,10 @@ export default function CartPage() {
     <main className="mx-auto w-full max-w-6xl px-4 py-10 bg-white text-slate-900">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-semibold">Sepet</h1>
+          <h1 className="text-4xl font-semibold">{t("Sepet")}</h1>
 
           <div className="mt-2 text-slate-700">
-            Sepette toplam{" "}
-            <span className="font-semibold">{varietyCount}</span> çeşit üründen{" "}
-            <span className="font-semibold">{qtyCount}</span> adet var.
+            {locale==="tr"?<>Sepette toplam <b>{varietyCount}</b> çeşit üründen <b>{qtyCount}</b> adet var.</>:locale==="en"?<>Your cart contains <b>{qtyCount}</b> items across <b>{varietyCount}</b> product types.</>:<>Ihr Warenkorb enthält <b>{qtyCount}</b> Artikel aus <b>{varietyCount}</b> Produktarten.</>}
           </div>
         </div>
 
@@ -273,9 +275,7 @@ export default function CartPage() {
             type="button"
             onClick={clear}
             className="h-11 rounded-xl border border-slate-300 px-5 text-sm font-semibold hover:bg-slate-50"
-          >
-            Sepeti Temizle
-          </button>
+          >{t("Sepeti Temizle")}</button>
         ) : null}
       </div>
 
@@ -283,14 +283,12 @@ export default function CartPage() {
         {/* SOL: Ürünler + ücretsiz kargo bandı */}
         <div className="space-y-4">
           {items.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-slate-700">
-              Sepetiniz şu anda boş.
-            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-slate-700">{t("Sepetiniz şu anda boş.")}</div>
           ) : (
             <>
               {items.map((it) => {
                 const id = it.id;
-                const title = it.product?.title ?? "Ürün";
+                const title = t(it.product?.title ?? "Ürün");
                 const img =
                   (it.product as any)?.imageUrl ??
                   (it.product as any)?.image ??
@@ -329,20 +327,16 @@ export default function CartPage() {
                         <div>
                           <div className="text-[16px] font-semibold">{title}</div>
 
-                          <div className="mt-1 text-[13px] text-slate-700">
-                            Birim:{" "}
+                          <div className="mt-1 text-[13px] text-slate-700">{t("Birim:")}{" "}
                             <span className="font-semibold">
-                              {formatTry(unitEffective)}/adet
-                            </span>
+                              {formatTry(unitEffective)}{t("/adet")}</span>
                             {hasDisc ? (
                               <>
                                 {" "}
                                 <span className="ml-2 text-[12px] text-slate-500 line-through">
-                                  {formatTry(unitBase)}/adet
-                                </span>
+                                  {formatTry(unitBase)}{t("/adet")}</span>
                                 <span className="ml-2 inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                                  −{formatTry(disc)}/adet
-                                </span>
+                                  −{formatTry(disc)}{t("/adet")}</span>
                               </>
                             ) : null}
                           </div>
@@ -350,13 +344,13 @@ export default function CartPage() {
                           <div className="mt-1 text-[12px] text-slate-500">
                             Min: <span className="font-medium">{CART_MIN_QTY}</span>
                             {" • "}Max: <span className="font-medium">{CART_MAX_QTY}</span>
-                            {" • "}Adım: <span className="font-medium">{CART_STEP}</span>
+                            {" • "}{t("Adım:")}<span className="font-medium">{CART_STEP}</span>
                           </div>
                         </div>
                       </div>
 
                       <div className="text-right">
-                        <div className="text-[13px] text-slate-600">Satır Toplam</div>
+                        <div className="text-[13px] text-slate-600">{t("Satır Toplam")}</div>
                         <div className="text-[20px] font-semibold">{formatTry(rowTotal)}</div>
                       </div>
                     </div>
@@ -370,7 +364,7 @@ export default function CartPage() {
                             dec(id, CART_STEP);
                             clearDraft();
                           }}
-                          aria-label="Azalt"
+                          aria-label={t("Azalt")}
                         >
                           –
                         </button>
@@ -404,7 +398,7 @@ export default function CartPage() {
                             inc(id, CART_STEP);
                             clearDraft();
                           }}
-                          aria-label="Arttır"
+                          aria-label={t("Arttır")}
                         >
                           +
                         </button>
@@ -414,8 +408,8 @@ export default function CartPage() {
                         type="button"
                         onClick={() => remove(id)}
                         className="inline-flex items-center justify-center rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-red-600"
-                        aria-label="Ürünü sepetten sil"
-                        title="Sepetten sil"
+                        aria-label={t("Ürünü sepetten sil")}
+                        title={t("Sepetten sil")}
                       >
                         <Trash2 className="h-5 w-5" />
                       </button>
@@ -428,17 +422,17 @@ export default function CartPage() {
               <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="text-[14px] font-semibold text-slate-900">
-                    {isFreeShipping ? "Ücretsiz kargo aktif 🎉" : "Ücretsiz kargoya yaklaştın"}
+                    {isFreeShipping ? t("Ücretsiz kargo aktif 🎉") : t("Ücretsiz kargoya yaklaştın")}
                   </div>
 
                   <div className="text-[13px] text-slate-700">
                     {isFreeShipping ? (
-                      <>Sepet tutarın {formatTry(subtotal)} — kargo ücreti yansıtılmaz.</>
+                      <>{t("Sepet tutarın")} {formatTry(subtotal)} {t("— kargo ücreti yansıtılmaz.")}</>
                     ) : (
                       <>
-                        Ücretsiz kargo için{" "}
+                        {t("Ücretsiz kargo için")}{" "}
                         <span className="font-semibold">{formatTry(remainingForFree)}</span>{" "}
-                        daha ekle.
+                        {t("daha ekle")}.
                       </>
                     )}
                   </div>
@@ -451,10 +445,7 @@ export default function CartPage() {
                   />
                 </div>
 
-                <div className="mt-2 text-[12px] text-slate-500">
-                  Ücretsiz kargo eşiği: <span className="font-medium">{formatTry(FREE_SHIPPING_THRESHOLD)}</span>{" "}
-                  (Ara toplam üzerinden hesaplanır.)
-                </div>
+                <div className="mt-2 text-[12px] text-slate-500">{t("Ücretsiz kargo eşiği:")}<span className="font-medium">{formatTry(FREE_SHIPPING_THRESHOLD)}</span>{" "}{t("(Ara toplam üzerinden hesaplanır.)")}</div>
               </div>
             </>
           )}
@@ -462,34 +453,34 @@ export default function CartPage() {
 
         {/* SAĞ: Özet */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24 flex flex-col">
-          <div className="text-[18px] font-semibold">Özet</div>
+          <div className="text-[18px] font-semibold">{t("Özet")}</div>
 
           <div className="mt-5 space-y-3 text-[14px]">
             <div className="flex items-center justify-between">
-              <div className="text-slate-700">Ara toplam (indirimli)</div>
+              <div className="text-slate-700">{t("Ara toplam (indirimli)")}</div>
               <div className="font-semibold">{formatTry(subtotal)}</div>
             </div>
 
             <div className="flex items-center justify-between">
-              <div className="text-slate-700">%20 KDV</div>
+              <div className="text-slate-700">{t("%20 KDV")}</div>
               <div className="font-semibold">{formatTry(vat)}</div>
             </div>
 
             <div className="flex items-center justify-between">
-              <div className="text-slate-700">İndirim kazancı</div>
+              <div className="text-slate-700">{t("İndirim kazancı")}</div>
               <div className="font-semibold text-emerald-700">{formatTry(savings)}</div>
             </div>
 
             <div className="h-px w-full bg-slate-200" />
 
             <div className="flex items-center justify-between">
-              <div className="text-slate-900 font-semibold">Genel toplam</div>
+              <div className="text-slate-900 font-semibold">{t("Genel toplam")}</div>
               <div className="font-bold">{formatTry(grandTotal)}</div>
             </div>
 
             {/* ✅ KARGO satırı: butondan uzak, düzgün hizalı */}
             <div className="flex items-center justify-between pt-2">
-              <div className="text-slate-700">Kargo</div>
+              <div className="text-slate-700">{t("Kargo")}</div>
               <div className={isFreeShipping ? "font-semibold text-emerald-700" : "font-semibold"}>
                 {shippingText}
               </div>
@@ -497,14 +488,12 @@ export default function CartPage() {
 
             {!isFreeShipping ? (
               <div className="text-[12px] text-slate-500">
-                Ücretsiz kargo için{" "}
+                {t("Ücretsiz kargo için")}{" "}
                 <span className="font-semibold text-slate-700">{formatTry(remainingForFree)}</span>{" "}
                 daha ekleyebilirsin.
               </div>
             ) : (
-              <div className="text-[12px] text-emerald-700">
-                Ücretsiz kargo koşulu sağlandı.
-              </div>
+              <div className="text-[12px] text-emerald-700">{t("Ücretsiz kargo koşulu sağlandı.")}</div>
             )}
           </div>
 
@@ -512,12 +501,10 @@ export default function CartPage() {
             type="button"
             onClick={handleContinue}
             className="mt-6 h-12 w-full rounded-xl bg-[#DA291C] text-sm font-semibold text-white hover:bg-[#B62418]"
-          >
-            Devam Et
-          </button>
+          >{t("Devam Et")}</button>
 
           <div className="mt-4 text-[12px] text-slate-600">
-            Not: Adet değişiklikleri {CART_STEP}&apos;nin katları olacak şekilde uygulanır.
+            {locale==="tr"?<>Not: Adet değişiklikleri {CART_STEP}&apos;nin katları olacak şekilde uygulanır.</>:<>{t("Not: Adet değişiklikleri")} {CART_STEP}.</>}
           </div>
         </div>
       </div>

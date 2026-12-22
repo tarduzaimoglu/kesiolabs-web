@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/client";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { mediaUrl } from "@/lib/strapi";
 import { ArrowRight } from "lucide-react";
