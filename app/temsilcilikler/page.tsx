@@ -48,17 +48,17 @@ export default async function RepresentativesPage() {
                     <h2 className="text-2xl font-bold">{group?.title ?? "Temsilciliklerimiz"}</h2>
                     <span className="text-xs font-bold text-black/45">{items.length} marka</span>
                   </div>
-                  <div className={"grid gap-3 sm:grid-cols-2 " + (items.length === 2 ? "" : "lg:grid-cols-3")}>
+                  <div className={"grid gap-px bg-white/15 sm:grid-cols-2 " + (items.length === 2 ? "" : "lg:grid-cols-3")}>
                     {items.map((item) => (
                       <article
                         key={item.id}
-                        className="group grid min-w-0 gap-3 border border-[#E1E4E7] bg-white p-3 sm:grid-cols-[minmax(120px,40%)_minmax(0,1fr)] sm:items-center sm:p-4 hover:border-[#DA291C]"
+                        className="group grid min-w-0 gap-3 bg-[#20262D] p-4 text-white sm:grid-cols-[minmax(120px,40%)_minmax(0,1fr)] sm:items-center sm:p-6"
                       >
-                        <RepresentativeLogo name={item.name} logo={item.logo} />
-                        <div className="min-w-0"><p className="text-[11px] uppercase tracking-[0.08em] text-[#DA291C] font-semibold">Temsilcilik</p><h3 className="mt-1 text-lg font-semibold tracking-tight">{item.name}</h3>
-                        {item.shortDescription && <p className="mt-2 text-sm leading-6 text-black/60">{item.shortDescription}</p>}
+                        <RepresentativeLogo name={item.name} logo={item.logo} dark />
+                        <div className="min-w-0"><p className="text-[11px] uppercase tracking-[0.08em] text-[#EF756C] font-semibold">Temsilcilik</p><h3 className="mt-1 text-lg font-semibold tracking-tight">{item.name}</h3>
+                        {item.shortDescription && <p className="mt-2 text-sm leading-6 text-white/75">{item.shortDescription}</p>}
                         {item.websiteUrl && (
-                          <a href={item.websiteUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#DA291C] hover:text-black">
+                          <a href={item.websiteUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#EF756C] hover:text-white">
                             Web sitesini ziyaret et
                             <ExternalLink className="h-4 w-4" />
                           </a>

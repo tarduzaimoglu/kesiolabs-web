@@ -460,6 +460,16 @@ const mapEquipment = (items: any): CatalogEquipment[] => (Array.isArray(items) ?
   name: String(item?.name ?? ""), type: item?.type === "OPTIONAL" ? "OPTIONAL" as const : "STANDARD" as const, description: String(item?.description ?? ""), sortOrder: Number(item?.sortOrder ?? 0),
 })).filter((item) => item.name).sort(byOrder);
 
+// These exact three published category sources have lossless empty-margin crops.
+// The source CMS files and all individual catalogue product galleries are untouched.
+function categoryDisplayImage(url: string | null) {
+  const source = url?.split("?")[0].split("/").pop();
+  if (source === "4242_2d2253152c.jpeg") return "/categories/vnici-sla-360-display.png";
+  if (source === "muhendisliksla_97d5aa6fc1.png") return "/categories/sla-resin-display.png";
+  if (source === "da0edf71db_fd10b95547.jpg") return "/categories/optical-microscope-display.png";
+  return url;
+}
+
 export async function getCatalogCategories(): Promise<CatalogCategory[]> {
   const path =
     "/api/category-products" +
@@ -479,7 +489,7 @@ return items
     key: normalizeMicroscopeCategorySlug(String(x?.slug ?? x?.id ?? "")),
     label: normalizeMicroscopeCategoryTitle(String(x?.title ?? x?.slug ?? "Kategori")),
     description: normalizeMicroscopeCategoryDescription(String(x?.description ?? "")),
-    image: getMediaUrl(x?.image)?.split("?")[0].endsWith("/4242_2d2253152c.jpeg") ? "/categories/vnici-sla-360-white.png" : getMediaUrl(x?.image),
+    image: categoryDisplayImage(getMediaUrl(x?.image)),
   }))
   .filter((x: CatalogCategory) => Boolean(x.key && x.label));
 }
