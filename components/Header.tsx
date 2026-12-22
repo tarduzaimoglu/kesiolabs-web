@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
 import type { CatalogCategory } from "@/lib/strapi";
 
 type MenuName = "products" | "solutions" | "articles" | null;
@@ -26,6 +26,35 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MenuName>(null);
   const rootRef = useRef<HTMLElement>(null);
+  const mobileDialogRef = useRef<HTMLDialogElement>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const dialog = mobileDialogRef.current;
+    if (!dialog) return;
+    if (!mobileOpen) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    if (!dialog.open) dialog.showModal();
+    closeButtonRef.current?.focus({ preventScroll: true });
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false); };
+    const closeOnHistory = () => setMobileOpen(false);
+    desktop.addEventListener("change", closeOnDesktop);
+    window.addEventListener("popstate", closeOnHistory);
+    window.addEventListener("hashchange", closeOnHistory);
+    return () => {
+      document.body.style.overflow = oldOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("popstate", closeOnHistory);
+      window.removeEventListener("hashchange", closeOnHistory);
+      if (dialog.open) dialog.close();
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const closeOutside = (event: MouseEvent) => {
@@ -40,10 +69,10 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
   }, []);
 
   const active = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
-  const linkClass = (href: string) => `px-1 py-3 text-sm font-semibold tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DA291C] focus-visible:ring-offset-4 ${active(href) ? "text-[#DA291C]" : "text-black hover:text-[#DA291C]"}`;
+  const linkClass = (href: string) => `nav-link relative whitespace-nowrap px-1 py-3 text-sm font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DA291C] focus-visible:ring-offset-4 ${active(href) ? "nav-link-active text-[#DA291C]" : "text-black hover:text-[#DA291C]"}`;
 
   return (
-    <header ref={rootRef} onClick={(event) => { if ((event.target as Element).closest("a")) { setDesktopMenu(null); setMobileOpen(false); } }} className="sticky top-0 z-[100] border-b border-[#E1E4E7] bg-white text-[#151A20] shadow-sm">
+    <header ref={rootRef} onClick={(event) => { if ((event.target as Element).closest("a")) { setDesktopMenu(null); setMobileOpen(false); } }} className="sticky top-0 z-[100] border-b border-[#E1E4E7] bg-white text-[#151A20]">
       <div className="hidden border-b border-white/10 bg-[#151A20] text-white/80 xl:block"><div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs"><span>Endüstriyel teknoloji · Tasarım · Üretim</span><div className="flex items-center gap-6"><a href="tel:+905465868005" className="inline-flex items-center gap-2 hover:text-white"><Phone className="h-3.5 w-3.5 text-[#EF756C]"/>0546 586 80 05</a><a href="mailto:info@kesiolabs.com" className="inline-flex items-center gap-2 hover:text-white"><Mail className="h-3.5 w-3.5 text-[#EF756C]"/>info@kesiolabs.com</a></div></div></div>
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex h-[76px] shrink-0 items-center overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DA291C]" aria-label="Kesiolabs ana sayfa">
@@ -55,7 +84,7 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
           <div className="relative">
             <button type="button" className={`${linkClass("/products")} inline-flex items-center gap-1.5`} aria-expanded={desktopMenu === "products"} aria-controls="products-menu" onClick={() => setDesktopMenu(desktopMenu === "products" ? null : "products")}>Ürünler <ChevronDown className={`h-4 w-4 transition-transform ${desktopMenu === "products" ? "rotate-180" : ""}`} /></button>
             {desktopMenu === "products" && (
-              <div id="products-menu" className="absolute left-1/2 top-full mt-3 w-[min(760px,80vw)] -translate-x-1/2 rounded-2xl border border-black/10 bg-white p-3 shadow-[0_24px_70px_rgba(0,0,0,0.16)]">
+              <div id="products-menu" className="absolute left-1/2 top-full mt-3 w-[min(760px,80vw)] -translate-x-1/2 nav-panel rounded-md border border-[#E1E4E7] bg-white p-3 shadow-[0_18px_40px_rgba(21,26,32,0.12)]">
                 <div className="flex items-center justify-between border-b border-black/10 px-3 pb-3">
                   <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DA291C]">Ürün kataloğu</p><p className="mt-1 text-sm text-black/60">Kategorilere göre üretim çözümlerini inceleyin.</p></div>
                   <Link href="/products" className="rounded-lg bg-[#DA291C] px-4 py-2 text-sm font-bold text-white hover:bg-black">Tüm ürünler</Link>
@@ -66,34 +95,47 @@ export default function Header({ categories = [] }: { categories?: CatalogCatego
           </div>
           <div className="relative">
             <button type="button" className={linkClass(pathname === "/custom-products" ? "/custom-products" : "/3d-uretim") + " inline-flex items-center gap-1.5"} aria-expanded={desktopMenu === "solutions"} aria-controls="solutions-menu" onClick={() => setDesktopMenu(desktopMenu === "solutions" ? null : "solutions")}>Çözümler <ChevronDown className="h-4 w-4" /></button>
-            {desktopMenu === "solutions" && <div id="solutions-menu" className="absolute left-0 top-full mt-2 w-72 border border-[#E1E4E7] bg-white p-2 shadow-xl">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="flex items-center justify-between border-b border-[#E1E4E7] px-4 py-3 text-sm font-semibold last:border-b-0 hover:bg-[#F3F4F5] hover:text-[#DA291C]">{item.label}<ArrowUpRight className="h-4 w-4 text-[#DA291C]" /></Link>)}</div>}
+            {desktopMenu === "solutions" && <div id="solutions-menu" className="absolute left-0 top-full mt-2 nav-panel w-72 rounded-md border border-[#E1E4E7] bg-white p-2 shadow-[0_18px_40px_rgba(21,26,32,0.12)]">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="flex items-center justify-between border-b border-[#E1E4E7] px-4 py-3 text-sm font-semibold last:border-b-0 hover:bg-[#F3F4F5] hover:text-[#DA291C]">{item.label}<ArrowUpRight className="h-4 w-4 text-[#DA291C]" /></Link>)}</div>}
           </div>
           <Link className={linkClass("/#uygulamalar")} href="/#uygulamalar">Uygulamalar</Link>
           <Link className={linkClass("/temsilcilikler")} href="/temsilcilikler">İş Ortaklarımız</Link>
           <div className="relative">
             <button type="button" className={`${linkClass("/makaleler")} inline-flex items-center gap-1.5`} aria-expanded={desktopMenu === "articles"} aria-controls="articles-menu" onClick={() => setDesktopMenu(desktopMenu === "articles" ? null : "articles")}>Bilgi Merkezi <ChevronDown className={`h-4 w-4 transition-transform ${desktopMenu === "articles" ? "rotate-180" : ""}`} /></button>
-            {desktopMenu === "articles" && <div id="articles-menu" className="absolute right-0 top-full mt-3 w-64 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_70px_rgba(0,0,0,0.16)]">{articleLinks.map((item) => <Link key={item.href} href={item.href} className="block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-black/[0.04] hover:text-[#DA291C]">{item.label}</Link>)}</div>}
+            {desktopMenu === "articles" && <div id="articles-menu" className="absolute right-0 top-full mt-3 nav-panel w-64 rounded-md border border-[#E1E4E7] bg-white p-2 shadow-[0_18px_40px_rgba(21,26,32,0.12)]">{articleLinks.map((item) => <Link key={item.href} href={item.href} className="block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-black/[0.04] hover:text-[#DA291C]">{item.label}</Link>)}</div>}
           </div>
           <Link className="inline-flex items-center gap-2 bg-[#DA291C] px-4 py-3 text-sm font-bold text-white hover:bg-[#B62418]" href="/contact">Teklif iste <ArrowUpRight className="h-4 w-4" /></Link>
         </nav>
-        <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-black/15 xl:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}>{mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        <button ref={mobileButtonRef} type="button" className="mobile-toggle flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F3F4F5] xl:hidden" onClick={() => { setDesktopMenu(null); setMobileSection(null); setMobileOpen(true); }} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-haspopup="dialog" aria-label="Menüyü aç">
+          <span className={"menu-mark " + (mobileOpen ? "is-open" : "")} aria-hidden="true"><span/><span/></span>
+        </button>
       </div>
-      {mobileOpen && (
-        <nav id="mobile-navigation" className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-black/10 bg-white px-5 py-5 xl:hidden" aria-label="Mobil navigasyon">
-          <div className="mx-auto flex max-w-xl flex-col">
-            <Link href="/" className="border-b border-black/10 py-4 font-semibold">Anasayfa</Link><Link href="/about" className="border-b border-black/10 py-4 font-semibold">Hakkımızda</Link>
-            <button type="button" onClick={() => setMobileSection(mobileSection === "products" ? null : "products")} className="flex items-center justify-between border-b border-black/10 py-4 text-left font-semibold" aria-expanded={mobileSection === "products"}>Ürünler <ChevronDown className={`h-4 w-4 ${mobileSection === "products" ? "rotate-180" : ""}`} /></button>
-            {mobileSection === "products" && <div className="border-b border-black/10 bg-black/[0.025] px-4 py-2"><Link href="/products" className="block py-3 font-bold text-[#DA291C]">Tüm ürünler</Link>{categories.map((category) => <Link key={category.key} href={`/products?category=${encodeURIComponent(category.key)}`} className="block py-3 text-sm font-medium">{category.label}</Link>)}</div>}
-            <button type="button" onClick={() => setMobileSection(mobileSection === "solutions" ? null : "solutions")} className="flex items-center justify-between border-b border-black/10 py-4 text-left font-semibold" aria-expanded={mobileSection === "solutions"}>Çözümler <ChevronDown className="h-4 w-4" /></button>
-            {mobileSection === "solutions" && <div className="border-b border-black/10 bg-[#F3F4F5] px-4 py-2">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="block py-3 text-sm font-semibold">{item.label}</Link>)}</div>}
-            <Link href="/#uygulamalar" className="border-b border-black/10 py-4 font-semibold">Uygulamalar</Link>
-            <Link href="/temsilcilikler" className="border-b border-black/10 py-4 font-semibold">İş Ortaklarımız</Link>
-            <button type="button" onClick={() => setMobileSection(mobileSection === "articles" ? null : "articles")} className="flex items-center justify-between border-b border-black/10 py-4 text-left font-semibold" aria-expanded={mobileSection === "articles"}>Bilgi Merkezi <ChevronDown className={`h-4 w-4 ${mobileSection === "articles" ? "rotate-180" : ""}`} /></button>
-            {mobileSection === "articles" && <div className="border-b border-black/10 bg-black/[0.025] px-4 py-2">{articleLinks.map((item) => <Link key={item.href} href={item.href} className="block py-3 text-sm font-medium">{item.label}</Link>)}</div>}
-            <Link href="/contact" className="mt-4 inline-flex items-center justify-between bg-[#DA291C] px-4 py-4 font-semibold text-white">İletişim / Teklif iste <ArrowUpRight className="h-4 w-4" /></Link>
+      <dialog ref={mobileDialogRef} id="mobile-navigation" aria-labelledby="mobile-menu-title" onCancel={(event) => { event.preventDefault(); setMobileOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) setMobileOpen(false); }} className="mobile-menu-sheet fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[430px] overflow-hidden border-0 bg-white text-[#151A20] backdrop:bg-[#10151A]/50 xl:hidden">
+        <div className="flex h-full min-h-0 flex-col">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#E1E4E7] px-5 py-3">
+            <Link href="/" className="flex min-w-0 items-center" aria-label="KesioLabs ana sayfa"><Image src="/kesiolabs-official-logo.png" alt="KesioLabs" width={2172} height={724} className="h-auto w-[156px] object-contain" /></Link>
+            <button ref={closeButtonRef} type="button" onClick={() => {setMobileOpen(false);requestAnimationFrame(() => mobileButtonRef.current?.focus({preventScroll:true}));}} className="mobile-toggle flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F3F4F5]" aria-label="Menüyü kapat"><span className="menu-mark is-open" aria-hidden="true"><span/><span/></span></button>
           </div>
-        </nav>
-      )}
+          <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5" aria-label="Mobil navigasyon">
+            <p id="mobile-menu-title" className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#DA291C]"><span className="h-0.5 w-6 bg-[#DA291C]" aria-hidden="true"/> Menü</p>
+            <div className="space-y-1">
+              <Link href="/" aria-current={active("/") ? "page" : undefined} className={"mobile-nav-row " + (active("/") ? "mobile-nav-active" : "")}>Ana sayfa <ArrowUpRight className="h-4 w-4 shrink-0"/></Link>
+              <Link href="/about" aria-current={active("/about") ? "page" : undefined} className={"mobile-nav-row " + (active("/about") ? "mobile-nav-active" : "")}>Hakkımızda <ArrowUpRight className="h-4 w-4 shrink-0"/></Link>
+              <button type="button" onClick={() => setMobileSection(mobileSection === "products" ? null : "products")} className="mobile-nav-row w-full text-left" aria-controls="mobile-products" aria-expanded={mobileSection === "products"}>Ürünler <ChevronDown className={"h-5 w-5 shrink-0 transition-transform " + (mobileSection === "products" ? "rotate-180 text-[#DA291C]" : "")}/></button>
+              {mobileSection === "products" && <div id="mobile-products" className="mobile-subnav"><Link href="/products" className="mobile-subnav-link font-semibold text-[#DA291C]">Tüm ürünler <ArrowUpRight className="h-4 w-4"/></Link>{categories.map(category => <Link key={category.key} href={"/products?category=" + encodeURIComponent(category.key)} className="mobile-subnav-link">{category.label}<ArrowUpRight className="h-4 w-4 shrink-0"/></Link>)}</div>}
+              <button type="button" onClick={() => setMobileSection(mobileSection === "solutions" ? null : "solutions")} className="mobile-nav-row w-full text-left" aria-controls="mobile-solutions" aria-expanded={mobileSection === "solutions"}>Çözümler <ChevronDown className={"h-5 w-5 shrink-0 transition-transform " + (mobileSection === "solutions" ? "rotate-180 text-[#DA291C]" : "")}/></button>
+              {mobileSection === "solutions" && <div id="mobile-solutions" className="mobile-subnav">{solutionLinks.map(item => <Link key={item.href} href={item.href} className="mobile-subnav-link">{item.label}<ArrowUpRight className="h-4 w-4 shrink-0"/></Link>)}</div>}
+              <Link href="/#uygulamalar" className="mobile-nav-row">Uygulamalar <ArrowUpRight className="h-4 w-4 shrink-0"/></Link>
+              <Link href="/temsilcilikler" aria-current={active("/temsilcilikler") ? "page" : undefined} className={"mobile-nav-row " + (active("/temsilcilikler") ? "mobile-nav-active" : "")}>İş ortaklarımız <ArrowUpRight className="h-4 w-4 shrink-0"/></Link>
+              <button type="button" onClick={() => setMobileSection(mobileSection === "articles" ? null : "articles")} className="mobile-nav-row w-full text-left" aria-controls="mobile-articles" aria-expanded={mobileSection === "articles"}>Bilgi merkezi <ChevronDown className={"h-5 w-5 shrink-0 transition-transform " + (mobileSection === "articles" ? "rotate-180 text-[#DA291C]" : "")}/></button>
+              {mobileSection === "articles" && <div id="mobile-articles" className="mobile-subnav">{articleLinks.map(item => <Link key={item.href} href={item.href} className="mobile-subnav-link">{item.label}<ArrowUpRight className="h-4 w-4 shrink-0"/></Link>)}</div>}
+            </div>
+          </nav>
+          <div className="shrink-0 border-t border-[#E1E4E7] bg-[#F3F4F5] px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <Link href="/contact" className="editorial-action flex min-h-12 items-center justify-between gap-3 bg-[#DA291C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B62418]">İletişim / Teklif iste <ArrowUpRight className="h-4 w-4 shrink-0"/></Link>
+            <a href="mailto:info@kesiolabs.com" className="mt-2 flex min-h-11 items-center justify-center gap-2 break-all text-xs text-[#5B626A]"><Mail className="h-4 w-4 shrink-0"/>info@kesiolabs.com</a>
+          </div>
+        </div>
+      </dialog>
     </header>
   );
 }

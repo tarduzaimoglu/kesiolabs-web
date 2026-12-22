@@ -1,38 +1,63 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 const address = "Acıbadem Mahallesi, Akçaağaç Sokak No: 8 Üsküdar, İstanbul";
+const solutions = [
+  ["Teknik ekipman", "/products"],
+  ["Endüstriyel tasarım", "/3d-uretim?mode=design"],
+  ["3D baskı ve prototipleme", "/3d-uretim"],
+  ["Projeye özel üretim", "/custom-products"],
+  ["Uygulama alanları", "/#uygulamalar"],
+] as const;
+const corporate = [
+  ["Hakkımızda", "/about"],
+  ["İş ortaklarımız", "/temsilcilikler"],
+  ["Bilgi merkezi", "/makaleler"],
+  ["Sık sorulan sorular", "/faq"],
+] as const;
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#10151A] text-white">
-      <div className="mx-auto grid max-w-7xl gap-7 px-5 py-10 min-[390px]:grid-cols-2 sm:px-8 md:gap-9 md:py-12 lg:grid-cols-4">
-        <div>
-          <Link href="/" className="text-2xl font-black italic tracking-[-0.045em]">KESIO<span className="text-[#DA291C]">LABS</span></Link>
-          <p className="mt-5 text-sm leading-7 text-[#B7B7B7]">Endüstriyel ekipman, ürün geliştirme, dijital üretim ve projeye özel çözümler.</p>
-        </div>
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">İletişim</h2>
-          <div className="mt-5 space-y-4 text-sm text-[#B7B7B7]">
-            <a className="flex gap-3 hover:text-white" href="tel:+905465868005"><Phone className="h-4 w-4 text-[#DA291C]" />0546 586 80 05</a>
-            <a className="flex gap-3 hover:text-white" href="mailto:info@kesiolabs.com"><Mail className="h-4 w-4 shrink-0 text-[#DA291C]" /><span className="min-w-0 break-all">info@kesiolabs.com</span></a>
-            <a className="flex gap-3 leading-6 hover:text-white" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[#DA291C]" />{address}</a>
+    <footer className="bg-[#10151A] text-white">
+      <div className="mx-auto max-w-7xl px-5 pt-9 sm:px-8 sm:pt-14">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-[1.2fr_.9fr_.9fr_1.2fr] md:gap-x-7 lg:gap-x-10">
+          <div className="col-span-2 min-w-0 md:col-span-1">
+            <Link href="/" aria-label="KesioLabs ana sayfa" className="inline-flex max-w-full items-center bg-white px-2 py-1.5">
+              <Image src="/kesiolabs-official-logo.png" alt="KesioLabs" width={2172} height={724} className="h-auto w-[174px] max-w-full object-contain sm:w-[188px]" />
+            </Link>
+            <p className="mt-4 max-w-[38ch] text-sm leading-7 text-white/70">Endüstriyel ekipman, ürün geliştirme, dijital üretim ve projeye özel çözümler.</p>
+            <Link href="/contact" className="editorial-action mt-4 inline-flex min-h-11 items-center gap-2 border-b border-[#DA291C] text-sm font-semibold text-white hover:text-[#EF756C]">Bizimle iletişime geçin <ArrowUpRight className="h-4 w-4 text-[#EF756C]"/></Link>
+          </div>
+          <nav className="min-w-0" aria-label="Alt menü çözümler">
+            <h2 className="text-sm font-semibold tracking-tight text-white">Çözümler</h2>
+            <div className="mt-3 grid gap-1">
+              {solutions.map(([name, href]) => <Link key={href} href={href} className="inline-flex min-h-11 md:min-h-9 items-center break-words py-1.5 text-sm leading-5 text-white/70 hover:text-white">{name}</Link>)}
+            </div>
+          </nav>
+          <nav className="min-w-0" aria-label="Alt menü kurumsal">
+            <h2 className="text-sm font-semibold tracking-tight text-white">Kurumsal</h2>
+            <div className="mt-3 grid gap-1">
+              {corporate.map(([name, href]) => <Link key={href} href={href} className="inline-flex min-h-11 md:min-h-9 items-center break-words py-1.5 text-sm leading-5 text-white/70 hover:text-white">{name}</Link>)}
+            </div>
+          </nav>
+          <div className="col-span-2 min-w-0 border-t border-white/12 pt-5 md:col-span-1 md:border-0 md:pt-0">
+            <h2 className="text-sm font-semibold tracking-tight text-white">İletişim</h2>
+            <address className="mt-3 grid gap-2 not-italic text-sm leading-6 text-white/75">
+              <a className="flex min-h-11 items-center gap-3 hover:text-white" href="tel:+905465868005"><Phone className="h-4 w-4 shrink-0 text-[#EF756C]"/>0546 586 80 05</a>
+              <a className="flex min-h-11 items-center gap-3 hover:text-white" href="mailto:info@kesiolabs.com"><Mail className="h-4 w-4 shrink-0 text-[#EF756C]"/><span className="min-w-0 break-all">info@kesiolabs.com</span></a>
+              <a className="flex min-h-11 items-start gap-3 py-2 hover:text-white" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address)} target="_blank" rel="noreferrer"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EF756C]"/><span className="min-w-0">{address}</span></a>
+            </address>
           </div>
         </div>
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em]">Çözümler</h2>
-          <div className="mt-5 grid gap-3 text-sm text-[#B7B7B7]">
-            <Link href="/products" className="hover:text-white">Teknik ekipman</Link><Link href="/3d-uretim?mode=design" className="hover:text-white">Endüstriyel tasarım</Link><Link href="/3d-uretim" className="hover:text-white">3D baskı ve prototipleme</Link><Link href="/custom-products" className="hover:text-white">Projeye özel üretim</Link><Link href="/#uygulamalar" className="hover:text-white">Uygulama alanları</Link>
-          </div>
-        </div>
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em]">Kurumsal</h2>
-          <div className="mt-5 grid gap-3 text-sm text-[#B7B7B7]">
-            <Link href="/about" className="hover:text-white">Hakkımızda</Link><Link href="/temsilcilikler" className="hover:text-white">İş Ortaklarımız</Link><Link href="/makaleler" className="hover:text-white">Bilgi merkezi</Link><Link href="/privacy-policy" className="hover:text-white">Gizlilik Politikası</Link><Link href="/delivery-returns" className="hover:text-white">Teslimat ve İade</Link><Link href="/faq" className="hover:text-white">Sık Sorulan Sorular</Link>
-          </div>
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/12 py-5 text-xs leading-5 text-white/65 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 KesioLabs. Tüm hakları saklıdır.</p>
+          <nav aria-label="Yasal bilgiler" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center py-1 hover:text-white">Gizlilik Politikası</Link>
+            <Link href="/delivery-returns" className="inline-flex min-h-11 items-center py-1 hover:text-white">Teslimat ve İade</Link>
+          </nav>
         </div>
       </div>
-      <div className="border-t border-white/15 px-6 py-5 text-center text-xs text-[#B7B7B7]">© 2026 Kesiolabs. Tüm hakları saklıdır.</div>
     </footer>
   );
 }
