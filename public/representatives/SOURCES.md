@@ -7,3 +7,5 @@
 - leeb.png — official original transparent PNG (979×317), https://ueeshop.ly200-cdn.com/u_file/UPAA/UPAA271/2005/photo/cbeb67a297.png sourced from https://leebtest.com/. No geometry/color changes.
 
 - tems.png — official original transparent PNG (300×100), https://temsmuhendislik.com/wp-content/uploads/2024/09/logo-web.png from official TEMS page. No geometry/color changes.
+
+- joyness.webp — official original 268×226 RGB header logo with white background (unchanged, white existing partner surface), https://joynessactive.com/joyness-header-logo.webp sourced from https://joynessactive.com/magaza.
