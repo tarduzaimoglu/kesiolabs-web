@@ -358,8 +358,8 @@ export async function getPosts(): Promise<StrapiPost[]> {
     contentBlocks: x?.contentBlocks,
     articleType: x?.articleType ?? null,
   }));
-  const article = approvedEditorialNews();
-  return !posts.some(post => post.slug === article.slug) ? [article, ...posts].sort((a,b)=>(Date.parse(b.date || "") || 0)-(Date.parse(a.date || "") || 0)) : posts;
+  const localPosts = approvedEditorialNews().filter(article => !posts.some(post => post.slug === article.slug));
+  return [...localPosts, ...posts].sort((a,b)=>(Date.parse(b.date || "") || 0)-(Date.parse(a.date || "") || 0));
 }
 
 export async function getPostBySlug(slug: string): Promise<StrapiPost | null> {
@@ -377,7 +377,7 @@ export async function getPostBySlug(slug: string): Promise<StrapiPost | null> {
   });
   const items = unwrapCollection(res);
   const x = items?.[0];
-  if (!x) { const article = approvedEditorialNews(); return article.slug === slug ? article : null; }
+  if (!x) return approvedEditorialNews().find(article => article.slug === slug) ?? null;
 
   return {
     id: x?.id,

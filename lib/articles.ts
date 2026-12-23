@@ -46,6 +46,10 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   if (override && filename === override.original) {
     return { src: override.replacement, alt: (locale==="en"?"Illustrative image: ":locale==="de"?"Beispielbild: ":"Temsili görsel: ") + post.title, illustrative: true };
   }
+  if (post.slug === "3d-baski-silika-cam-kirilma-toklugu" && post.localEditorial) {
+    const alt = locale === "en" ? "Electron micrographs of the silica micropillars from the study" : locale === "de" ? "Elektronenmikroskopische Bilder der Siliciumdioxid-Mikrosäulen aus der Studie" : "Araştırmada kullanılan silika mikrosütunlarının elektron mikroskobu görüntüleri";
+    return { src, alt, illustrative: false };
+  }
   return { src, alt: post.title, illustrative: false };
 }
 
@@ -55,7 +59,7 @@ export function getEditorialPost(post: StrapiPost, locale:Locale="tr"): StrapiPo
   const localized = locale !== "tr" && (revision || post.localEditorial || post.previewDraft) ? (locale === "en" ? articleEn : articleDe).find(item => item.slug === post.slug) : undefined;
   if(localized){
     let body=localized.body;
-    if(post.localEditorial || post.previewDraft){
+    if(post.slug === "metal-3d-baskida-ic-yapinin-tasarimi" && (post.localEditorial || post.previewDraft)){
       if(locale==="en"){
         body=body.replace("## Why does this matter for materials design?","![NIST microstructure of metal melted and resolidified by laser](/editorial/articles/metal-am-microstructure.webp)\n\n*Separate NIST microstructure example, not a specimen from the Nature study. Source: NIST.*\n\n## Why does this matter for materials design?");
         body+="\n\n## Image credits\n\n- Cover: [Oak Ridge National Laboratory](https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(9067742195).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), resized. Electron-beam manufactured titanium examples; not specimens from the Nature study.\n- Microstructure: [NIST – Metal melted with laser](https://www.nist.gov/image/metal-melted-laser), [NIST use conditions](https://www.nist.gov/copyrights-disclaimers), converted to WebP.";

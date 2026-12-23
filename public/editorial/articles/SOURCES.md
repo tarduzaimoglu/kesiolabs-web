@@ -17,3 +17,5 @@ License: Pexels License, https://www.pexels.com/license/ (free commercial use; a
 ## Industry-news imagery (approved publication)
 - metal-am-news.webp — Oak Ridge National Laboratory, title Additive manufacturing (9067742195), https://commons.wikimedia.org/wiki/File:Additive_manufacturing_(9067742195).jpg ; CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ ; resized and encoded WebP, no specimen edits. Electron-beam titanium specimens distinct from the Nature paper's samples.
 - metal-am-microstructure.webp — NIST, Metal melted with laser https://www.nist.gov/image/metal-melted-laser ; NIST use conditions https://www.nist.gov/copyrights-disclaimers ; converted to WebP; separate example, not the Nature paper's specimen.
+
+- silica-glass-news.webp, silica-glass-figure.webp — Cheng et al., Figure 1, *Ceramics International* (2026), DOI: 10.1016/j.ceramint.2026.155911; https://publikationen.bibliothek.kit.edu/1000200765/197615499 ; CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ ; cover cropped from panels d–e, original scale bars retained; complete view resized and WebP encoded. Actual research specimens, not KesioLabs products.

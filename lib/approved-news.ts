@@ -58,4 +58,23 @@ Malzeme inceleme ve teknik ölçüm ihtiyaçları için [teknik ürün grupları
 - Mikroyapı görseli: [NIST – Metal melted with laser](https://www.nist.gov/image/metal-melted-laser), [NIST kullanım koşulları](https://www.nist.gov/copyrights-disclaimers). Görsel WebP biçimine dönüştürülmüştür.`,
 };
 
-export function approvedEditorialNews(): StrapiPost { return article; }
+const silicaGlassNews: StrapiPost = {
+  "id": -20261223,
+  "title": "3D Baskıda Silika Camın Kırılma Tokluğu",
+  "slug": "3d-baski-silika-cam-kirilma-toklugu",
+  "excerpt": "Aralık 2026 tarihli bir araştırmada, nano ölçekte 3D baskıyla üretilen silika camın kırılma tokluğu geleneksel silika camla karşılaştırıldı.",
+  "date": "2026-12-23",
+  "articleType": "news",
+  "category": {
+    "title": "Malzeme",
+    "slug": "malzeme"
+  },
+  "coverImage": {
+    "url": "/editorial/articles/silica-glass-news.webp",
+    "alternativeText": "Araştırmada kullanılan 2PP silika mikrosütunlarının elektron mikroskobu görüntüsü"
+  },
+  "localEditorial": true,
+  "contentBlocks": "Mikro optik ve fotonik bileşenlerde imalat çözünürlüğü tek başına yeterli değil. Üretilen en küçük yapıların kullanım ve elleçleme sırasında kırılmaya karşı davranışının da ölçülmesi gerekiyor. Karlsruhe Teknoloji Enstitüsü ve Roma Tre Üniversitesi araştırmacılarının 7 Aralık 2026'da çevrimiçi yayımlanan, 16 Aralık'ta KIT arşivine eklenen çalışması bu soruna odaklanıyor.\n\n## Nano ölçekte cam üretimi\n\nİki fotonlu polimerizasyon (2PP), ışıkla sertleşen bir öncül malzemeyi son derece küçük bölgelerde şekillendirebilen bir katmanlı imalat yöntemidir. Araştırmada kullanılan özel öncülün ısıl dönüşümüyle amorf silika (SiO₂) elde edildi. Bu yöntem, mikrometre ölçeğinde serbest biçimli cam yapıların üretilmesi açısından ilgi çekici. Çalışmanın konusu yöntemin tek başına üretim kabiliyeti değil, sonrasında ortaya çıkan camın mekanik özellikleri.\n\n## Kırılma tokluğu nasıl karşılaştırıldı?\n\nAraştırmacılar, 2PP yöntemiyle üretilen silika mikrosütunları geleneksel yöntemlerle hazırlanmış silika referans numuneleriyle karşılaştırdı. Nanoindentasyon ile elastik modül ve sertlik değerlendirildi; mikrosütunların kontrollü biçimde kırılmasıyla da kırılma tokluğu ölçüldü.\n\n700 °C'de ısıl dönüşüm görmüş basılı camın kırılma tokluğu 0,599 ± 0,063 MPa·m½; aynı deney dizisindeki litografiyle hazırlanmış referans camın değeri ise 0,629 ± 0,017 MPa·m½ olarak bildirildi. Ölçülen fark, deneysel saçılım dikkate alındığında kesin bir ayrım ortaya koymuyor. Çalışmada elastik modül 72–75 GPa, sertlik de 9–10 GPa aralığında raporlandı.\n\n![Farklı ısıl dönüşüm sıcaklıklarında üretilmiş silika disk ve mikrosütunlarının elektron mikroskobu görüntüleri](/editorial/articles/silica-glass-figure.webp)\n\n*Araştırmanın kendi numuneleri: Cheng ve diğerleri, Şekil 1, Ceramics International (2026). Ölçek çubukları korunmuştur; WebP biçimine dönüştürülmüştür.*\n\n## Sonuç üretim açısından ne anlama geliyor?\n\nMikro optik veya mikroakışkan sistemler geliştirilirken hedef geometri kadar malzemenin gevrek kırılma davranışı da önem taşır. Makaledeki ölçümler, incelenen numuneler ve deney koşulları için basılı silikanın mekanik davranışı hakkında somut bir karşılaştırma sağlıyor.\n\nBununla birlikte değerler, her cam bileşenin ya da farklı bir 3D baskı yönteminin aynı sonucu vereceği anlamına gelmez. Örneğin boyut, yüzey kusurları, son işlem ve ölçüm geometrisinin etkileri uygulamaya özgü doğrulama gerektirir. Sertlik, elastik modül ve kırılma tokluğu da birbirinin yerine kullanılabilecek değerler değildir. NIST'in indentasyon çalışmalarında vurguladığı gibi ölçüm yönteminin ölçeğe ve malzeme davranışına uygunluğu değerlendirilmelidir.\n\nMalzeme karakterizasyonu ve optik incelemeyle ilgili [teknik ürün gruplarımızı inceleyebilirsiniz](/products). Burada ele alınan iki fotonlu nano baskı ve nanoindentasyon sistemi, KesioLabs'ın mevcut ürün veya hizmeti olarak sunulmamaktadır.\n\n## Kaynaklar ve görsel\n\n- [Cheng ve diğerleri – Bulk-like fracture toughness of sinterless 3D-nanoprinted silica glass](https://publikationen.bibliothek.kit.edu/en/1000200765), Ceramics International, Aralık 2026. DOI: 10.1016/j.ceramint.2026.155911.\n- [NIST – Probing material properties with sharp indenters](https://www.nist.gov/publications/probing-material-properties-sharp-indenters-review), 2012; indentasyonla mekanik karakterizasyon için bağımsız teknik kaynak.\n- Görseller: [Cheng ve diğerleri, Şekil 1, açık erişimli makale](https://publikationen.bibliothek.kit.edu/1000200765/197615499), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kapak, şeklin d–e panellerinden kırpılmış; tam şekil yeniden boyutlandırılmış ve WebP biçimine dönüştürülmüştür."
+};
+
+export function approvedEditorialNews(): StrapiPost[] { return [article, silicaGlassNews]; }
