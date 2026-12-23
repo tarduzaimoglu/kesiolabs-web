@@ -109,6 +109,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const related = relatedPosts(post, all);
   const cover = getArticleCover(post,locale);
   const image = cover.src;
+  const preserveCover = post.slug === "3d-baski-silika-cam-kirilma-toklugu";
   const body = typeof post.contentBlocks === "string" ? post.contentBlocks : "";
   const html = isHtml(body);
   const minutes = readingMinutes(body || post.excerpt || "", html);
@@ -131,7 +132,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </header>
-      {image && <figure className="mx-auto max-w-7xl px-5 sm:px-8"><div className="relative aspect-[3/2] overflow-hidden md:aspect-[2/1] bg-[#F3F4F5]"><Image src={image} alt={cover.alt} fill sizes="(min-width: 1024px) 1200px, 92vw" priority className="object-cover" /></div></figure>}
+      {image && <figure className="mx-auto max-w-7xl px-5 sm:px-8"><div className={"relative overflow-hidden bg-[#F3F4F5] " + (preserveCover ? "aspect-[2/1]" : "aspect-[3/2] md:aspect-[2/1]")}><Image src={image} alt={cover.alt} fill sizes="(min-width: 1024px) 1200px, 92vw" priority className={preserveCover ? "object-contain" : "object-cover"} /></div></figure>}
       <div className="mx-auto grid max-w-7xl gap-8 px-5 pb-12 pt-9 sm:px-8 md:pb-20 md:pt-14 lg:grid-cols-[250px_minmax(0,760px)] lg:gap-16">
         {headings.length>0 && <aside className="min-w-0 self-start lg:sticky lg:top-36"><details className="lg:hidden border-y border-black/10 py-3"><summary className="min-h-11 cursor-pointer text-sm font-bold">{t("Bu makalede")}</summary><nav aria-label={t("İçindekiler")} className="space-y-1">{headings.map(h=><a key={h.id} className="block min-h-11 py-2 text-sm leading-6 hover:text-[#DA291C]" href={"#"+h.id}>{h.title}</a>)}</nav></details><nav aria-label={t("İçindekiler")} className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DA291C]">{t("Bu makalede")}</p><div className="mt-4 divide-y divide-black/10 border-y border-black/10">{headings.map(h=><a key={h.id} className="block py-4 text-sm font-semibold leading-6 hover:text-[#DA291C]" href={"#"+h.id}>{h.title}</a>)}</div></nav></aside>}
         <div className={"min-w-0 "+(!headings.length?"lg:col-start-2":"")}>
