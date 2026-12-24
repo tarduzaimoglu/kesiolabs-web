@@ -50,6 +50,10 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
     const alt = locale === "en" ? "Electron micrographs of the silica micropillars from the study" : locale === "de" ? "Elektronenmikroskopische Bilder der Siliciumdioxid-Mikrosäulen aus der Studie" : "Araştırmada kullanılan silika mikrosütunlarının elektron mikroskobu görüntüleri";
     return { src, alt, illustrative: false };
   }
+  if (post.slug === "sfero-dokumde-yuzey-dokusu-ve-asinma" && post.localEditorial) {
+    const alt = locale === "en" ? "Electron micrographs comparing wear-track width on untextured and partially textured ductile iron specimens" : locale === "de" ? "Elektronenmikroskopische Bilder der Verschleißspurbreiten untexturierter und teilweise texturierter Gusseisenproben" : "Dokusuz ve kısmi dokulu sfero döküm numunelerinin aşınma izi genişliğini gösteren elektron mikroskobu görüntüleri";
+    return { src, alt, illustrative: false };
+  }
   return { src, alt: post.title, illustrative: false };
 }
 
