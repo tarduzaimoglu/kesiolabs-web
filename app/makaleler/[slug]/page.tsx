@@ -160,7 +160,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           const relatedCover = getArticleCover(item,locale);
           const relatedImage = relatedCover.src;
           return <Link key={item.slug} href={"/makaleler/" + item.slug} className="group grid min-w-0 grid-cols-[minmax(92px,32%)_minmax(0,1fr)] items-start gap-3 border-b border-[#D9DDE0] bg-white p-3 hover:border-[#DA291C] md:flex md:flex-col md:p-4">
-            {relatedImage && <div className="relative aspect-square w-full overflow-hidden bg-[#F3F4F5] md:aspect-[3/2]"><Image src={relatedImage} alt={relatedCover.illustrative ? relatedCover.alt : ""} fill sizes="(min-width:1024px) 30vw,32vw" className="object-cover"/></div>}
+            {relatedImage && <div className="relative aspect-square w-full overflow-hidden bg-[#F3F4F5] md:aspect-[3/2]"><Image src={relatedImage} alt={(relatedCover.illustrative || relatedImage.endsWith("/ductile-iron-wear-cover.webp")) ? relatedCover.alt : ""} fill sizes="(min-width:1024px) 30vw,32vw" className="object-cover"/></div>}
             <div className="min-w-0"><p className="text-[11px] font-semibold text-[#DA291C]">{t(getCategoryTitle(item.category) || "Makale")}</p><h3 className="mt-1 break-words text-sm font-semibold leading-snug group-hover:text-[#DA291C] md:text-base">{item.title}</h3><span className="mt-2 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#5B626A]">{t("Oku")}<ArrowUpRight className="h-4 w-4 text-[#DA291C]"/></span></div>
           </Link>;
         })}</div>

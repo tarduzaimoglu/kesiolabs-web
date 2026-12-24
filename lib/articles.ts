@@ -46,14 +46,21 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   if (override && filename === override.original) {
     return { src: override.replacement, alt: (locale==="en"?"Illustrative image: ":locale==="de"?"Beispielbild: ":"Temsili görsel: ") + post.title, illustrative: true };
   }
-  if (post.slug === "3d-baski-silika-cam-kirilma-toklugu" && post.localEditorial) {
-    const alt = locale === "en" ? "Electron micrographs of the silica micropillars from the study" : locale === "de" ? "Elektronenmikroskopische Bilder der Siliciumdioxid-Mikrosäulen aus der Studie" : "Araştırmada kullanılan silika mikrosütunlarının elektron mikroskobu görüntüleri";
-    return { src, alt, illustrative: false };
-  }
-  if (post.slug === "sfero-dokumde-yuzey-dokusu-ve-asinma" && post.localEditorial) {
-    const alt = locale === "en" ? "Electron micrographs comparing wear-track width on untextured and partially textured ductile iron specimens" : locale === "de" ? "Elektronenmikroskopische Bilder der Verschleißspurbreiten untexturierter und teilweise texturierter Gusseisenproben" : "Dokusuz ve kısmi dokulu sfero döküm numunelerinin aşınma izi genişliğini gösteren elektron mikroskobu görüntüleri";
-    return { src, alt, illustrative: false };
-  }
+  // Match scientific captions to the displayed asset, never to another article.
+  const scientificCoverAlt: Record<string, Record<Locale, string>> = {
+    "silica-glass-news.webp": {
+      tr: "Araştırmada kullanılan silika mikrosütunlarının elektron mikroskobu görüntüleri",
+      en: "Electron micrographs of the silica micropillars from the study",
+      de: "Elektronenmikroskopische Bilder der Siliciumdioxid-Mikrosäulen aus der Studie",
+    },
+    "ductile-iron-wear-cover.webp": {
+      tr: "Sfero dökümde 2126 µm ve 1272 µm aşınma izi genişliklerini karşılaştıran iki elektron mikrografı",
+      en: "Two electron micrographs comparing ductile iron wear-track widths of 2126 µm and 1272 µm",
+      de: "Zwei Elektronenmikrogramme im Vergleich: Verschleißspurbreiten von 2126 µm und 1272 µm bei Kugelgraphitguss",
+    },
+  };
+  const scientificAlt = filename && scientificCoverAlt[filename];
+  if (scientificAlt) return { src, alt: scientificAlt[locale], illustrative: false };
   return { src, alt: post.title, illustrative: false };
 }
 
