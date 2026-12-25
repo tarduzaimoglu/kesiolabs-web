@@ -48,6 +48,11 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   }
   // Match scientific captions to the displayed asset, never to another article.
   const scientificCoverAlt: Record<string, Record<Locale, string>> = {
+    "fdm-cylinder-cover.webp": {
+      tr: "Araştırmada PLA silindirin optik taranması ve kullanılan FDM yazıcısı",
+      en: "Optical scanning of the PLA cylinder and the FDM printer used in the study",
+      de: "Optische Erfassung des PLA-Zylinders und der verwendete FDM-Drucker",
+    },
     "silica-glass-news.webp": {
       tr: "Araştırmada kullanılan silika mikrosütunlarının elektron mikroskobu görüntüleri",
       en: "Electron micrographs of the silica micropillars from the study",
