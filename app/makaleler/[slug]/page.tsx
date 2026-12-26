@@ -109,7 +109,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const related = relatedPosts(post, all);
   const cover = getArticleCover(post,locale);
   const image = cover.src;
-  const preserveCover = post.slug === "3d-baski-silika-cam-kirilma-toklugu" || post.slug === "sfero-dokumde-yuzey-dokusu-ve-asinma" || post.slug === "fdm-3d-baskida-silindiriklik-olcumu";
+  const preserveCover = post.slug === "3d-baski-silika-cam-kirilma-toklugu" || post.slug === "sfero-dokumde-yuzey-dokusu-ve-asinma" || post.slug === "fdm-3d-baskida-silindiriklik-olcumu" || post.slug === "metal-3d-baskida-kaplama-sertligi";
   const body = typeof post.contentBlocks === "string" ? post.contentBlocks : "";
   const html = isHtml(body);
   const minutes = readingMinutes(body || post.excerpt || "", html);
