@@ -48,6 +48,11 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   }
   // Match scientific captions to the displayed asset, never to another article.
   const scientificCoverAlt: Record<string, Record<Locale, string>> = {
+    "fdm-raster-cover.webp": {
+      tr: "Çekme numunesinin geometrisi ve 0°, 30°, 60°, 90° filament yönü çizimleri",
+      en: "Tensile specimen geometry and diagrams of 0°, 30°, 60° and 90° filament directions",
+      de: "Geometrie der Zugprobe und Skizzen der Filamentrichtungen bei 0°, 30°, 60° und 90°",
+    },
     "inconel-vickers-cover.webp": {
       tr: "Araştırmada kullanılan kaplamalı ve kaplamasız Inconel 718 numuneleri",
       en: "Coated and uncoated Inconel 718 specimens used in the study",
