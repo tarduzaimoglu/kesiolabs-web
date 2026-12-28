@@ -333,3 +333,40 @@ body {
 @media(max-width:375px){.site-header-nav{gap:8px}.site-brand{width:138px}.site-header[data-compact="true"] .site-brand{width:128px}}
 .language-selector {width:66px;max-width:80px;}
 @media(max-width:375px){.language-selector{width:58px;min-width:50px;padding-inline:4px}}
+
+
+/* Compact language switcher for touch widths; desktop keeps its existing select. */
+@media(max-width:1279px) {
+  .mobile-language-trigger {
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    width:84px; min-height:44px; padding:0 7px; border:1px solid #d7dde1;
+    border-radius:10px; background:#f7f8f9; color:#151A20;
+    font-size:12px; font-weight:700; letter-spacing:.02em;
+    transition:background-color var(--header-dissolve) var(--header-dissolve-ease),border-color var(--header-dissolve) var(--header-dissolve-ease),color var(--header-dissolve) steps(2,jump-none);
+  }
+  .site-header[data-over-hero="true"] .mobile-language-trigger {
+    background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.35); color:#fff;
+  }
+  .mobile-language-trigger:focus-visible,.mobile-language-option:focus-visible {
+    outline:2px solid #DA291C; outline-offset:2px;
+  }
+  .mobile-language-trigger[aria-expanded="true"] {border-color:#DA291C;}
+  .mobile-language-flag {display:block; width:20px; height:14px; flex-shrink:0; border-radius:2px; box-shadow:0 0 0 1px rgba(21,26,32,.13);}
+  .mobile-language-chevron {width:13px;height:13px;flex-shrink:0;transition:transform 180ms ease;}
+  .mobile-language-trigger[aria-expanded="true"] .mobile-language-chevron {transform:rotate(180deg);}
+  .mobile-language-panel {
+    position:absolute; top:calc(100% + 10px); right:0; z-index:1; width:172px;
+    padding:5px; border:1px solid #e0e4e8; border-radius:12px;
+    background:#fff; color:#151A20; box-shadow:0 12px 32px rgba(16,21,26,.20);
+  }
+  .mobile-language-option {
+    width:100%; min-height:44px; display:flex; align-items:center; gap:9px;
+    padding:7px 9px; border:0; border-radius:7px; background:transparent;
+    color:#151A20; text-align:left; font-size:13px; font-weight:600;
+  }
+  .mobile-language-option:focus,.mobile-language-option:hover {background:#f2f4f5;}
+  .mobile-language-option[aria-checked="true"] {background:#f9eeed;color:#B62418;font-weight:700;}
+  .mobile-language-name {flex:1;white-space:nowrap;}
+  .mobile-language-check {width:16px;height:16px;flex-shrink:0;color:#DA291C;}
+  .mobile-language-option-code {font-size:10px;letter-spacing:.04em;color:#69727b;}
+}
