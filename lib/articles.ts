@@ -48,6 +48,11 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   }
   // Match scientific captions to the displayed asset, never to another article.
   const scientificCoverAlt: Record<string, Record<Locale, string>> = {
+    "modular-design-cover.webp": {
+      tr: "Beş senaryoya göre ortak ürün mimarisi ve değişebilir modüllerin karşılaştırması",
+      en: "Comparison of common product architecture and exchangeable modules across five scenarios",
+      de: "Vergleich der gemeinsamen Produktarchitektur und austauschbarer Module in fünf Szenarien",
+    },
     "fdm-raster-cover.webp": {
       tr: "Çekme numunesinin geometrisi ve 0°, 30°, 60°, 90° filament yönü çizimleri",
       en: "Tensile specimen geometry and diagrams of 0°, 30°, 60° and 90° filament directions",
