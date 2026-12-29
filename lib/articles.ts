@@ -79,6 +79,7 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
       de: "Zwei Elektronenmikrogramme im Vergleich: Verschleißspurbreiten von 2126 µm und 1272 µm bei Kugelgraphitguss",
     },
   };
+  if (filename === "y-zipper-concept.webp") return { src, alt: locale==="en"?"Illustrative concept of flexible strips and a triangular structure":locale==="de"?"Schematische Darstellung flexibler Streifen und einer dreieckigen Struktur":"Esnek şeritler ve üçgen yapıya ait temsili çizim", illustrative: true };
   const scientificAlt = filename && scientificCoverAlt[filename];
   if (scientificAlt) return { src, alt: scientificAlt[locale], illustrative: false };
   return { src, alt: post.title, illustrative: false };
