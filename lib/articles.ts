@@ -48,6 +48,7 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   }
   // Match scientific captions to the displayed asset, never to another article.
   const scientificCoverAlt: Record<string, Record<Locale, string>> = {
+    "duplex-cast-microstructure.webp": { tr: "Dupleks çelikte östenit-ferrit mikroyapısı ve faz görüntü analizi", en: "Duplex cast steel austenite-ferrite microstructure and phase image analysis", de: "Austenit-Ferrit-Gefüge von Duplexstahlguss mit Phasenbildanalyse" },
     "modular-design-cover.webp": {
       tr: "Beş senaryoya göre ortak ürün mimarisi ve değişebilir modüllerin karşılaştırması",
       en: "Comparison of common product architecture and exchangeable modules across five scenarios",
@@ -80,6 +81,7 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
     },
   };
   if (filename === "y-zipper-concept.webp") return { src, alt: locale==="en"?"Illustrative concept of flexible strips and a triangular structure":locale==="de"?"Schematische Darstellung flexibler Streifen und einer dreieckigen Struktur":"Esnek şeritler ve üçgen yapıya ait temsili çizim", illustrative: true };
+  if (filename === "optical-inspection.webp") return { src, alt: locale==="en"?"Illustrative microscope photograph":locale==="de"?"Beispielfoto eines Mikroskops":"Temsili mikroskop fotoğrafı", illustrative: true };
   const scientificAlt = filename && scientificCoverAlt[filename];
   if (scientificAlt) return { src, alt: scientificAlt[locale], illustrative: false };
   return { src, alt: post.title, illustrative: false };
