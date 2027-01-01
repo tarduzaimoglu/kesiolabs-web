@@ -82,6 +82,8 @@ export function getArticleCover(post: StrapiPost, locale:Locale="tr") {
   };
   if (filename === "y-zipper-concept.webp") return { src, alt: locale==="en"?"Illustrative concept of flexible strips and a triangular structure":locale==="de"?"Schematische Darstellung flexibler Streifen und einer dreieckigen Struktur":"Esnek şeritler ve üçgen yapıya ait temsili çizim", illustrative: true };
   if (filename === "optical-inspection.webp") return { src, alt: locale==="en"?"Illustrative microscope photograph":locale==="de"?"Beispielfoto eines Mikroskops":"Temsili mikroskop fotoğrafı", illustrative: true };
+  if (filename === "reflected-bf-df-schematic.webp") return { src, alt: locale === "tr" ? "Aydınlık ve karanlık alan yansımalı ışık yolları için temsili şema" : locale === "de" ? "Schematische Lichtwege für Auflicht-Hellfeld und Dunkelfeld" : "Illustrative reflected brightfield and darkfield light paths", illustrative: true };
+  if (filename === "wc-coni-mechanical-properties.webp") return { src, alt: locale === "tr" ? "WC-CoNi sert metal Vickers sertliği ve kırılma tokluğu grafikleri" : locale === "de" ? "Vickershärte und Bruchzähigkeit von WC-CoNi-Hartmetallen" : "WC-CoNi cemented carbide hardness and fracture toughness plots", illustrative: false };
   const scientificAlt = filename && scientificCoverAlt[filename];
   if (scientificAlt) return { src, alt: scientificAlt[locale], illustrative: false };
   return { src, alt: post.title, illustrative: false };

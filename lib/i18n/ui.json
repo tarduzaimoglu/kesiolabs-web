@@ -261,7 +261,6 @@
     "Ürün hakkında bilgi:": "Product enquiry:",
     "hakkında bilgi almak istiyorum.": "I would like information about this product.",
     "Birlikte üretelim": "Let’s build together",
-    "3D baskı, endüstriyel tasarım ve üretim ihtiyaçlarınız için ekibimize ulaşın.": "Contact our team for your 3D printing, industrial design and manufacturing needs.",
     "Mesaj gönderin": "Send a message",
     "Konu": "Subject",
     "Mesajınız": "Your message",
@@ -310,7 +309,8 @@
     "Kargo: Ücretsiz": "Shipping: Free",
     "indirimli": "discounted",
     "liste": "list price",
-    "ÖNİZLEME · Değişiklikler canlıda değildir. Formlar ve üretim/sepet WhatsApp işlemleri kapalıdır. Diğer iletişim bağlantıları gerçek adreslere gider.": "PREVIEW · Changes are not live. Forms and manufacturing/cart WhatsApp actions are disabled. Other contact links lead to real recipients."
+    "ÖNİZLEME · Değişiklikler canlıda değildir. Formlar ve üretim/sepet WhatsApp işlemleri kapalıdır. Diğer iletişim bağlantıları gerçek adreslere gider.": "PREVIEW · Changes are not live. Forms and manufacturing/cart WhatsApp actions are disabled. Other contact links lead to real recipients.",
+    "Laboratuvar ve endüstriyel ekipman, ürün geliştirme ve üretim ihtiyaçlarınız için ekibimize ulaşın.": "Contact our team about laboratory and industrial equipment, product development and manufacturing."
   },
   "de": {
     "Anasayfa": "Startseite",
@@ -574,7 +574,6 @@
     "Ürün hakkında bilgi:": "Produktanfrage:",
     "hakkında bilgi almak istiyorum.": "Ich möchte Informationen zu diesem Produkt erhalten.",
     "Birlikte üretelim": "Gemeinsam fertigen",
-    "3D baskı, endüstriyel tasarım ve üretim ihtiyaçlarınız için ekibimize ulaşın.": "Kontaktieren Sie unser Team für Ihren Bedarf an 3D-Druck, Industriedesign und Fertigung.",
     "Mesaj gönderin": "Nachricht senden",
     "Konu": "Betreff",
     "Mesajınız": "Ihre Nachricht",
@@ -623,6 +622,7 @@
     "Kargo: Ücretsiz": "Versand: Kostenlos",
     "indirimli": "rabattiert",
     "liste": "Listenpreis",
-    "ÖNİZLEME · Değişiklikler canlıda değildir. Formlar ve üretim/sepet WhatsApp işlemleri kapalıdır. Diğer iletişim bağlantıları gerçek adreslere gider.": "VORSCHAU · Änderungen sind nicht live. Formulare sowie WhatsApp-Aktionen für Fertigung und Warenkorb sind deaktiviert. Andere Kontaktlinks führen zu echten Empfängern."
+    "ÖNİZLEME · Değişiklikler canlıda değildir. Formlar ve üretim/sepet WhatsApp işlemleri kapalıdır. Diğer iletişim bağlantıları gerçek adreslere gider.": "VORSCHAU · Änderungen sind nicht live. Formulare sowie WhatsApp-Aktionen für Fertigung und Warenkorb sind deaktiviert. Andere Kontaktlinks führen zu echten Empfängern.",
+    "Laboratuvar ve endüstriyel ekipman, ürün geliştirme ve üretim ihtiyaçlarınız için ekibimize ulaşın.": "Kontaktieren Sie unser Team zu Labor- und Industrieausrüstung, Produktentwicklung und Fertigung."
   }
 }
